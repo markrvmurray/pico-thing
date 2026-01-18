@@ -1,0 +1,51 @@
+# ========================================
+# KiCad 9 project files
+# ========================================
+
+# Backup files
+*.bak
+*.kicad_sch-bak*
+*.kicad_pcb-bak*
+*.kicad_pro.bak
+
+# Autosave / temporary files
+*.tmp
+*.log
+*.cache
+*.fp-cache.lib
+*.kicad_prl
+_autosave*
+
+# Generated outputs (can be regenerated from schematics/PCB)
+*.net
+*.xml
+*.dru
+*.cmp
+*.bom
+*.svg
+*.pdf
+*.lck
+*.zip
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# KiCad internal caches
+*.kicad_mod-bak*
+*.pretty/*.kicad_mod-bak*
+
+# Optional: ignore backup of project templates
+*.kicad_wks-bak*
+
+# ========================================
+# Keep everything else:
+# - .kicad_pro
+# - .kicad_sch
+# - .kicad_pcb
+# - .kicad_wks
+# - .kicad_mod / .pretty/*.kicad_mod
+# - .kicad_sym / .dcm
+# ========================================
+
