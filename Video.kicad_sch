@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "fb68bba0-cd6d-44c1-a4e0-70904a4bf0de")
-	(paper "A3")
+	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
 		(date "2026-01-17")

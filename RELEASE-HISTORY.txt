@@ -1,0 +1,3 @@
+v1.0 - sent to JLCPBC on 2026-01-19.
+
+v1.0.1 - fixed missing RTC !Reset line. Numerous cosmetic silkscreen fixes.
