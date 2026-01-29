@@ -5756,7 +5756,7 @@
 			(uuid "61cf0d51-ec12-4691-9ae4-8d46356f5cb7")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "C502")
 					(unit 1)
@@ -5826,7 +5826,7 @@
 			(uuid "959e000d-d0a2-4090-8e9e-4e92c4914591")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "C501")
 					(unit 1)
@@ -5986,7 +5986,7 @@
 			(uuid "eb9190a1-1a01-4458-86f6-537d02eca2bc")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "U502")
 					(unit 1)
@@ -6051,7 +6051,7 @@
 			(uuid "350754b1-3c33-4439-bf80-f3e40a4364e0")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0512")
 					(unit 1)
@@ -6116,7 +6116,7 @@
 			(uuid "ede0738c-dd6d-4d33-a34e-8a8405784ed9")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0510")
 					(unit 1)
@@ -6276,7 +6276,7 @@
 			(uuid "c7734dfb-ca13-46c2-9459-29b59efbe22a")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "U501")
 					(unit 1)
@@ -6434,7 +6434,7 @@
 			(uuid "b7b02470-652f-420c-bb99-71a28cbf0aa2")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "J501")
 					(unit 1)
@@ -6499,7 +6499,7 @@
 			(uuid "3a6f7e38-27c2-43e0-be4e-7e63ec385afb")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0504")
 					(unit 1)
@@ -6564,7 +6564,7 @@
 			(uuid "ca7a597e-9e0a-4604-bcc5-f99e4ad24276")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0508")
 					(unit 1)
@@ -6629,7 +6629,7 @@
 			(uuid "30989e31-f154-4689-82af-996b0fd0436e")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0511")
 					(unit 1)
@@ -6694,7 +6694,7 @@
 			(uuid "fe52d497-7b82-405e-b272-d7dc801e8560")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0509")
 					(unit 1)
@@ -6759,7 +6759,7 @@
 			(uuid "05c94544-cc16-4f21-af10-70520bd7dcb2")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0503")
 					(unit 1)
@@ -6824,7 +6824,7 @@
 			(uuid "17d21974-3c37-48bb-ac25-b1e472659211")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0505")
 					(unit 1)
@@ -6889,7 +6889,7 @@
 			(uuid "18f915c2-0afa-49f9-8eda-a073c2a6b250")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0506")
 					(unit 1)
@@ -6954,7 +6954,7 @@
 			(uuid "d97dbf9e-99a2-4c7c-89da-1ee567d92712")
 		)
 		(instances
-			(project "pico6809"
+			(project "pico_thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04/126e01fa-2feb-44d4-8317-72ee656f9d1a"
 					(reference "#PWR0507")
 					(unit 1)
