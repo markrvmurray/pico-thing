@@ -487,7 +487,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/590d56a5-2e97-4b0b-981b-fbe0bf62d12b")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -3063,7 +3063,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/3dacd130-91a2-4e15-9ed6-72a0b88d3c54")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.38 1.27)
@@ -3601,7 +3601,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/1530b173-7dbd-4245-b218-bb2666b56911")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 9.12 0)
@@ -3790,7 +3790,7 @@
 		(property ki_fp_filters "USB*C*Receptacle*")
 		(path "/f7fab06f-9c1c-4702-8bd1-73d2069fc58a")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.62 8.73)
@@ -4252,7 +4252,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/d49be610-0791-4696-8ca3-f9a32a751254")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -4661,7 +4661,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/03cf7a2d-23f2-44dd-814d-49f0ce123803")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -5508,7 +5508,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/1ebf53b7-1908-42a2-9ae5-e0c8d8db79b6")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -6438,7 +6438,7 @@
 		)
 		(path "/71e77342-1eec-4889-b45a-5e8b7ef8ceb0")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.16 -1.33)
@@ -6928,7 +6928,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/b43b8b00-5801-47ab-a160-e40d7b68abed")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -7104,7 +7104,7 @@
 		(property ki_fp_filters "TO?92*")
 		(path "/7cecc4db-91e8-4d94-8eae-361743d0660f")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.53 1.85)
@@ -7322,7 +7322,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/2b0971e3-0c61-4fa3-b090-c74bcc0a9466")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -7670,7 +7670,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/916fd3c5-f6d5-4ccd-a030-df5a7bc15c71")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 5.78 -3.82)
@@ -8295,7 +8295,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/78daf3eb-ddf9-4144-9a4b-91b85d620da9")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 3.07 1.17)
@@ -8478,7 +8478,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/28c589d2-70ea-4a9c-a432-d7fe2be7cf05")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -9276,7 +9276,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/0dac8aac-29fe-43b8-ad0c-5f18c76cb4ea")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -10734,7 +10734,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/1f4bbbbd-836c-4fb9-9ba2-e2bd59d0c981")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 3.07 -1.17)
@@ -11461,7 +11461,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/25f9bfdb-4a16-44c6-8342-c2c1d16ec869")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -11671,7 +11671,7 @@
 		(property ki_fp_filters "TO?220*")
 		(path "/e85dd726-48a3-4cff-908d-07995bde0e34")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 7.65 -3.26)
@@ -12081,7 +12081,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/d61ee667-f8d1-4efe-915c-e6f4ae3c1c50")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.57 -1.17)
@@ -12264,7 +12264,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/354bb552-1aec-4dad-866e-ef861be07133")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -13176,7 +13176,7 @@
 		(property ki_fp_filters "DIP?16*")
 		(path "/14d98b35-2ff0-4dce-b79a-a861cfe589f1")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.16 -1.33)
@@ -13567,7 +13567,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/d0f4dc10-6af8-44c3-8542-59c1ac2f80d6")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -13666,7 +13666,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/181dda13-4e2a-4e22-95b0-634ff2785354")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -14014,7 +14014,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/8fb44f82-9cf4-43ef-8492-883163edd1df")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -15473,7 +15473,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/470fcc5d-5ae6-4e53-8d7e-bb0e5993ae7f")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -15660,7 +15660,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/ae5e4a3e-99f4-4216-9721-79882c21628e")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -15870,7 +15870,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/7cafa77f-860c-4bdd-8587-199e02a595e2")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 3.07 1.17)
@@ -16053,7 +16053,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/0809b386-ba6f-450d-bc0b-5599c2337272")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.97 3.72)
@@ -16504,7 +16504,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/4d2e7f62-2720-4824-8999-3924a30c08d1")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.57 -1.17)
@@ -16870,7 +16870,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/692d9b55-a105-4302-adb7-62116f183419")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -19563,7 +19563,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/415087b3-c107-4a38-8442-313b749490af")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 3.92)
@@ -19968,7 +19968,7 @@
 		(property ki_fp_filters "RaspberryPi?Pico?Common* RaspberryPi?Pico?Original*")
 		(path "/f51d8138-31d5-4cb9-bb79-e32e2bfe5c79")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 12.7 -12.7)
@@ -21146,7 +21146,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/360ccc9d-a3bc-4936-a842-d08c89d2869f")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -21320,7 +21320,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/8484d9d1-f811-4608-971d-5d5c5dc4654a")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -23618,7 +23618,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/052e4c20-cafa-4df2-8edb-53931b425758")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.57 1.17)
@@ -23801,7 +23801,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/479315d9-ee33-4e4e-b552-678837dbd777")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -24322,7 +24322,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/b6d91bb9-ccc0-4e04-89d2-8d277e298386")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -25686,7 +25686,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/e95257c0-307a-4c69-b199-6c519234172b")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -25860,7 +25860,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/9b4eb601-0c99-4511-a7bc-0df87d11d090")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -3.159698 -2.315)
@@ -27585,7 +27585,7 @@
 		(property ki_fp_filters "TO?220*")
 		(path "/fcad0a0f-d58d-4c7e-a0b2-8c2d5c208602")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 7.65 -3.26)
@@ -27821,7 +27821,7 @@
 		(property ki_fp_filters "DIP*W7.62mm*")
 		(path "/39dd31af-8435-43d0-963c-915eb9acbab3")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.16 -1.33)
@@ -28363,7 +28363,7 @@
 		(property ki_fp_filters "MountingHole*")
 		(path "/9882e82b-9a68-4f76-bd0d-378dcdecbe6f")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -28461,7 +28461,7 @@
 		)
 		(path "/33fbf659-fb5e-4b14-bd1d-39f601a388d4")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.16 -1.33)
@@ -29953,7 +29953,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/b55d44b5-9877-4f21-941e-284037ae74ac")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -30360,7 +30360,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/73c7b043-6e4a-488b-94c5-17de1f4bca51")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.57 -1.17)
@@ -30825,7 +30825,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ca534f11-3744-42b0-9d98-920530a1ec30")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 9.12 0)
@@ -31172,7 +31172,7 @@
 		(property ki_fp_filters "Crystal*")
 		(path "/d7d7f554-2a7a-4743-9c06-1c0b6b9aca92")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 0.6 1.74)
@@ -31388,7 +31388,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/9db4fd81-a688-44de-8fdd-4c6972969b74")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -31928,7 +31928,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/73cd2faf-17b6-4ff4-86bf-f6a5d414948a")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 3.07 1.17)
@@ -32540,7 +32540,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/cdd31821-4e89-4936-a8b7-5fce8e9ff1ed")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -37548,7 +37548,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/c7e17b07-5ec9-4c67-a6e3-bbb2b4cc7076")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -37954,7 +37954,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/c0fe96a1-b5ab-4dbd-bebb-fa110ef8572a")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -38164,7 +38164,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/901d2a84-f278-4efb-b8be-90894dbe59e9")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 6.46)
@@ -38399,7 +38399,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/7f85e4dd-0925-4b9a-a1d4-321e5b092b52")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -39273,7 +39273,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/7aba1e56-527b-434b-9ac2-e119cc3be1b9")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -39447,7 +39447,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/5997cc92-2c82-43a3-a7f6-4c2262c8d43e")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -39982,7 +39982,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/3cd71074-bc87-45ff-a9b0-3d6a940fe525")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.29 -1.236)
@@ -40192,7 +40192,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/73fcb2a4-f97a-4d97-bd60-9d10e1a88220")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)
@@ -40365,7 +40365,7 @@
 		)
 		(path "/c5af47b5-6fda-4840-b399-b0b4a5866484")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.16 -1.33)
@@ -40855,7 +40855,7 @@
 		(property ki_fp_filters "DIP*W15.24mm*")
 		(path "/2f3e477c-dfbe-4e11-978b-54f880f049c6")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.16 -1.33)
@@ -41499,7 +41499,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/1086eb00-551d-469b-9141-225c0330b29a")
 		(sheetname "/")
-		(sheetfile "pico_thing.kicad_sch")
+		(sheetfile "pico-thing.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.04 0)

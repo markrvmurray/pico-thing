@@ -615,7 +615,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "pico_thing.kicad_pro",
+    "filename": "pico-thing.kicad_pro",
     "version": 3
   },
   "net_settings": {
