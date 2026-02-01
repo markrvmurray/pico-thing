@@ -6,10 +6,10 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-01-17")
+		(date "2026-02-11")
 		(rev "${VERSION}")
 		(company "GTA")
-		(comment 1 "© 2026 Mark R V Murray")
+		(comment 1 "© Mark R V Murray")
 	)
 	(lib_symbols
 		(symbol "Connector:DE15_Socket_HighDensity_MountingHoles"
@@ -5164,7 +5164,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Dsub:DSUB-15-HD_Socket_Horizontal_P2.29x1.90mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm"
+		(property "Footprint" "Connector_Dsub:DSUB-15-HD_Socket_Horizontal_P2.29x2.54mm_EdgePinOffset8.35mm_Housed_MountingHolesOffset10.89mm"
 			(at 184.15 92.71 0)
 			(effects
 				(font

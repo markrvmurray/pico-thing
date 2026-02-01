@@ -6,12 +6,119 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-01-17")
+		(date "2026-02-11")
 		(rev "${VERSION}")
 		(company "GTA")
-		(comment 1 "© 2026 Mark R V Murray")
+		(comment 1 "© Mark R V Murray")
 	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_02x20_Odd_Even"
 			(pin_names
 				(offset 1.016)
@@ -4438,6 +4545,12 @@
 		(uuid "b60b2230-2631-4258-816a-8b74b0d4d737")
 	)
 	(junction
+		(at 157.48 105.41)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bae8d888-9270-40af-838c-c670d1258430")
+	)
+	(junction
 		(at 60.96 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5339,6 +5452,16 @@
 	)
 	(wire
 		(pts
+			(xy 157.48 105.41) (xy 157.48 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e973967-1b0c-4c22-ad51-e7331b922c3e")
+	)
+	(wire
+		(pts
 			(xy 231.14 104.14) (xy 241.3 104.14)
 		)
 		(stroke
@@ -5939,6 +6062,16 @@
 	)
 	(wire
 		(pts
+			(xy 165.1 102.87) (xy 165.1 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52bd919d-339d-4c52-b639-fc2e6b00d89d")
+	)
+	(wire
+		(pts
 			(xy 77.47 148.59) (xy 71.12 148.59)
 		)
 		(stroke
@@ -6116,6 +6249,16 @@
 			(type default)
 		)
 		(uuid "65251ddf-e7d5-4eab-9fb5-dfdadad61b6d")
+	)
+	(wire
+		(pts
+			(xy 157.48 102.87) (xy 157.48 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67845b00-42f7-4a49-990d-603e83d16ca7")
 	)
 	(bus
 		(pts
@@ -7426,6 +7569,16 @@
 			(type default)
 		)
 		(uuid "f1bc6cb4-48d8-4579-9b64-2579afb04c3a")
+	)
+	(wire
+		(pts
+			(xy 165.1 105.41) (xy 157.48 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f29d01bc-1e96-446f-b1cd-73e60583788c")
 	)
 	(wire
 		(pts
@@ -10572,6 +10725,72 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 165.1 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "67540d7f-4643-41de-9a0f-e95433fb2c67")
+		(property "Reference" "TP402"
+			(at 163.576 98.0439 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.354 100.8379 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D3.80mm_Drill2.0mm"
+			(at 170.18 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 170.18 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 165.1 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5144685c-db9d-44c0-a9aa-eca0cc48ac67")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "TP402")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "MarkM:22V10")
 		(at 138.43 67.31 0)
 		(unit 1)
@@ -11107,6 +11326,72 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
 					(reference "C404")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 157.48 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7fd13b1b-b9ce-49ff-858c-bb4146a1f062")
+		(property "Reference" "TP401"
+			(at 155.956 98.0439 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.734 100.8379 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D3.80mm_Drill2.0mm"
+			(at 162.56 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 162.56 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 157.48 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "66145289-269c-4294-bbba-71286932640f")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "TP401")
 					(unit 1)
 				)
 			)
@@ -12440,7 +12725,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H13mm"
+		(property "Footprint" "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-100x"
 			(at 196.85 38.1 0)
 			(effects
 				(font
@@ -12611,6 +12896,72 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
 					(reference "#PWR0424")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 157.48 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f36e5400-e5f1-456f-a89d-9d611acb4ab3")
+		(property "Reference" "#PWR0431"
+			(at 157.48 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.274 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 157.48 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b3006f79-fa54-4b56-80c7-c149128ed90f")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "#PWR0431")
 					(unit 1)
 				)
 			)
