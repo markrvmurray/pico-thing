@@ -4300,6 +4300,156 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:BAT42"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BAT42"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+				(at 0 -4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.vishay.com/docs/85660/bat42.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "30V 0.2A Small Signal Schottky Diode, DO-35"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?35*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "BAT42_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BAT42_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "MarkM:22V10"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -8051,6 +8201,70 @@
 			(embedded_fonts no)
 		)
 	)
+	(rectangle
+		(start 233.68 208.28)
+		(end 266.7 213.36)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 221 133 0 1)
+		)
+		(uuid 591bdd8b-728e-4e72-b95c-06166138f74b)
+	)
+	(rectangle
+		(start 394.9446 58.3946)
+		(end 394.97 58.42)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid 7c97da46-f516-43d0-bb2f-90074dd07ceb)
+	)
+	(rectangle
+		(start 347.98 41.91)
+		(end 381 49.53)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 221 133 0 1)
+		)
+		(uuid 7ff5f08f-12bd-4e0c-9ad2-6ef2d66464d5)
+	)
+	(rectangle
+		(start 45.72 231.14)
+		(end 71.12 233.68)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 221 133 0 1)
+		)
+		(uuid c0291f5c-78d1-4d71-9bfd-89aacffbeddc)
+	)
+	(rectangle
+		(start 381 44.45)
+		(end 407.67 57.15)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 221 133 0 1)
+		)
+		(uuid eb7ae8e0-9d39-495b-af08-dcabcee0b6c2)
+	)
 	(text "Interface for common\nLCD modules."
 		(exclude_from_sim no)
 		(at 394.208 163.068 0)
@@ -8081,6 +8295,16 @@
 		)
 		(uuid "4daa91d6-0671-405d-98ca-2534d6663156")
 	)
+	(text "This reset must be added with\na bodge wire from U405."
+		(exclude_from_sim no)
+		(at 250.19 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4f2135ae-f3b5-48b4-8edc-d079f93dbdf9")
+	)
 	(text "Debugger interface."
 		(exclude_from_sim no)
 		(at 356.108 33.782 0)
@@ -8090,6 +8314,16 @@
 			)
 		)
 		(uuid "5b8edd7a-487a-4371-8735-6debcb5108dc")
+	)
+	(text "NOTE! Transistor change!"
+		(exclude_from_sim no)
+		(at 58.42 232.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6b371f50-78d8-4cc5-9810-baab4efda42d")
 	)
 	(text "Show when power-on\nis asserted by the\nPico."
 		(exclude_from_sim no)
@@ -8131,6 +8365,16 @@
 		)
 		(uuid "b17acf77-c0fd-4671-b53d-324bffd76c0e")
 	)
+	(text "These signals are swapped, so\nmust be fixed with bodge wires\nclose to A101"
+		(exclude_from_sim no)
+		(at 364.49 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "b6d8004e-5969-4555-943a-ed908bcb931f")
+	)
 	(text "This USB channel will be used to privide\nhigh-speed pseudo-serial traffic to the\nMC6809, as well as allowing bulk-block\ntraffic for networked mass storage."
 		(exclude_from_sim no)
 		(at 259.588 114.046 0)
@@ -8141,9 +8385,19 @@
 		)
 		(uuid "cef5cd4b-0305-40dd-9af5-c6b109779556")
 	)
-	(text "This is so the Pico can detect\nwhen it is powered, but the 5V\nelectronics are not."
+	(text "This is a bodge diode. Fit to the bottom\nof the board to U103 pins 6 and 6."
 		(exclude_from_sim no)
-		(at 391.922 55.118 0)
+		(at 133.35 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "e218aacf-afcd-417c-bbe1-d6d9014e46e2")
+	)
+	(text "This is so the Pico can\ndetect when it is powered,\nbut the 5V electronics\nare not. Drat. The PGA2350\nuses this pin for SRAM.\nDO NOT FIT."
+		(exclude_from_sim no)
+		(at 394.462 51.308 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8160,6 +8414,27 @@
 			)
 		)
 		(uuid "fb1dd993-9b98-4d14-b5ce-350fdc01a330")
+	)
+	(text_box ""
+		(exclude_from_sim no)
+		(at 113.03 214.63 0)
+		(size 40.64 5.08)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 221 133 0 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "4551c95a-1540-4b23-a02d-16f8980affdd")
 	)
 	(junction
 		(at 99.06 259.08)
@@ -8216,6 +8491,12 @@
 		(uuid "25994262-6d3a-4211-960b-547a6983d07e")
 	)
 	(junction
+		(at 115.57 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "27127a95-7bf9-4b1c-aa33-c1bba72c09e7")
+	)
+	(junction
 		(at 303.53 165.1)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8256,6 +8537,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5d8ad55b-806c-4201-ae25-5cca0fd6ef89")
+	)
+	(junction
+		(at 92.71 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5e3cb35b-d1c0-4e3b-b535-a6aad3b69eff")
 	)
 	(junction
 		(at 393.7 72.39)
@@ -9430,6 +9717,16 @@
 	)
 	(wire
 		(pts
+			(xy 107.95 219.71) (xy 115.57 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09351878-77ce-436a-9dc0-f036ae721811")
+	)
+	(wire
+		(pts
 			(xy 377.19 176.53) (xy 379.73 176.53)
 		)
 		(stroke
@@ -10180,7 +10477,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 226.06) (xy 111.76 226.06)
+			(xy 123.19 226.06) (xy 115.57 226.06)
 		)
 		(stroke
 			(width 0)
@@ -10670,6 +10967,16 @@
 	)
 	(wire
 		(pts
+			(xy 115.57 219.71) (xy 115.57 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "488fc65e-332d-4555-bd8d-4daeb0c6eda1")
+	)
+	(wire
+		(pts
 			(xy 297.18 69.85) (xy 294.64 69.85)
 		)
 		(stroke
@@ -10917,6 +11224,16 @@
 			(type default)
 		)
 		(uuid "54a86829-db8d-4391-affd-ea7b0043685e")
+	)
+	(wire
+		(pts
+			(xy 219.71 275.59) (xy 224.79 275.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54c50a7a-69f3-42b6-9514-9f146f516724")
 	)
 	(bus
 		(pts
@@ -11247,6 +11564,16 @@
 			(type default)
 		)
 		(uuid "61908f8f-daee-4600-a3bb-b6c95cd1ce01")
+	)
+	(wire
+		(pts
+			(xy 100.33 219.71) (xy 92.71 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61ceb466-f83e-4a60-aed7-43fc16ed5be7")
 	)
 	(bus
 		(pts
@@ -12240,6 +12567,16 @@
 	)
 	(wire
 		(pts
+			(xy 92.71 226.06) (xy 96.52 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "944dfac7-834d-4d19-8e83-414e6c39e7cc")
+	)
+	(wire
+		(pts
 			(xy 214.63 209.55) (xy 214.63 207.01)
 		)
 		(stroke
@@ -12337,6 +12674,16 @@
 			(type default)
 		)
 		(uuid "99f6d0cf-8af3-45d3-9157-8ddf87e960c9")
+	)
+	(wire
+		(pts
+			(xy 115.57 226.06) (xy 111.76 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a81dee3-6a98-4d9f-90fb-5be700974fef")
 	)
 	(wire
 		(pts
@@ -12710,6 +13057,16 @@
 	)
 	(wire
 		(pts
+			(xy 92.71 219.71) (xy 92.71 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acc2ee08-2173-46d7-a260-f8c13f414629")
+	)
+	(wire
+		(pts
 			(xy 102.87 187.96) (xy 102.87 195.58)
 		)
 		(stroke
@@ -12830,7 +13187,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 226.06) (xy 96.52 226.06)
+			(xy 91.44 226.06) (xy 92.71 226.06)
 		)
 		(stroke
 			(width 0)
@@ -15588,16 +15945,6 @@
 		)
 		(uuid "b27846df-36b9-457b-862b-6959aeac296e")
 	)
-	(label "~{Reset}"
-		(at 262.89 205.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b358ff7b-9086-46a7-95b4-94171b409da2")
-	)
 	(label "D_{7}"
 		(at 375.92 199.39 180)
 		(effects
@@ -15627,6 +15974,16 @@
 			(justify right bottom)
 		)
 		(uuid "b604d2ef-a31e-4ca1-bd09-384031853dde")
+	)
+	(label "~{Reset_{HD}}"
+		(at 262.89 205.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b661d13d-4e91-4d47-bca2-671458dfceb0")
 	)
 	(label "(Trace-B)"
 		(at 341.63 132.08 270)
@@ -15659,7 +16016,7 @@
 		(uuid "b92591a1-167b-4ea4-af21-0593a1d777f1")
 	)
 	(label "POWER"
-		(at 114.3 226.06 0)
+		(at 123.19 226.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15667,6 +16024,16 @@
 			(justify left bottom)
 		)
 		(uuid "ba5624d6-9ed0-4d07-adc5-558860e1d560")
+	)
+	(label "~{Reset_{HD}}"
+		(at 219.71 275.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bac440fe-ab66-4a87-82e7-c46e287bf750")
 	)
 	(label "~{WR}"
 		(at 262.89 255.27 180)
@@ -17404,6 +17771,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Diode:BAT42")
+		(at 104.14 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1f3069de-8244-44ff-9394-503c706ba900")
+		(property "Reference" "D999"
+			(at 110.1725 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT42"
+			(at 103.8225 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 104.14 224.155 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/85660/bat42.pdf"
+			(at 104.14 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "30V 0.2A Small Signal Schottky Diode, DO-35"
+			(at 104.14 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "6e01c4bd-584d-4d3c-8fd2-fa506bc9a9f1")
+		)
+		(pin "1"
+			(uuid "d4317932-2d12-49df-88b5-09629a3957fe")
+		)
+		(instances
+			(project ""
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "D999")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 50.8 264.16 0)
 		(unit 1)
@@ -18853,7 +19287,7 @@
 		(dnp no)
 		(uuid "39dd31af-8435-43d0-963c-915eb9acbab3")
 		(property "Reference" "U103"
-			(at 104.14 217.17 0)
+			(at 111.76 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18861,7 +19295,7 @@
 			)
 		)
 		(property "Value" "74HCT125"
-			(at 104.14 219.71 0)
+			(at 97.79 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21613,7 +22047,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2N7000"
+		(property "Value" "TN0606"
 			(at 72.39 227.3299 0)
 			(effects
 				(font
@@ -22937,7 +23371,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b43b8b00-5801-47ab-a160-e40d7b68abed")
 		(property "Reference" "R118"
 			(at 394.716 66.2939 0)
@@ -23764,7 +24198,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ca534f11-3744-42b0-9d98-920530a1ec30")
 		(property "Reference" "R119"
 			(at 394.716 76.4539 0)
@@ -25782,6 +26216,16 @@
 		(pin "~{CS_{ATA}}" input
 			(at 224.79 240.03 180)
 			(uuid "2fbfe544-4aac-43ee-b106-2f3a760a78bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{Reset_{HD}}" input
+			(at 224.79 275.59 180)
+			(uuid "90eb6236-922b-4273-9ca2-a185119fa9c5")
 			(effects
 				(font
 					(size 1.27 1.27)

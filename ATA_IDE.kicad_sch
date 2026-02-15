@@ -4329,7 +4329,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Poeer-on reset as the main\nreset is used to ccontrol\nthe MC6809."
+	(text "Power-on reset as the main\nsystem reset is used to control\nthe MC6809."
 		(exclude_from_sim no)
 		(at 264.414 48.514 0)
 		(effects
@@ -4339,7 +4339,7 @@
 		)
 		(uuid "55cd7085-97a4-4d48-a9ff-134e9dcea317")
 	)
-	(text "The below two bidirectional registers\nplus the logic in the two GALs gives\nus big-endian 16-bit word reads and\nwrites in the data register and packed\n8-bit reads and writes elwhere. No\nmemory locations are wasted."
+	(text "The below two bidirectional registers\nplus the logic in the two GALs gives\nus big-endian 16-bit word reads and\nwrites in the data register and packed\n8-bit reads and writes elsewhere. No\nmemory locations are wasted."
 		(exclude_from_sim no)
 		(at 98.806 94.488 0)
 		(effects
@@ -7727,16 +7727,6 @@
 		)
 		(uuid "319bfb26-2fd4-4f33-87d8-faa6a04f6a89")
 	)
-	(label "~{Reset_{HD}}"
-		(at 254 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3393f2a8-ee9d-4c01-916e-4c192804c45a")
-	)
 	(label "DMARQ"
 		(at 210.82 127 180)
 		(effects
@@ -8684,6 +8674,17 @@
 			(justify right)
 		)
 		(uuid "afdcc234-c10e-478c-969a-36bda88acb3a")
+	)
+	(hierarchical_label "~{Reset_{HD}}"
+		(shape input)
+		(at 254 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d176dff4-9fbc-46ee-b81a-e60e2e344187")
 	)
 	(hierarchical_label "D_{[0..7]}"
 		(shape input)
