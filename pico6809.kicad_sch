@@ -8202,8 +8202,8 @@
 		)
 	)
 	(rectangle
-		(start 233.68 208.28)
-		(end 266.7 213.36)
+		(start 233.68 207.01)
+		(end 266.7 214.63)
 		(stroke
 			(width 0)
 			(type solid)
@@ -8253,8 +8253,8 @@
 		(uuid c0291f5c-78d1-4d71-9bfd-89aacffbeddc)
 	)
 	(rectangle
-		(start 381 44.45)
-		(end 407.67 57.15)
+		(start 381 45.72)
+		(end 407.67 58.42)
 		(stroke
 			(width 0)
 			(type solid)
@@ -8275,33 +8275,36 @@
 		)
 		(uuid "08728f00-b204-4f7c-8ad1-409f224df3ca")
 	)
-	(text "This potentiometer should\nbe fitted external, on/near\nthe LCD."
+	(text "This potentiometer should\nbe fitted externally, on or\nnear the LCD."
 		(exclude_from_sim no)
-		(at 358.394 162.814 0)
+		(at 343.154 162.814 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "21703cc5-654a-415b-a3a4-5ef1e03af303")
 	)
 	(text "This serial port will only get\nused for debugging, as it is \nalso conected to the video Pico\nfor the main console I/O."
 		(exclude_from_sim no)
-		(at 371.348 137.414 0)
+		(at 361.188 138.684 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "4daa91d6-0671-405d-98ca-2534d6663156")
 	)
-	(text "This reset must be added with\na bodge wire from U405."
+	(text "This reset must be added with\na bodge wire from U405 ~{Reset_{HD}}\non pin 9999."
 		(exclude_from_sim no)
-		(at 250.19 210.82 0)
+		(at 233.68 210.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "4f2135ae-f3b5-48b4-8edc-d079f93dbdf9")
 	)
@@ -8345,13 +8348,14 @@
 		)
 		(uuid "6e7e2630-cd4e-4586-8bb4-31c61a33764e")
 	)
-	(text "Fit a jumper here while\npowered down to wipe the\nbacked-up RSAM."
+	(text "Fit a jumper here while\npowered down to wipe the\nbacked-up RAM."
 		(exclude_from_sim no)
-		(at 327.66 193.548 0)
+		(at 312.42 193.548 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "96f41aac-6060-45e9-970d-7cd474df7df7")
 	)
@@ -8377,15 +8381,17 @@
 	)
 	(text "This USB channel will be used to privide\nhigh-speed pseudo-serial traffic to the\nMC6809, as well as allowing bulk-block\ntraffic for networked mass storage."
 		(exclude_from_sim no)
-		(at 259.588 114.046 0)
+		(at 239.268 114.046 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
+			(href "#4")
 		)
 		(uuid "cef5cd4b-0305-40dd-9af5-c6b109779556")
 	)
-	(text "This is a bodge diode. Fit to the bottom\nof the board to U103 pins 6 and 6."
+	(text "This is a bodge diode. Fit to the bottom\nof the board to U103 pins 5 and 6."
 		(exclude_from_sim no)
 		(at 133.35 217.17 0)
 		(effects
@@ -8395,13 +8401,14 @@
 		)
 		(uuid "e218aacf-afcd-417c-bbe1-d6d9014e46e2")
 	)
-	(text "This is so the Pico can\ndetect when it is powered,\nbut the 5V electronics\nare not. Drat. The PGA2350\nuses this pin for SRAM.\nDO NOT FIT."
+	(text "This is so the Pico can\ndetect when it is powered,\nbut the 5V electronics\naren't. Drat. The PGA2350\nuses this pin for SRAM.\nDO NOT FIT."
 		(exclude_from_sim no)
-		(at 394.462 51.308 0)
+		(at 381.762 52.578 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "f7264fc7-e59f-4f55-b7af-9b18f435d5c0")
 	)
@@ -15975,7 +15982,7 @@
 		)
 		(uuid "b604d2ef-a31e-4ca1-bd09-384031853dde")
 	)
-	(label "~{Reset_{HD}}"
+	(label "~{Reset}"
 		(at 262.89 205.74 180)
 		(effects
 			(font

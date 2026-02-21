@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "af3f7d72-efb8-4e36-ab79-e04bda8726cd")
-	(paper "A3")
+	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
 		(date "2026-01-17")
@@ -4341,11 +4341,12 @@
 	)
 	(text "The below two bidirectional registers\nplus the logic in the two GALs gives\nus big-endian 16-bit word reads and\nwrites in the data register and packed\n8-bit reads and writes elsewhere. No\nmemory locations are wasted."
 		(exclude_from_sim no)
-		(at 98.806 94.488 0)
+		(at 81.026 94.488 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "7b43773b-1bd6-4ae7-956f-05c77234b010")
 	)
@@ -7667,16 +7668,6 @@
 		)
 		(uuid "18729344-a8a2-4036-94b2-48dd0ddfdbd4")
 	)
-	(label "~{Reset_{HD}}"
-		(at 208.28 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "196df74c-ccd8-4b5f-bd62-f3cdcab963a5")
-	)
 	(label "DD_{13}"
 		(at 237.49 116.84 0)
 		(effects
@@ -8619,6 +8610,17 @@
 			(justify right)
 		)
 		(uuid "4f2ae407-4677-4256-92d5-2581cfe8f8de")
+	)
+	(hierarchical_label "~{Reset_{HD}}"
+		(shape input)
+		(at 208.28 95.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "519d5a6d-1688-4031-9ba4-5116eb6033ca")
 	)
 	(hierarchical_label "~{CS_{ATA}}"
 		(shape input)

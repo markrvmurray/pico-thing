@@ -398,12 +398,12 @@
 	(net 245 "/DAT RAM and System RAM/RAM Extension/A_{8}")
 	(net 246 "/DAT RAM and System RAM/RAM Extension/PA_{14}")
 	(net 247 "Net-(Q103-G)")
-	(net 248 "Net-(R117-Pad2)")
+	(net 248 "Net-(D999-K)")
 	(net 249 "/USB+")
 	(net 250 "/USB-")
 	(net 251 "Net-(U405-REF)")
 	(net 252 "Net-(U405-CT)")
-	(net 253 "/ATA IDE Interface/~{Reset_{HD}}")
+	(net 253 "/~{Reset_{HD}}")
 	(net 254 "Net-(U405-~{RESIN})")
 	(net 255 "unconnected-(U405-RESET-Pad6)")
 	(net 256 "/CS_{LCD}")
@@ -3495,7 +3495,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 253 "/ATA IDE Interface/~{Reset_{HD}}")
+			(net 253 "/~{Reset_{HD}}")
 			(pinfunction "~{RESET}")
 			(pintype "open_collector")
 			(uuid "ac43d56e-cdcb-453e-ab82-ebda8c995058")
@@ -3703,7 +3703,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 248 "Net-(R117-Pad2)")
+			(net 248 "Net-(D999-K)")
 			(pintype "passive")
 			(uuid "0561c845-4662-4bbb-a11d-8884b7101ba7")
 		)
@@ -6916,7 +6916,7 @@
 		(path "/b43b8b00-5801-47ab-a160-e40d7b68abed")
 		(sheetname "/")
 		(sheetfile "pico6809.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start 1.04 0)
 			(end 1.81 0)
@@ -7051,7 +7051,7 @@
 				)
 			)
 		)
-		(property "Value" "2N7000"
+		(property "Value" "TN0606"
 			(at 1.27 2.79 0)
 			(layer "F.Fab")
 			(uuid "3485fceb-d451-438b-9675-e71996998541")
@@ -14301,7 +14301,7 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3.4*2.1mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3.4mm width 2.1mm Capacitor")
 		(property "Reference" "C406"
-			(at 6.33 0.24 0)
+			(at 1.25 2.145 0)
 			(layer "F.SilkS")
 			(uuid "be36f6b5-99e1-48e6-b3de-b845b289f836")
 			(effects
@@ -21426,6 +21426,265 @@
 			)
 		)
 	)
+	(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+		(layer "F.Cu")
+		(uuid "8b8f09d7-84f2-47a9-afe1-e6d00ecff89b")
+		(at 19.055 132.275 90)
+		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
+		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 7.62mm  length 4mm diameter 2mm")
+		(property "Reference" "D999"
+			(at 3.81 -2.12 90)
+			(layer "F.SilkS")
+			(uuid "08411c6b-a8e4-4f2c-beba-d52cc216e056")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "BAT42"
+			(at 3.81 0.215 90)
+			(layer "F.Fab")
+			(uuid "093e4d5c-fa54-4ddc-ae0f-678615222705")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/85660/bat42.pdf"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb6b5a4d-6157-4a46-9b4b-43a0843f0607")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "30V 0.2A Small Signal Schottky Diode, DO-35"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71930e20-0ca6-4ca6-9812-954e3d465ef5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "D*DO?35*")
+		(path "/1f3069de-8244-44ff-9394-503c706ba900")
+		(sheetname "/")
+		(sheetfile "pico6809.kicad_sch")
+		(attr through_hole)
+		(fp_line
+			(start 2.53 -1.12)
+			(end 2.53 1.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "06a03e9c-fcb7-4489-a38a-da7b9e606290")
+		)
+		(fp_line
+			(start 2.41 -1.12)
+			(end 2.41 1.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "938cde73-504f-4784-a1a1-55d617ca99bb")
+		)
+		(fp_line
+			(start 2.29 -1.12)
+			(end 2.29 1.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cc79aea2-c85c-49ca-8a9e-bb25c9327d7b")
+		)
+		(fp_line
+			(start 6.58 0)
+			(end 5.93 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "15e6bcdd-5b7e-4c87-9714-220d073939dd")
+		)
+		(fp_line
+			(start 1.04 0)
+			(end 1.69 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "956475d5-5e9c-4343-8198-ab8f68d015d1")
+		)
+		(fp_rect
+			(start 1.69 -1.12)
+			(end 5.93 1.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "f4ac50aa-c4a9-4c32-a9c1-bba9dd3afe5b")
+		)
+		(fp_rect
+			(start -1.05 -1.25)
+			(end 8.67 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "74adf103-8efe-45fe-8c62-bafe7ae2783e")
+		)
+		(fp_line
+			(start 2.51 -1)
+			(end 2.51 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5b3b2c72-6fbd-49dc-97b5-367a69014d60")
+		)
+		(fp_line
+			(start 2.41 -1)
+			(end 2.41 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ef8bf869-17b9-4b81-99be-9f8adc2e20d2")
+		)
+		(fp_line
+			(start 2.31 -1)
+			(end 2.31 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "df1d0505-59ef-49ea-9f0d-030a6ddbb91e")
+		)
+		(fp_line
+			(start 7.62 0)
+			(end 5.81 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "650845d4-fefd-482d-9841-958cfefb2140")
+		)
+		(fp_line
+			(start 0 0)
+			(end 1.81 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8e4bc4cb-badb-4cdc-bad5-9e21e6cdc953")
+		)
+		(fp_rect
+			(start 1.81 -1)
+			(end 5.81 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "34011bd0-8b09-4d03-882e-ef94c846c52e")
+		)
+		(fp_text user "K"
+			(at 0 -1.8 90)
+			(layer "F.SilkS")
+			(uuid "6782e682-7926-468d-9109-ddbef82eb14b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "K"
+			(at 0 -1.8 90)
+			(layer "F.Fab")
+			(uuid "9e6c7663-d50d-4a1e-bc0f-94ad4d16c32d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 4.11 0 90)
+			(layer "F.Fab")
+			(uuid "ae3c8556-9f07-4742-bb38-9e877a600d55")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at 0 0 90)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
+			(net 248 "Net-(D999-K)")
+			(pinfunction "K")
+			(pintype "passive")
+			(uuid "4f22dc84-0955-4479-9472-7ce98fb0e6ab")
+		)
+		(pad "2" thru_hole circle
+			(at 7.62 0 90)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 90 "/POWER")
+			(pinfunction "A")
+			(pintype "passive")
+			(uuid "ecaae89b-d406-465d-86f9-6918676504e5")
+		)
+		(embedded_fonts no)
+		(model "${KICAD9_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Package_DIP:DIP-32_W15.24mm"
 		(layer "F.Cu")
 		(uuid "8c616356-39f0-42ed-afe0-f3f0b0954765")
@@ -22139,7 +22398,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 253 "/ATA IDE Interface/~{Reset_{HD}}")
+			(net 253 "/~{Reset_{HD}}")
 			(pintype "passive")
 			(uuid "ff6643c4-ec90-4f37-9a87-07ecce7e93b8")
 		)
@@ -24774,7 +25033,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.147059)
-			(net 253 "/ATA IDE Interface/~{Reset_{HD}}")
+			(net 253 "/~{Reset_{HD}}")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(uuid "93312288-8aa7-4341-b8e7-8d0ecdc69aea")
@@ -27806,7 +28065,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/39dd31af-8435-43d0-963c-915eb9acbab3")
+		(path "/6c5445a0-4316-4b41-b445-e4c060ad4bb9")
 		(sheetname "/")
 		(sheetfile "pico6809.kicad_sch")
 		(attr through_hole)
@@ -28022,7 +28281,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 248 "Net-(R117-Pad2)")
+			(net 248 "Net-(D999-K)")
 			(pintype "tri_state")
 			(uuid "c203a3d9-1882-4b91-811c-095e8a064231")
 		)
@@ -30813,7 +31072,7 @@
 		(path "/ca534f11-3744-42b0-9d98-920530a1ec30")
 		(sheetname "/")
 		(sheetfile "pico6809.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start 9.12 0)
 			(end 8.35 0)
@@ -41866,6 +42125,19 @@
 			)
 		)
 	)
+	(gr_text "This is a bodge diode fitted to U103, pins 5 and 6."
+		(at 24.765 158.115 90)
+		(layer "F.Fab")
+		(uuid "b09eaecf-370d-4b7b-8314-5d07d6558eca")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+	)
 	(segment
 		(start 295.27 98.685)
 		(end 295.27 96.395)
@@ -41997,14 +42269,6 @@
 		(uuid "f2681267-0e97-43ed-814f-0c0aaf4a0d7e")
 	)
 	(segment
-		(start 55.88 124.455)
-		(end 55.88 124.46)
-		(width 0.2)
-		(layer "F.Cu")
-		(net 3)
-		(uuid "8a79e6c3-3c33-417a-b04a-74970390de92")
-	)
-	(segment
 		(start 66.04 139.7)
 		(end 66.04 152.4)
 		(width 0.2)
@@ -42123,14 +42387,6 @@
 		(layer "B.Cu")
 		(net 3)
 		(uuid "d90dd624-2bca-490e-ba56-de9eccad9c0a")
-	)
-	(segment
-		(start 55.88 124.455)
-		(end 55.88 124.46)
-		(width 0.2)
-		(layer "B.Cu")
-		(net 3)
-		(uuid "decc0077-8739-43e4-9500-c73f4d6bcfbe")
 	)
 	(segment
 		(start 72.39 139.7)
@@ -53077,14 +53333,6 @@
 		(uuid "123d808a-f0c2-4665-8070-d6133f23b85f")
 	)
 	(segment
-		(start 55.875 134.62)
-		(end 55.88 134.615)
-		(width 0.2)
-		(layer "F.Cu")
-		(net 90)
-		(uuid "36bc24a1-4502-4dfa-995e-d2a053ff380c")
-	)
-	(segment
 		(start 54.61 118.11)
 		(end 53.34 119.38)
 		(width 0.2)
@@ -53659,14 +53907,6 @@
 		(layer "B.Cu")
 		(net 105)
 		(uuid "a86f1373-26e1-45d1-897c-3fefc97d97a2")
-	)
-	(segment
-		(start 36.85 113.03)
-		(end 36.83 113.05)
-		(width 0.5)
-		(layer "B.Cu")
-		(net 105)
-		(uuid "ab326a9b-2c0d-4869-a19d-65bdd8966a36")
 	)
 	(segment
 		(start 62.23 113.03)
@@ -55267,14 +55507,6 @@
 		(layer "B.Cu")
 		(net 165)
 		(uuid "416812d8-413b-45a1-ae94-cee8d93f2209")
-	)
-	(segment
-		(start 55.875 129.54)
-		(end 55.88 129.535)
-		(width 0.2)
-		(layer "B.Cu")
-		(net 165)
-		(uuid "8a0cbf48-fe02-49e3-a5a8-4b2c831500ef")
 	)
 	(segment
 		(start 53.34 129.54)
@@ -60963,14 +61195,6 @@
 		(layer "F.Cu")
 		(net 248)
 		(uuid "2898c253-2269-419a-870c-06bb645b89de")
-	)
-	(segment
-		(start 55.88 137.16)
-		(end 55.88 137.155)
-		(width 0.2)
-		(layer "F.Cu")
-		(net 248)
-		(uuid "3693a2cb-598b-468b-8f33-e37c0e1e83d7")
 	)
 	(segment
 		(start 55.88 203.2)
