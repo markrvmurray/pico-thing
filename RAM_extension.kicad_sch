@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "d2d18d6a-ac5a-4d42-8deb-80959c130707")
-	(paper "A3")
+	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
 		(date "2026-01-17")
@@ -3226,7 +3226,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 68.58) (xy 59.69 80.01)
+			(xy 59.69 74.93) (xy 59.69 80.01)
 		)
 		(stroke
 			(width 0)
@@ -6132,7 +6132,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "18cc2168-2fa8-44ae-815f-3e057b60038d")
 		(property "Reference" "U501"
 			(at 146.9233 69.85 0)
@@ -6292,10 +6291,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "21b99a92-03c7-4e9b-9213-0cb02100748a")
 		(property "Reference" "J501"
-			(at 50.8 73.66 0)
+			(at 50.8 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6303,7 +6301,7 @@
 			)
 		)
 		(property "Value" "Conn_02x16_Counter_Clockwise"
-			(at 50.8 76.2 0)
+			(at 50.8 97.79 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6574,7 +6572,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 59.69 68.58 0)
+		(at 59.69 74.93 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6582,7 +6580,7 @@
 		(dnp no)
 		(uuid "5a4cba64-53cf-484c-8f7b-6abf5d23f44b")
 		(property "Reference" "#PWR0511"
-			(at 59.69 72.39 0)
+			(at 59.69 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6591,7 +6589,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 61.976 65.786 0)
+			(at 61.976 72.136 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6599,7 +6597,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 68.58 0)
+			(at 59.69 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6608,7 +6606,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 68.58 0)
+			(at 59.69 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6617,7 +6615,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 59.69 68.58 0)
+			(at 59.69 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
