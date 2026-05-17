@@ -67,7 +67,7 @@ The AM93L422 is in a non-standard **0.4"-wide 22-pin DIP**. Turned-pin sockets i
 | J106, J107 | 3.81mm 2-way terminal block — schematic specifies Metz Connect Type 086 RT034 02HBLC; not surfaced on Farnell, **Phoenix Contact 1827127** (Farnell [3704993](https://uk.farnell.com/phoenix-contact/1827127/terminal-block-pluggable-2pos/dp/3704993)) is a pin-compatible 3.81mm 2-way pluggable substitute. |
 | J111 | DC barrel jack **DCJ200-10-A-K1-K** | [2673246](https://uk.farnell.com/gct-global-connector-technology/dcj200-10-a-k1-k/dc-power-jack-5a-20vdc-black/dp/2673246) |
 | J401 | 2×20 IDC shrouded box header **T821140A1S100CEU** | [2215314](https://uk.farnell.com/amphenol/t821140a1s100ceu/header-vertical-2-54mm-40way/dp/2215314) |
-| J605 | HDMI-A right-angle | [1841357](https://uk.farnell.com/) *(verify)* |
+| J605 | HDMI-A receptacle, **Molex 208658-1001** (replaces Amphenol 10029449 spec) | [3465045](https://uk.farnell.com/dp/3465045) |
 | J110 | 1×16 turned-pin SIL socket | use Harwin D01-99020-01 ([177850](https://uk.farnell.com/harwin/d01-99020-01/socket-sil-20way/dp/177850)) cut to 16 |
 | J201, J501 | 2×16 pin header (the *anti-clockwise* in the footprint name is a numbering convention only — any vertical 2×16 header fits) | Harwin M52 or break from 2×40 strip |
 | J101/J105/J603/J606 | 1×3 pin header | Harwin M20 series |
@@ -106,6 +106,5 @@ For a single board build, single-quantity Farnell pricing is fine. For 5 boards 
 ## What I didn't verify
 
 - All "verify suffix" SKUs — the search returned the family but not a specific stocked variant.
-- HDMI receptacle (J605) Farnell SKU — search returned the part family; the exact 10029449-001RLF SKU needs a direct Farnell catalogue check.
 - Metz Connect 2-way terminal block — exact Type 086 RT034 02HBLC SKU not surfaced; Phoenix Contact 1827127 is offered as a pin-compatible alternative.
 - Prices: these are tier-1 (qty 1) snippets from search results, not confirmed cart totals. **Always re-check at the Farnell cart before ordering.**

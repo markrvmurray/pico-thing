@@ -279,10 +279,6 @@
         ""
       ],
       [
-        "footprint_link_issues|495300|977900|21b99a92-03c7-4e9b-9213-0cb02100748a|00000000-0000-0000-0000-000000000000|||",
-        ""
-      ],
-      [
         "footprint_link_issues|609600|1333500|1cac3cbc-cd36-48a8-8048-c622e5d018c9|00000000-0000-0000-0000-000000000000|||",
         ""
       ],
@@ -839,7 +835,7 @@
         "uuid": "215409df-a257-4cc0-9f14-08549787a6bf"
       }
     ],
-    "used_designators": "",
+    "used_designators": "J607",
     "variants": []
   },
   "sheets": [
@@ -854,10 +850,6 @@
     [
       "49c7c052-6822-4880-8537-e7ba444e2933",
       "ATA IDE Interface"
-    ],
-    [
-      "126e01fa-2feb-44d4-8317-72ee656f9d1a",
-      "RAM Extension Mezzanine Board"
     ],
     [
       "c4ca67c6-76e5-421a-bbcd-f847c7b14e69",

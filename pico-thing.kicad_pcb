@@ -31534,7 +31534,7 @@
 				)
 			)
 		)
-		(property "Value" "HDMI_A"
+		(property "Value" "Molex 208658-1001"
 			(at 0 5.9 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31546,7 +31546,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/inputoutput/io_audiovideodigitaldata_hdmi.pdf"
+		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/2086581001"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31559,7 +31559,7 @@
 				)
 			)
 		)
-		(property "Description" "HDMI type A connector"
+		(property "Description" "Molex 208658-1001"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31572,7 +31572,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Verify Farnell SKU for 10029449-001RLF horizontal HDMI-A receptacle."
+		(property "BOM Comments" ""
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31585,7 +31585,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "3465045"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31598,7 +31598,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Amphenol ICC"
+		(property "Manufacturer" "Molex"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31611,7 +31611,7 @@
 				)
 			)
 		)
-		(property "MPN" "10029449-001RLF"
+		(property "MPN" "208658-1001"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")

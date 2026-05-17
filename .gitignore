@@ -32,6 +32,9 @@ _autosave*
 Thumbs.db
 desktop.ini
 
+# Editor / IDE local-history (VS Code "Local History" extension, Cursor, etc.)
+.history/
+
 # KiCad internal caches
 *.kicad_mod-bak*
 *.pretty/*.kicad_mod-bak*

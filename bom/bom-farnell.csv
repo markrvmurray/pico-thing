@@ -20,7 +20,7 @@ J110,1,Pin socket 1×16 2.54mm,Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm
 J111,1,Barrel jack DC 2.0mm,Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal,DCJ200-10-A-K1-K,GCT,2673246,1.18,Stocked,uk.farnell.com,5A 20VDC PCB-mount DC power jack.
 J201+J501,2,Pin header 2×16 2.54mm,MarkM:PinHeader_2x16_P2.54mm_Vertical_AntiClockwise,M52-5071645,Harwin,1593411,1.30,Stocked,uk.farnell.com,Anti-clockwise pinout is a footprint convention only — use any vertical 2×16 header.
 J401,1,IDC box header 2×20 2.54mm (PATA),Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical,T821140A1S100CEU,Amphenol,2215314,2.15,Stocked,uk.farnell.com,Shrouded 40-way box header for 40-pin IDC ribbon.
-J605,1,HDMI Type A receptacle horizontal,Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal,10029449-001RLF,Amphenol ICC,1841357,1.75,Stocked,uk.farnell.com,HDMI Type A right-angle SMT/THT hybrid.
+J605,1,Molex 208658-1001,Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal,208658-1001,Molex,3465045,—,Stocked,uk.farnell.com,HDMI Type A receptacle. Schematic footprint is for Amphenol 10029449 — confirm Molex 208658-1001 pad/peg geometry matches before fab.
 JP401+JP601+JP602,3,Solder jumpers,Jumper:SolderJumper-2_P1.3mm,—,—,—,0.00,—,—,PCB pad only — no BOM part.
 Q101+Q102,2,SUP90P06,Package_TO_SOT_THT:TO-220-3_Vertical,SUP90P06-09L-E3,Vishay,1684069,1.85,Stocked,uk.farnell.com,P-channel power MOSFET 60V (TrenchFET).
 Q103+Q105,2,TN0606 (TN0604 substitute),Package_TO_SOT_THT:TO-92_Inline,TN0604N3-G,Microchip,2851581,0.50,Stocked,uk.farnell.com,Pin-compatible N-ch MOSFET; user notes original TN0606 obtained from eBay.

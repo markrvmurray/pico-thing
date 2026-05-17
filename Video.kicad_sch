@@ -5712,7 +5712,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 109.22) (xy 252.73 109.22)
+			(xy 241.3 109.22) (xy 252.73 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5722,7 +5722,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 114.3) (xy 252.73 114.3)
+			(xy 241.3 114.3) (xy 252.73 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5732,7 +5732,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 104.14) (xy 240.03 104.14)
+			(xy 228.6 104.14) (xy 231.14 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5812,7 +5812,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 101.6) (xy 252.73 101.6)
+			(xy 241.3 101.6) (xy 252.73 101.6)
 		)
 		(stroke
 			(width 0)
@@ -6032,7 +6032,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 99.06) (xy 252.73 99.06)
+			(xy 241.3 99.06) (xy 252.73 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6152,7 +6152,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 104.14) (xy 252.73 104.14)
+			(xy 241.3 104.14) (xy 252.73 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6532,7 +6532,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 96.52) (xy 252.73 96.52)
+			(xy 241.3 96.52) (xy 252.73 96.52)
 		)
 		(stroke
 			(width 0)
@@ -6712,7 +6712,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 99.06) (xy 240.03 99.06)
+			(xy 228.6 99.06) (xy 231.14 99.06)
 		)
 		(stroke
 			(width 0)
@@ -6722,7 +6722,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 111.76) (xy 240.03 111.76)
+			(xy 228.6 111.76) (xy 231.14 111.76)
 		)
 		(stroke
 			(width 0)
@@ -6752,7 +6752,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 101.6) (xy 240.03 101.6)
+			(xy 228.6 101.6) (xy 231.14 101.6)
 		)
 		(stroke
 			(width 0)
@@ -6902,7 +6902,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 114.3) (xy 240.03 114.3)
+			(xy 228.6 114.3) (xy 231.14 114.3)
 		)
 		(stroke
 			(width 0)
@@ -6912,7 +6912,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 109.22) (xy 240.03 109.22)
+			(xy 228.6 109.22) (xy 231.14 109.22)
 		)
 		(stroke
 			(width 0)
@@ -7032,7 +7032,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 111.76) (xy 252.73 111.76)
+			(xy 241.3 111.76) (xy 252.73 111.76)
 		)
 		(stroke
 			(width 0)
@@ -7062,7 +7062,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 96.52) (xy 240.03 96.52)
+			(xy 228.6 96.52) (xy 231.14 96.52)
 		)
 		(stroke
 			(width 0)
@@ -7112,7 +7112,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 106.68) (xy 252.73 106.68)
+			(xy 241.3 106.68) (xy 252.73 106.68)
 		)
 		(stroke
 			(width 0)
@@ -7132,7 +7132,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 106.68) (xy 240.03 106.68)
+			(xy 228.6 106.68) (xy 231.14 106.68)
 		)
 		(stroke
 			(width 0)
@@ -7191,7 +7191,7 @@
 		(uuid "18d92a36-c9d6-4f7f-987e-48d452fbb16d")
 	)
 	(label "ck+"
-		(at 250.19 111.76 0)
+		(at 246.38 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7201,7 +7201,7 @@
 		(uuid "1bb5b1e6-2316-4b8e-bac5-43cbe64d1311")
 	)
 	(label "D2+"
-		(at 237.49 96.52 180)
+		(at 228.6 96.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7211,7 +7211,7 @@
 		(uuid "1d58ed19-e7c2-49da-91c4-c36da9867eca")
 	)
 	(label "d0-"
-		(at 250.19 109.22 0)
+		(at 246.38 109.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7221,7 +7221,7 @@
 		(uuid "20ac66d8-c261-4e43-9620-43b1fc1b57d5")
 	)
 	(label "d1+"
-		(at 250.19 101.6 0)
+		(at 246.38 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7251,7 +7251,7 @@
 		(uuid "2c9a40a5-fc9a-4312-a1ce-3b92ada3688e")
 	)
 	(label "d0+"
-		(at 250.19 106.68 0)
+		(at 246.38 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7271,7 +7271,7 @@
 		(uuid "385bdd93-b4da-4f3f-86fe-36d46880985e")
 	)
 	(label "CK-"
-		(at 237.49 114.3 180)
+		(at 228.6 114.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7281,7 +7281,7 @@
 		(uuid "387d0180-4d01-4884-a449-1a1ee6aa3ad2")
 	)
 	(label "ck-"
-		(at 250.19 114.3 0)
+		(at 246.38 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7291,7 +7291,7 @@
 		(uuid "3ef0cdd5-f5af-4163-81c6-20d9c5273015")
 	)
 	(label "d2+"
-		(at 250.19 96.52 0)
+		(at 246.38 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7301,7 +7301,7 @@
 		(uuid "40101e81-e401-476b-af31-e041cbe613f8")
 	)
 	(label "D1+"
-		(at 237.49 101.6 180)
+		(at 228.6 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7341,7 +7341,7 @@
 		(uuid "590f4360-3759-484c-830b-c0e2029365c1")
 	)
 	(label "D0+"
-		(at 237.49 106.68 180)
+		(at 228.6 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7361,7 +7361,7 @@
 		(uuid "606759a5-fbda-48a4-8f7a-b9eb32586dad")
 	)
 	(label "D2-"
-		(at 237.49 99.06 180)
+		(at 228.6 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7451,7 +7451,7 @@
 		(uuid "97eebf70-5874-472c-a25c-2642b7f8ab94")
 	)
 	(label "D0-"
-		(at 237.49 109.22 180)
+		(at 228.6 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7521,7 +7521,7 @@
 		(uuid "d5987d82-5907-4066-8522-f4f85f923240")
 	)
 	(label "CK+"
-		(at 237.49 111.76 180)
+		(at 228.6 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7541,7 +7541,7 @@
 		(uuid "d916bc4e-d9a0-4650-8b14-b93b21c4f6bd")
 	)
 	(label "D1-"
-		(at 237.49 104.14 180)
+		(at 228.6 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7591,7 +7591,7 @@
 		(uuid "eb362702-aa6a-4f0d-b165-fc02a4cbd53e")
 	)
 	(label "d1-"
-		(at 250.19 104.14 0)
+		(at 246.38 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7601,7 +7601,7 @@
 		(uuid "f396cbe5-ff7b-496d-94e9-5be9cac40f3d")
 	)
 	(label "d2-"
-		(at 250.19 99.06 0)
+		(at 246.38 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8633,7 +8633,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04")
-		(at 245.11 101.6 270)
+		(at 236.22 101.6 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8643,7 +8643,7 @@
 		(dnp no)
 		(uuid "40b03f87-f2e5-41fc-8b02-94a2749b23c7")
 		(property "Reference" "RN601"
-			(at 245.11 91.44 90)
+			(at 236.22 91.44 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8653,7 +8653,7 @@
 			)
 		)
 		(property "Value" "270"
-			(at 245.11 93.726 90)
+			(at 236.22 93.726 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8663,7 +8663,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
-			(at 245.11 108.585 90)
+			(at 236.22 108.585 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8674,7 +8674,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CAT16.pdf"
-			(at 245.11 101.6 0)
+			(at 236.22 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8685,7 +8685,7 @@
 			)
 		)
 		(property "Description" "4 resistor network, parallel topology"
-			(at 245.11 101.6 0)
+			(at 236.22 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8696,7 +8696,7 @@
 			)
 		)
 		(property "BOM Comments" "Verify Farnell SKU for 271 (270Ω) variant — confirmed family stocked."
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8707,7 +8707,7 @@
 			)
 		)
 		(property "Farnell" ""
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8718,7 +8718,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8729,7 +8729,7 @@
 			)
 		)
 		(property "MPN" "CAT16-271J4LF"
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9353,6 +9353,152 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:HDMI_A")
+		(at 262.89 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48cfaf2c-0107-44c7-a2d4-c09d98597f63")
+		(property "Reference" "J605"
+			(at 268.224 90.424 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Molex 208658-1001"
+			(at 275.082 126.492 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_Video:HDMI_A_Molex_208658-1001_Horizontal"
+			(at 263.525 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://en.wikipedia.org/wiki/HDMI"
+			(at 263.525 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "HDMI type A connector"
+			(at 262.89 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "3465045"
+			(at 262.89 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b2041f9d-4619-4f6c-8e8d-8f85c49e904d")
+		)
+		(pin "7"
+			(uuid "10b1a52e-851d-4c05-95c5-3d893852fb7d")
+		)
+		(pin "1"
+			(uuid "189be890-4593-41bc-81e1-0cba2ae26d22")
+		)
+		(pin "8"
+			(uuid "4f067939-5491-4766-8e38-fe0b1959aa76")
+		)
+		(pin "3"
+			(uuid "f602b963-bd4f-4818-b4ba-b81b7af802a6")
+		)
+		(pin "6"
+			(uuid "7bbd1443-7d32-4185-8f4c-29ad9495c422")
+		)
+		(pin "9"
+			(uuid "b585c1cf-3672-4dc9-9643-3140a2bf4b67")
+		)
+		(pin "11"
+			(uuid "41214be7-bdec-4ce8-8fb4-d0d03a542242")
+		)
+		(pin "5"
+			(uuid "0f650309-bd1f-40c0-aa1d-8fe393edf4ec")
+		)
+		(pin "4"
+			(uuid "bc98ed4c-070e-4807-a396-ed4d32729849")
+		)
+		(pin "10"
+			(uuid "41fb4ac0-1bba-4253-9448-5bf87cacec05")
+		)
+		(pin "12"
+			(uuid "a29b3aca-c0a3-41f8-a3f2-c50f03bbfe40")
+		)
+		(pin "13"
+			(uuid "eadd3b32-69fd-4e02-9468-eb5cfee49b45")
+		)
+		(pin "14"
+			(uuid "25180eb5-f6f5-49d7-a84c-04b135aca097")
+		)
+		(pin "15"
+			(uuid "b6ecc34c-7df2-4d23-9cd2-44e120cf0308")
+		)
+		(pin "16"
+			(uuid "4c9ced73-d8cb-496f-a705-8e5faaeeffcd")
+		)
+		(pin "17"
+			(uuid "a32d950f-0601-4d5a-85da-7751986fe07c")
+		)
+		(pin "18"
+			(uuid "a8053a06-64a0-4ca0-9b72-496e78cd5887")
+		)
+		(pin "19"
+			(uuid "625d6c74-071c-4ccc-b14d-8f77c9d8a73d")
+		)
+		(pin "SH"
+			(uuid "ef29c627-1d1d-4dc8-bce2-64b5ebfde72a")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "J605")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 212.09 97.79 0)
 		(unit 1)
@@ -9743,7 +9889,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04")
-		(at 245.11 111.76 270)
+		(at 236.22 111.76 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9753,7 +9899,7 @@
 		(dnp no)
 		(uuid "74c3ef42-c0a5-4909-8c82-1f3b50db035e")
 		(property "Reference" "RN602"
-			(at 245.11 119.126 90)
+			(at 236.22 119.126 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9763,7 +9909,7 @@
 			)
 		)
 		(property "Value" "270"
-			(at 245.11 117.094 90)
+			(at 236.22 117.094 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9773,7 +9919,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
-			(at 245.11 118.745 90)
+			(at 236.22 118.745 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9784,7 +9930,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CAT16.pdf"
-			(at 245.11 111.76 0)
+			(at 236.22 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9795,7 +9941,7 @@
 			)
 		)
 		(property "Description" "4 resistor network, parallel topology"
-			(at 245.11 111.76 0)
+			(at 236.22 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9806,7 +9952,7 @@
 			)
 		)
 		(property "BOM Comments" "Verify Farnell SKU for 271 (270Ω) variant — confirmed family stocked."
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9817,7 +9963,7 @@
 			)
 		)
 		(property "Farnell" ""
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9828,7 +9974,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9839,7 +9985,7 @@
 			)
 		)
 		(property "MPN" "CAT16-271J4LF"
-			(at 0 0 0)
+			(at -8.89 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11308,186 +11454,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
 					(reference "#PWR0612")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:HDMI_A")
-		(at 262.89 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d9966a30-2199-4d74-be9f-0ec07c23a67b")
-		(property "Reference" "J605"
-			(at 274.32 115.5699 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "HDMI_A"
-			(at 274.32 118.1099 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal"
-			(at 263.525 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/inputoutput/io_audiovideodigitaldata_hdmi.pdf"
-			(at 263.525 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "HDMI type A connector"
-			(at 262.89 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM Comments" "Verify Farnell SKU for 10029449-001RLF horizontal HDMI-A receptacle."
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Farnell" ""
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol ICC"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "10029449-001RLF"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "9"
-			(uuid "f31fe5fe-d08b-4d92-8346-26bfbe8bec12")
-		)
-		(pin "10"
-			(uuid "c8d7c2bd-3478-4b89-9a53-a0126e388661")
-		)
-		(pin "4"
-			(uuid "75eb4331-c146-4cba-98a8-4a5aba74df47")
-		)
-		(pin "11"
-			(uuid "7f776edc-a1b8-408c-80ab-d2f586b88228")
-		)
-		(pin "5"
-			(uuid "938fe150-ae0a-4966-b269-2c0fb4858e4b")
-		)
-		(pin "13"
-			(uuid "018137f1-2be7-48fd-b3f6-eeeb0f844204")
-		)
-		(pin "16"
-			(uuid "9e0bb11c-f9fe-4e18-9b33-0c96f1180978")
-		)
-		(pin "14"
-			(uuid "0bb26b56-47c3-4c2c-a825-fd543f489770")
-		)
-		(pin "15"
-			(uuid "305c5226-ce10-46e6-b77f-2dcb2970c9dc")
-		)
-		(pin "6"
-			(uuid "3e1e1d89-8fbc-4b64-a6b0-b998438d71f8")
-		)
-		(pin "12"
-			(uuid "d61a9ad1-66ca-4c97-a6d7-11998f206fc8")
-		)
-		(pin "3"
-			(uuid "144a4614-287b-4671-acf2-3b4c017b90da")
-		)
-		(pin "2"
-			(uuid "1daa6ecf-b524-4d9b-b291-3591524da733")
-		)
-		(pin "1"
-			(uuid "25b5004a-2a41-48b2-ae40-75ca95f9950b")
-		)
-		(pin "8"
-			(uuid "e3e81366-7922-4490-8f93-c556448d75cc")
-		)
-		(pin "7"
-			(uuid "ba65e8b8-0b4c-4a7e-afc6-21fdb69fe72c")
-		)
-		(pin "17"
-			(uuid "aeda93c5-d32a-4280-afea-8b84048084c1")
-		)
-		(pin "18"
-			(uuid "ebcd1eda-fcf4-493c-942b-6a59ddd45c73")
-		)
-		(pin "19"
-			(uuid "32d6ee40-1b3b-43f3-ab0f-0502fc00c525")
-		)
-		(pin "SH"
-			(uuid "adb18043-bec7-4750-846a-2a0bd52d8ff7")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "J605")
 					(unit 1)
 				)
 			)
