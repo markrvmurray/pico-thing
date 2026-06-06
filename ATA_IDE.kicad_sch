@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-05-24")
+		(date "2026-06-06")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
