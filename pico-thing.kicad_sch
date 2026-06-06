@@ -32346,7 +32346,7 @@
 				)
 			)
 		)
-		(property "Value" "STPS10H100CT"
+		(property "Value" "STPS20L25CT"
 			(at 83.058 149.606 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32367,7 +32367,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10h100c.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps20l25c.pdf"
 			(at 86.36 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -32389,7 +32389,7 @@
 				)
 			)
 		)
-		(property "Farnell" "9907319"
+		(property "Farnell" "9803459"
 			(at 86.36 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -32411,7 +32411,7 @@
 				)
 			)
 		)
-		(property "MPN" "STPS10H100CT"
+		(property "MPN" "STPS20L25CT"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

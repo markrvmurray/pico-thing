@@ -7,7 +7,7 @@ The full machine-readable BOM is in [`bom-farnell.csv`](bom-farnell.csv). This d
 ## Source-of-truth status
 
 - Schematic uses the `Farnell` field name (mapped from canonical `element14`). The analyzer currently shows **0 MPNs and only 2 Farnell SKUs populated** in the schematic — every other line was looked up from scratch.
-- Existing populated lines: `STPS10H100CT → 9907319`, `TN0606 → 2851582` (note: 2851582 is the older non-RoHS SKU; the live RoHS SKU is **2851581** for TN0604N3-G).
+- Existing populated lines: `STPS20L25CT → 9803459`, `TN0606 → 2851582` (note: 2851582 is the older non-RoHS SKU; the live RoHS SKU is **2851581** for TN0604N3-G).
 
 ## Obsolete / surplus-only — user sources from eBay
 
@@ -32,7 +32,7 @@ The full machine-readable BOM is in [`bom-farnell.csv`](bom-farnell.csv). This d
 | U405 | 1 | **TL7705BCP** | TI | [2323742](https://uk.farnell.com/texas-instruments/tl7705bcp/voltage-supervisor-1-8ma-18v-dip/dp/2323742) | £1.45 |
 | Q101, Q102 | 2 | **SUP90P06-09L-E3** | Vishay | [1684069](https://uk.farnell.com/vishay/sup90p06-09l-e3/mosfet-p-to-220/dp/1684069) | £1.85 |
 | Q401 | 1 | **BC547B** | onsemi | [1017673](https://uk.farnell.com/on-semiconductor/bc547b/transistor-npn-to-92/dp/1017673) | £0.07 |
-| D109, D601 | 2 | **STPS10H100CT** | STMicro | [9907319](https://uk.farnell.com/stmicroelectronics/stps10h100ct/diode-schottky-2x5a-100v/dp/9907319) | — |
+| D109, D601 | 2 | **STPS20L25CT** | STMicro | [9803459](https://uk.farnell.com/stmicroelectronics/stps20l25ct/diode-schottky-2x10a-25v/dp/9803459) | — |
 
 (Substitution note: **TL7705BCP** is the in-production B-grade replacement for the schematic's TL7705**A** — same DIP-8 pinout, tighter spec.)
 
