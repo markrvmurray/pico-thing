@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-02-11")
+		(date "2026-05-24")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -3717,171 +3717,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Crystal_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "Y"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Crystal_Small"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Two pin crystal, small symbol"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "quartz ceramic resonator oscillator"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Crystal*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Crystal_Small_0_1"
-				(polyline
-					(pts
-						(xy -1.27 -0.762) (xy -1.27 0.762)
-					)
-					(stroke
-						(width 0.381)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.762 -1.524)
-					(end 0.762 1.524)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -0.762) (xy 1.27 0.762)
-					)
-					(stroke
-						(width 0.381)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Crystal_Small_1_1"
-				(pin passive line
-					(at -2.54 0 0)
-					(length 1.27)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 0 180)
-					(length 1.27)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:D_Schottky_Dual_CommonCathode_AKA"
 			(pin_names
 				(offset 0.762)
@@ -5168,6 +5003,198 @@
 						(effects
 							(font
 								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "MarkM:Crystal_GND2_Small"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Y"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Crystal_GND2_Small"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Three pin crystal, GND on pin 2, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "quartz ceramic resonator oscillator"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Crystal*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Crystal_GND2_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -0.762) (xy -1.27 0.762)
+					)
+					(stroke
+						(width 0.381)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 -1.905) (xy 1.27 -1.905) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 -1.524)
+					(end 0.762 1.524)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -0.762) (xy 1.27 0.762)
+					)
+					(stroke
+						(width 0.381)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Crystal_GND2_Small_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.635)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.762 0.762)
 							)
 						)
 					)
@@ -9231,13 +9258,24 @@
 	)
 	(text "Interface for common\nHD44780 LCD modules."
 		(exclude_from_sim no)
-		(at 205.74 196.85 0)
+		(at 199.644 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "08728f00-b204-4f7c-8ad1-409f224df3ca")
+	)
+	(text "External 5V applied."
+		(exclude_from_sim no)
+		(at 78.994 259.842 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "08728f00-b204-4f7c-8ad1-409f224df3ca")
+		(uuid "1521b4bb-4222-4fee-9ab7-2f5607cfec37")
 	)
 	(text "On v1.0 of the board, USB+ and\nUSB- are switched. They need to\nbe cut close to the PGA2350 and\nswapped over with bodge wires."
 		(exclude_from_sim no)
@@ -9250,19 +9288,30 @@
 		)
 		(uuid "167eb825-8c5d-4f7a-b909-61bdff42c74f")
 	)
-	(text "This potentiometer should\nbe fitted externally, on\nor near the LCD."
+	(text "5V for the CPU, RAM\nand glue logic is on."
 		(exclude_from_sim no)
-		(at 170.18 196.85 0)
+		(at 134.62 220.472 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
+		(uuid "190aef2e-d0fa-46da-828c-9c01834c20a5")
+	)
+	(text "This potentiometer should\nbe fitted externally, on\nor near the LCD."
+		(exclude_from_sim no)
+		(at 159.258 196.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
 		(uuid "21703cc5-654a-415b-a3a4-5ef1e03af303")
 	)
-	(text "Shows that ~{Reset}\nis asserted. Must be\npowered from +3.3V\nfor the P-Channel\nMOSFET to work."
+	(text "Shows that ~{Reset}\nis asserted. Must be\npowered from +3.3V\nfor the P-Channel\nMOSFET to work. Due\nto board placement,\nthis has its own 3.3V\nsource."
 		(exclude_from_sim no)
-		(at 179.07 167.64 0)
+		(at 175.26 168.91 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9270,6 +9319,16 @@
 			(justify left)
 		)
 		(uuid "4380f3b7-067b-4ad1-8141-bd3b019899c9")
+	)
+	(text "3.3V power rom\nthe Pico."
+		(exclude_from_sim no)
+		(at 116.84 161.798 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "43ad99d8-8a8a-443a-87d3-db0721b1fd28")
 	)
 	(text "This serial port connector will\nonly get used for debugging, as\nthe signals are also conected to\nthe video Pico for the main console."
 		(exclude_from_sim no)
@@ -9282,13 +9341,14 @@
 		)
 		(uuid "4daa91d6-0671-405d-98ca-2534d6663156")
 	)
-	(text "+5V power is under control of the host\nto ensure we don't drive current into\nunpowered circuit elements."
+	(text "+5V power is under control of the Pico\nto ensure we don't drive current into\nunpowered circuit elements."
 		(exclude_from_sim no)
-		(at 72.898 276.86 0)
+		(at 59.436 276.606 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "50be572b-3451-468f-9848-d5653783952e")
 	)
@@ -9302,13 +9362,26 @@
 		)
 		(uuid "5b8edd7a-487a-4371-8735-6debcb5108dc")
 	)
-	(text "Shows when power-on\nis asserted by the Pico."
+	(text "5V power to\nthe Pico\n"
 		(exclude_from_sim no)
-		(at 138.43 257.81 0)
+		(at 94.234 161.798 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
+			(href "#1")
+		)
+		(uuid "5c40df96-f77c-4d7e-88d0-818fa65db3b8")
+	)
+	(text "Shows when power-on\nis asserted by the Pico."
+		(exclude_from_sim no)
+		(at 142.24 263.144 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
 		)
 		(uuid "6e29ee86-5661-4553-b77d-9addd4b1b9eb")
 	)
@@ -9322,6 +9395,16 @@
 		)
 		(uuid "8cc62101-9870-4730-8e11-dd57201409fc")
 	)
+	(text "Boot Select for unbricking."
+		(exclude_from_sim no)
+		(at 290.576 60.198 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c3c28bd2-dc27-4b43-a343-cdec188cacaf")
+	)
 	(text "We use the HD reset signal here\nbecause the more general MC6809\nreset is used to control the\nMC6809 by the Pico. (v1.0 of the\nPCB missed this track, so it must\nbe placed by a bodge wire)"
 		(exclude_from_sim no)
 		(at 226.06 224.79 0)
@@ -9333,23 +9416,26 @@
 		)
 		(uuid "d0c654c9-f61b-4384-bfdc-697d5143b83e")
 	)
-	(text "This RP2350B breakout is way faster than the\nMC6809 guest, and is used to provide hosting\nservice. The MC6809 has no ROM, so this host\nprovides snippets of code to perform the\nstartup, booting and general housekeeping."
+	(text "This RP2350B breakout is way faster than the\nMC6809 guest, and is used to provide hosting\nservice. The MC6809 has no ROM, so this host\nprovides snippets of code to perform the\nstartup, booting and general housekeeping.\n\nWhile not a RPii Pico, I generally refer to\nit as \"the Pico\"."
 		(exclude_from_sim no)
-		(at 325.12 127 0)
+		(at 308.864 127.508 0)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "d480e35b-db29-4d5f-8bb1-b48f28b70a2b")
 	)
-	(text "Show when the privileged\nTask 0 is active."
+	(text "Show when the\nprivileged Task\n0 is active."
 		(exclude_from_sim no)
-		(at 135.89 158.75 0)
+		(at 132.08 162.306 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
+			(href "#4")
 		)
 		(uuid "f6afd13b-8299-4dbc-8808-90778c3998b4")
 	)
@@ -9793,24 +9879,12 @@
 		(uuid "249526eb-c8e5-477d-b1e6-14e6f464f698")
 	)
 	(no_connect
-		(at 364.49 121.92)
-		(uuid "5a7e5ba6-5b9e-4a31-8a03-89ff6ac7f67e")
-	)
-	(no_connect
-		(at 364.49 119.38)
-		(uuid "60a4737e-d421-49e6-ada0-54b290ad262b")
-	)
-	(no_connect
 		(at 166.37 113.03)
 		(uuid "778db27d-9bbb-433b-8179-57aa0479a143")
 	)
 	(no_connect
 		(at 351.79 82.55)
 		(uuid "8dcce97c-6134-48d7-bbce-54e2b1a0d1f8")
-	)
-	(no_connect
-		(at 364.49 124.46)
-		(uuid "9db550f2-04ae-4f1a-8c08-d235f35cc316")
 	)
 	(no_connect
 		(at 50.8 256.54)
@@ -10867,7 +10941,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 121.92) (xy 364.49 121.92)
+			(xy 361.95 121.92) (xy 373.38 121.92)
 		)
 		(stroke
 			(width 0)
@@ -11114,16 +11188,6 @@
 			(type default)
 		)
 		(uuid "17f99249-75d0-42f5-9781-0bf69cef468d")
-	)
-	(wire
-		(pts
-			(xy 326.39 208.28) (xy 326.39 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1808ccbd-5bf2-428d-90bc-585999c755e8")
 	)
 	(wire
 		(pts
@@ -12687,6 +12751,16 @@
 	)
 	(wire
 		(pts
+			(xy 396.24 104.14) (xy 396.24 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c364bdd-f536-4e2e-8886-86f2976e8890")
+	)
+	(wire
+		(pts
 			(xy 67.31 146.05) (xy 67.31 185.42)
 		)
 		(stroke
@@ -13577,7 +13651,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 124.46) (xy 364.49 124.46)
+			(xy 361.95 124.46) (xy 373.38 124.46)
 		)
 		(stroke
 			(width 0)
@@ -13794,6 +13868,16 @@
 			(type default)
 		)
 		(uuid "8eeb4119-a79d-40e8-bdb5-252638c2f37d")
+	)
+	(wire
+		(pts
+			(xy 396.24 101.6) (xy 387.35 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f63f1ca-59a1-4f78-ba2b-6de78b104d45")
 	)
 	(wire
 		(pts
@@ -14084,16 +14168,6 @@
 			(type default)
 		)
 		(uuid "9cff460c-d9b1-4364-b1fb-10b02947b681")
-	)
-	(wire
-		(pts
-			(xy 314.96 208.28) (xy 314.96 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ddb6d2e-067b-4718-9af2-975ef157b6d5")
 	)
 	(bus
 		(pts
@@ -15187,6 +15261,16 @@
 	)
 	(wire
 		(pts
+			(xy 217.17 58.42) (xy 222.25 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2272ce3-a816-4726-a63d-d44d5d44bbd4")
+	)
+	(wire
+		(pts
 			(xy 95.25 267.97) (xy 92.71 267.97)
 		)
 		(stroke
@@ -15357,7 +15441,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 119.38) (xy 364.49 119.38)
+			(xy 361.95 119.38) (xy 373.38 119.38)
 		)
 		(stroke
 			(width 0)
@@ -15374,6 +15458,16 @@
 			(type default)
 		)
 		(uuid "d81712e9-aca1-42c4-a558-641a201a69d4")
+	)
+	(wire
+		(pts
+			(xy 292.1 208.28) (xy 294.64 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d899cf5d-bafa-46e0-858c-be2508fcbd95")
 	)
 	(wire
 		(pts
@@ -15694,6 +15788,16 @@
 			(type default)
 		)
 		(uuid "e9002169-5c98-43b3-a7e8-554e57e37e26")
+	)
+	(wire
+		(pts
+			(xy 396.24 109.22) (xy 396.24 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e983eb85-35ea-4f43-bda5-989d1645ee0b")
 	)
 	(wire
 		(pts
@@ -16144,6 +16248,16 @@
 			(type default)
 		)
 		(uuid "fe46c2bc-cf47-440b-9117-1b3bdaf48a1a")
+	)
+	(wire
+		(pts
+			(xy 294.64 210.82) (xy 294.64 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe7c7f58-627a-45ee-9826-f3d8cd0f3a50")
 	)
 	(bus
 		(pts
@@ -17025,6 +17139,16 @@
 		)
 		(uuid "66542a18-efd7-4d79-ad99-ba8b9b707db2")
 	)
+	(label "~{NMI}"
+		(at 222.25 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6699eb0d-0f0a-4b7b-baa4-e096efe17907")
+	)
 	(label "R{slash}~{W}"
 		(at 135.89 102.87 180)
 		(effects
@@ -17245,7 +17369,7 @@
 		)
 		(uuid "7fdc05f1-f277-456e-a109-fdc4f41bfbb5")
 	)
-	(label "(Trace-E{slash}Q irq)"
+	(label "Trace-E"
 		(at 364.49 124.46 0)
 		(effects
 			(font
@@ -17455,7 +17579,7 @@
 		)
 		(uuid "953e322f-886a-4ed1-843b-fe73e63c8e7e")
 	)
-	(label "(Trace-Write-irq)"
+	(label "Trace-C"
 		(at 364.49 119.38 0)
 		(effects
 			(font
@@ -17825,7 +17949,7 @@
 		)
 		(uuid "c7d0dcaa-d6c7-4508-b029-995d6740a9d4")
 	)
-	(label "(Trace-Read-irq)"
+	(label "Trace-D"
 		(at 364.49 121.92 0)
 		(effects
 			(font
@@ -18438,83 +18562,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 326.39 208.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "04d07a4b-d5b0-4276-a477-cf890b161602")
-		(property "Reference" "#PWR0129"
-			(at 326.39 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 329.184 210.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 326.39 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 326.39 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 326.39 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "790c845f-be06-4dfd-9ba8-3ef9790947fa")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "#PWR0129")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 218.44 261.62 0)
 		(unit 1)
@@ -19058,6 +19105,84 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "TP101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 396.24 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c080b4a-5313-4f69-8d0f-db87709d4116")
+		(property "Reference" "#PWR0125"
+			(at 396.24 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 399.034 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 396.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 396.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 396.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a55005c0-7c24-4e00-9f2d-e3b07a054f25")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "#PWR0125")
 					(unit 1)
 				)
 			)
@@ -20012,6 +20137,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 396.24 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12aacbb4-2b6d-4e27-9e3a-1983901cee4a")
+		(property "Reference" "C104"
+			(at 396.748 104.394 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10n"
+			(at 397.256 108.712 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.4mm_W2.1mm_P2.50mm"
+			(at 396.24 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/45228/krseries.pdf"
+			(at 396.24 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 396.24 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "2860097"
+			(at 168.91 -154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 168.91 -154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "K104K15X7RF5TL2"
+			(at 168.91 -154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1b8fc32c-2be8-4e1d-88db-1126c53549e4")
+		)
+		(pin "1"
+			(uuid "aa997bc3-7948-4fd2-b99b-bec909e49d45")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "C104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 120.65 196.85 0)
 		(unit 1)
@@ -20931,6 +21170,17 @@
 				)
 			)
 		)
+		(property "Schematic" "https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_PGA2350_Schematic.pdf?v=1724926880"
+			(at 326.39 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "0"
 			(uuid "412e635e-052d-407d-83bd-751c7ec9b479")
 		)
@@ -21127,6 +21377,83 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "A101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 294.64 210.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "24575f06-9bcb-4a21-a82c-57f826b7381e")
+		(property "Reference" "#PWR0121"
+			(at 294.64 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 297.434 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 294.64 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f48604a-8578-4592-8a9c-721b34daa7be")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "#PWR0121")
 					(unit 1)
 				)
 			)
@@ -26007,83 +26334,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 314.96 208.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "69d0f41f-7e2c-4e56-8394-f9cc42bc28b9")
-		(property "Reference" "#PWR0121"
-			(at 314.96 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 317.754 210.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 314.96 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 314.96 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 314.96 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "741c840e-b901-47f5-b002-4ae121eaedab")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "#PWR0121")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 353.06 179.07 0)
 		(unit 1)
 		(body_style 1)
@@ -26393,6 +26643,90 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "TP104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "MarkM:Crystal_GND2_Small")
+		(at 289.56 208.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "70925381-c96f-4123-b89e-2a0e3911930c")
+		(property "Reference" "Y101"
+			(at 294.894 202.692 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "32.768kHz"
+			(at 300.228 205.232 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Crystal:Crystal_DS26_D2.0mm_L6.0mm_Horizontal_1EP_style2"
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Three pin crystal, GND on pin 2, small symbol"
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d5c9a3ad-9548-4e46-bc1b-ab853d5df5ea")
+		)
+		(pin "2"
+			(uuid "cf4ec714-77b0-449e-8bbd-f427a98cd173")
+		)
+		(pin "3"
+			(uuid "2e7d13d4-e977-4713-a131-0aa98f03ba85")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "Y101")
 					(unit 1)
 				)
 			)
@@ -28713,6 +29047,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 373.38 124.46 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "83886d9f-29fb-4555-89e1-77b9b9356c7d")
+		(property "Reference" "TP117"
+			(at 378.2061 124.46 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "E"
+			(at 375.4121 124.714 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
+			(at 373.38 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 373.38 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "29cd2591-643f-40ed-882f-234b2fa8c390")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "TP117")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 212.09 142.24 0)
 		(mirror y)
@@ -30743,6 +31156,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 373.38 119.38 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b53b021f-0b54-4bb4-843b-ee7480600349")
+		(property "Reference" "TP114"
+			(at 378.2061 119.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "E"
+			(at 375.4121 119.634 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
+			(at 373.38 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 373.38 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "187002f8-e2fd-4d93-9d1c-2a09fdb58aaa")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "TP114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 391.16 38.1 0)
 		(unit 1)
@@ -31755,6 +32247,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 373.38 121.92 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cbd91520-fbc8-4b3f-8a21-429980b71eb9")
+		(property "Reference" "TP115"
+			(at 378.2061 121.92 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "E"
+			(at 375.4121 122.174 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
+			(at 373.38 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 373.38 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "23a41ba7-22df-452c-a173-d555cba94323")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "TP115")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:D_Schottky_Dual_CommonCathode_AKA")
 		(at 86.36 148.59 90)
 		(unit 1)
@@ -31775,7 +32346,7 @@
 				)
 			)
 		)
-		(property "Value" "STPS60L30CW"
+		(property "Value" "STPS3030CT"
 			(at 83.058 149.606 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31785,7 +32356,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-247-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
 			(at 86.36 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -31796,7 +32367,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps60l30cw.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps3030.pdf"
 			(at 86.36 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -31818,7 +32389,7 @@
 				)
 			)
 		)
-		(property "Farnell" "1749256"
+		(property "Farnell" "9907661"
 			(at 86.36 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -31840,7 +32411,7 @@
 				)
 			)
 		)
-		(property "MPN" "STPS60L30CW"
+		(property "MPN" "STPS3030CT"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -32698,84 +33269,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 326.39 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d5439c1a-7d45-431b-8ef3-8883db68d782")
-		(property "Reference" "TP115"
-			(at 324.866 200.9139 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 326.644 203.7079 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_Pin:Pin_D0.7mm_L6.5mm_W1.8mm_FlatFork"
-			(at 331.47 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 331.47 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 326.39 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "64a0a88a-09ac-48b3-840a-d65b6a4d477b")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "TP115")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 50.8 224.79 0)
 		(unit 1)
@@ -33153,199 +33646,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "R127")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 314.96 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d7020451-7955-4e70-b84a-155a85cddc0b")
-		(property "Reference" "TP114"
-			(at 313.436 200.9139 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 315.214 203.7079 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_Pin:Pin_D0.7mm_L6.5mm_W1.8mm_FlatFork"
-			(at 320.04 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.04 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 314.96 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9125a59c-9893-40ec-8e4d-cab1972e244b")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "TP114")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:Crystal_Small")
-		(at 289.56 208.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d7d7f554-2a7a-4743-9c06-1c0b6b9aca92")
-		(property "Reference" "Y101"
-			(at 292.1 207.0099 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "32.768kHz"
-			(at 292.1 209.5499 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Crystal:Crystal_C26-LF_D2.1mm_L6.5mm_Horizontal"
-			(at 289.56 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.iqdfrequencyproducts.com/products/details/lfxtal002997-bulk.pdf"
-			(at 289.56 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Two pin crystal, small symbol"
-			(at 289.56 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Farnell" "9712887"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "IQD Frequency Products"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "LFXTAL002997"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "06b8b2f7-1478-4e94-a617-ba5e7534b394")
-		)
-		(pin "2"
-			(uuid "4ec1521f-5bb6-465c-a037-7e26eb6a9eff")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "Y101")
 					(unit 1)
 				)
 			)
@@ -35137,6 +35437,16 @@
 		(pin "BS" input
 			(at 217.17 71.12 0)
 			(uuid "6f63f866-5d95-4490-9804-ad68cfca8d84")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{NMI}" input
+			(at 217.17 58.42 0)
+			(uuid "e91bbbb2-6a28-407d-80dd-c1d7d951f663")
 			(effects
 				(font
 					(size 1.27 1.27)

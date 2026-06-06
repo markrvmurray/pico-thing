@@ -6,10 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-02-11")
+		(date "2026-05-24")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
+		(comment 2 "BSD 2-Clause License applies")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -4673,23 +4674,25 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Power-on reset as the main\nreset is used to control\nthe MC6809.\n(v1.0 of the PCB missed the\ntrack to the RTC, so it must\nbe placed by a bodge wire)"
+	(text "Power-on reset as the main\nreset is used to control\nthe MC6809. We therefore\nneed this reset for the HD\nand the RTC."
 		(exclude_from_sim no)
-		(at 264.414 45.974 0)
+		(at 251.714 46.482 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "55cd7085-97a4-4d48-a9ff-134e9dcea317")
 	)
 	(text "The below two bidirectional registers\nplus the logic in the two GALs gives\nus big-endian 16-bit word reads and\nwrites in the data register and packed\n8-bit reads and writes elwhere. No\nmemory locations are wasted."
 		(exclude_from_sim no)
-		(at 98.806 91.948 0)
+		(at 76.2 94.234 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "7b43773b-1bd6-4ae7-956f-05c77234b010")
 	)
@@ -8118,7 +8121,7 @@
 		(uuid "3672d0c6-42cf-4718-a374-128d58f232fb")
 	)
 	(label "Word"
-		(at 71.12 55.88 0)
+		(at 71.12 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8208,7 +8211,7 @@
 		(uuid "4ca96b9e-e1c7-4a5a-a911-30bdc81e55b7")
 	)
 	(label "~{CS_ATA_{0}}"
-		(at 71.12 63.5 0)
+		(at 71.12 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8378,7 +8381,7 @@
 		(uuid "7cf00fe5-008f-414e-b203-6ea0a6d98064")
 	)
 	(label "Select"
-		(at 71.12 53.34 0)
+		(at 71.12 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8548,7 +8551,7 @@
 		(uuid "a8fa79aa-74cc-4599-9890-1d697abc1f9b")
 	)
 	(label "LowByte"
-		(at 71.12 58.42 0)
+		(at 71.12 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8558,7 +8561,7 @@
 		(uuid "aa671a73-fe02-4c8c-9166-6fba63f6334b")
 	)
 	(label "~{CS_ATA_{1}}"
-		(at 71.12 60.96 0)
+		(at 71.12 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)

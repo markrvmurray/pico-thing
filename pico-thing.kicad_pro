@@ -658,7 +658,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "jlbpcb.1/",
       "pos_files": "",
       "specctra_dsn": "pico-thing.dsn",
       "step": "",
@@ -835,7 +835,7 @@
         "uuid": "215409df-a257-4cc0-9f14-08549787a6bf"
       }
     ],
-    "used_designators": "J607",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
@@ -857,7 +857,7 @@
     ]
   ],
   "text_variables": {
-    "VERSION": "1.1"
+    "VERSION": "2.0"
   },
   "tuning_profiles": {
     "meta": {

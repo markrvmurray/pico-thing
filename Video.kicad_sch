@@ -6,10 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-02-11")
+		(date "2026-05-24")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
+		(comment 2 "BSD 2-Clause License applies")
 	)
 	(lib_symbols
 		(symbol "Connector:HDMI_A"
@@ -2795,7 +2796,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Jumper:Jumper_2_Small_Open"
+		(symbol "Jumper:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2804,12 +2805,12 @@
 				(hide yes)
 			)
 			(exclude_from_sim no)
-			(in_bom yes)
+			(in_bom no)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "JP"
-				(at 0 2.794 0)
+				(at 0 2.032 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2818,8 +2819,8 @@
 					)
 				)
 			)
-			(property "Value" "Jumper_2_Small_Open"
-				(at 0 -2.286 0)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2840,6 +2841,28 @@
 				)
 			)
 			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, open"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2850,7 +2873,7 @@
 					)
 				)
 			)
-			(property "Description" "Jumper, 2-pole, small symbol, open"
+			(property "ki_fp_filters" "SolderJumper*Open*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2861,59 +2884,49 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Jumper SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts
+						(xy -0.254 1.016) (xy -0.254 -1.016)
 					)
-				)
-			)
-			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Jumper_2_Small_Open_0_0"
-				(circle
-					(center -1.016 0)
-					(radius 0.254)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(circle
-					(center 1.016 0)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Jumper_2_Small_Open_0_1"
 				(arc
-					(start -0.762 0.7656)
-					(mid 0 1.0189)
-					(end 0.762 0.7656)
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
 					(stroke
-						(width 0)
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016) (xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2921,10 +2934,10 @@
 					)
 				)
 			)
-			(symbol "Jumper_2_Small_Open_1_1"
+			(symbol "SolderJumper_2_Open_1_1"
 				(pin passive line
-					(at -2.54 0 0)
-					(length 1.27)
+					(at -5.08 0 0)
+					(length 3.81)
 					(name "A"
 						(effects
 							(font
@@ -2941,8 +2954,8 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 0 180)
-					(length 1.27)
+					(at 5.08 0 180)
+					(length 3.81)
 					(name "B"
 						(effects
 							(font
@@ -5250,15 +5263,37 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Boot selector for unbricking\nthe video Pico."
+		(exclude_from_sim no)
+		(at 224.028 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "02d33b66-736c-42a6-80d5-67ba7487044f")
+	)
 	(text "The UART Tx and Rx line are\ncrossed-over between Picos."
 		(exclude_from_sim no)
-		(at 80.01 88.9 0)
+		(at 69.85 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 		(uuid "18902991-579e-4d18-96e9-8105905c055f")
+	)
+	(text "ADC on the main 5V to\ndetect when the other\nPico has turned on the\npower. The alternative\nis that we are running\nfrom USB power only, and\nare probably undergoing\nhousekeeping."
+		(exclude_from_sim no)
+		(at 206.248 131.064 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "273ee71f-b103-4a76-853f-2a33bf4d0173")
 	)
 	(text "Debugger interface."
 		(exclude_from_sim no)
@@ -5270,13 +5305,14 @@
 		)
 		(uuid "6b16e601-8185-45fb-8bba-811104fa9ac3")
 	)
-	(text "Reset pin for the Pico."
+	(text "Reset pin for the video Pico."
 		(exclude_from_sim no)
-		(at 62.23 62.23 0)
+		(at 33.782 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "d11a9e58-6622-428b-b229-d3b4206cbbc9")
 	)
@@ -5341,6 +5377,12 @@
 		(uuid "50623c0e-3d4a-41ff-ae76-16594006b597")
 	)
 	(junction
+		(at 123.19 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5326fab5-1e68-4494-93d5-ae2d8a8333b5")
+	)
+	(junction
 		(at 212.09 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5395,12 +5437,6 @@
 		(uuid "acf3ed8b-9270-4593-9133-c01fb29840af")
 	)
 	(junction
-		(at 123.19 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b745e7cf-f6ad-42e7-8927-fb50ea46c305")
-	)
-	(junction
 		(at 118.11 187.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5416,7 +5452,7 @@
 		(at 128.27 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ec7cd48f-7386-46fa-a6c6-6eac3378061d")
+		(uuid "e3b96ead-2d00-43f2-aa1b-3708d6c82a2d")
 	)
 	(junction
 		(at 62.23 148.59)
@@ -6072,7 +6108,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 90.17) (xy 123.19 90.17)
+			(xy 115.57 90.17) (xy 123.19 90.17)
 		)
 		(stroke
 			(width 0)
@@ -6192,7 +6228,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 87.63) (xy 115.57 87.63)
+			(xy 93.98 87.63) (xy 105.41 87.63)
 		)
 		(stroke
 			(width 0)
@@ -6222,7 +6258,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 127) (xy 252.73 127)
+			(xy 246.38 127) (xy 252.73 127)
 		)
 		(stroke
 			(width 0)
@@ -6352,7 +6388,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 90.17) (xy 115.57 90.17)
+			(xy 93.98 90.17) (xy 105.41 90.17)
 		)
 		(stroke
 			(width 0)
@@ -6492,7 +6528,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 87.63) (xy 128.27 87.63)
+			(xy 115.57 87.63) (xy 128.27 87.63)
 		)
 		(stroke
 			(width 0)
@@ -6522,7 +6558,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 124.46) (xy 252.73 124.46)
+			(xy 246.38 124.46) (xy 252.73 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6802,7 +6838,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 134.62) (xy 252.73 134.62)
+			(xy 246.38 134.62) (xy 252.73 134.62)
 		)
 		(stroke
 			(width 0)
@@ -7331,7 +7367,7 @@
 		(uuid "4e7beefb-ff3c-4ed6-8a48-ccfb734e735d")
 	)
 	(label "SDA_{1}"
-		(at 237.49 127 180)
+		(at 246.38 127 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7371,7 +7407,7 @@
 		(uuid "636d6fa1-f06d-4c01-8adf-5935258dc0ff")
 	)
 	(label "HPD"
-		(at 237.49 134.62 180)
+		(at 246.38 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7391,7 +7427,7 @@
 		(uuid "78bfe3ba-02d2-457d-b2b0-4fd7d722fd21")
 	)
 	(label "SCL_{1}"
-		(at 237.49 124.46 180)
+		(at 246.38 124.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7634,7 +7670,7 @@
 	)
 	(hierarchical_label "UART_{Rx}"
 		(shape input)
-		(at 104.14 87.63 180)
+		(at 93.98 87.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7645,7 +7681,7 @@
 	)
 	(hierarchical_label "UART_{Tx}"
 		(shape input)
-		(at 104.14 90.17 180)
+		(at 93.98 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9074,6 +9110,17 @@
 				)
 			)
 		)
+		(property "Schematic" "https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_PGA2350_Schematic.pdf?v=1724926880"
+			(at 167.64 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67486da8-de0e-4a0e-9214-816fddeedc16")
 		)
@@ -9732,85 +9779,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Small_Open")
-		(at 118.11 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "61f61392-f386-42cf-b097-ca43fc301cc7")
-		(property "Reference" "JP602"
-			(at 118.11 92.456 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Jumper_2_Small_Open"
-			(at 117.856 94.742 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 118.11 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 118.11 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Jumper, 2-pole, small symbol, open"
-			(at 118.11 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7aed136d-b6fd-41a6-a646-127f001d149d")
-		)
-		(pin "2"
-			(uuid "3e058854-d115-48ba-ab9c-5adbc1fd054f")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "JP602")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 267.97 149.86 0)
 		(unit 1)
@@ -10216,6 +10184,166 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
 					(reference "#FLG0604")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 110.49 87.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "84a483d7-5cd6-481d-907b-df592885cc9d")
+		(property "Reference" "JP601"
+			(at 110.49 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 110.49 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 110.49 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 110.49 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30fa9aa5-2165-4156-83f9-c6214fe74208")
+		)
+		(pin "2"
+			(uuid "cb2eb819-15fd-4994-8c10-f182362f6c19")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "JP601")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 110.49 90.17 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9bd0f2da-fd25-45eb-af9e-ecb5323d0b63")
+		(property "Reference" "JP602"
+			(at 110.49 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 110.49 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 110.49 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 110.49 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52a03972-033e-4e08-9b19-d98ecd90f24c")
+		)
+		(pin "2"
+			(uuid "939a38f9-49b9-4916-ad9c-b042a107be99")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "JP602")
 					(unit 1)
 				)
 			)
@@ -12286,85 +12414,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:Jumper_2_Small_Open")
-		(at 118.11 87.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f754366d-6fa0-4f24-b811-3f8c551bdab9")
-		(property "Reference" "JP601"
-			(at 118.11 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Jumper_2_Small_Open"
-			(at 117.602 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 118.11 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 118.11 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Jumper, 2-pole, small symbol, open"
-			(at 118.11 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9d243753-33b2-4d2c-9298-f80b892e7659")
-		)
-		(pin "2"
-			(uuid "a4fc85a0-6f44-44fc-8a18-c4328021e5e8")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "JP601")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:D_Schottky_Dual_CommonCathode_AKA")
 		(at 82.55 130.81 0)
 		(mirror x)
@@ -12386,7 +12435,7 @@
 				)
 			)
 		)
-		(property "Value" "STPS60L30CW"
+		(property "Value" "STPS3030CT"
 			(at 81.534 134.112 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12396,7 +12445,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-247-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
 			(at 82.55 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12407,7 +12456,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps60l30cw.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps3030.pdf"
 			(at 82.55 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12429,7 +12478,7 @@
 				)
 			)
 		)
-		(property "Farnell" "1749256"
+		(property "Farnell" "9907661"
 			(at 82.55 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12451,7 +12500,7 @@
 				)
 			)
 		)
-		(property "MPN" "STPS60L30CW"
+		(property "MPN" "STPS3030CT"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

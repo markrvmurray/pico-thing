@@ -6,10 +6,11 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-02-11")
+		(date "2026-05-24")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
+		(comment 2 "BSD 2-Clause License applies")
 	)
 	(lib_symbols
 		(symbol "74xx:74HCT541"
@@ -4368,6 +4369,249 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_BJT:PN2222A"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "PN2222A"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/PN2222-D.PDF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "1A Ic, 40V Vce, NPN Transistor, General Purpose Transistor, TO-92"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "NPN"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=E 2=B 3=C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "NPN Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO?92*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PN2222A_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PN2222A_1_1"
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+5V"
 			(power global)
 			(pin_numbers
@@ -4656,7 +4900,7 @@
 		)
 		(uuid "81b394a5-2eec-4428-b38a-d81b32d73e9e")
 	)
-	(text "This PLD provides further refinement of\nthe memory block policy.\n\n1. When the 6809 addresses 0000-DFFF which\n   is the ~{SEL_{RAM}} signal, then the DAT\n   provides the physical address PA13-PA20.\n   If this physical address is all ones, then\n   NO RAM is selected.\n\n2. When the 6809 addresses E000-FXXX, which\n   is the ~{MMU_{fixed}} signal, then Physical\n   memory at 1E000-1FXXX is always selected.\n"
+	(text "This PLD provides further refinement of\nthe memory block policy.\n\n1. When the 6809 addresses 0000-DFFF which\n   is the ~{SEL_{RAM}} signal, then the DAT\n   provides the physical address PA13-PA20.\n   If this physical address is all ones, then\n   NO RAM is selected, but ~{NMI} is asserted.\n\n2. When the 6809 addresses E000-FXXX, which\n   is the ~{MMU_{fixed}} signal, then Physical\n   memory at 1E000-1FXXX is always selected.\n   This means setting the ~{RAM_{3}} line, but\n   elsewhere the DAT RAM is not selected, so\n   PA_{13..20} all float high.\n"
 		(exclude_from_sim no)
 		(at 276.86 144.78 0)
 		(effects
@@ -4849,10 +5093,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fe819a81-7101-4998-80d2-d22401bdcea7")
-	)
-	(no_connect
-		(at 307.34 198.12)
-		(uuid "4c3c783a-6e49-4259-831f-95cbe5396d5f")
 	)
 	(no_connect
 		(at 307.34 200.66)
@@ -6493,6 +6733,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 210.82) (xy 327.66 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0386a0cf-340d-4571-984e-7ace14cb1611")
+	)
+	(wire
+		(pts
 			(xy 276.86 119.38) (xy 276.86 121.92)
 		)
 		(stroke
@@ -7423,6 +7673,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 207.01) (xy 317.5 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34346794-eea6-4330-953f-904a678797f7")
+	)
+	(wire
+		(pts
 			(xy 264.16 76.2) (xy 259.08 76.2)
 		)
 		(stroke
@@ -8161,6 +8421,16 @@
 		)
 		(uuid "51fd31c0-314f-4e08-a263-6d02926ea0cc")
 	)
+	(wire
+		(pts
+			(xy 317.5 198.12) (xy 317.5 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52b050a5-ba95-490d-a71d-26b7d4b5f0ec")
+	)
 	(bus
 		(pts
 			(xy 347.98 69.85) (xy 347.98 72.39)
@@ -8260,6 +8530,16 @@
 			(type default)
 		)
 		(uuid "572d62e0-c577-4a08-995c-e4dba7faae2a")
+	)
+	(wire
+		(pts
+			(xy 335.28 203.2) (xy 335.28 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58253b64-f325-4b8c-9fe6-334263d9c485")
 	)
 	(wire
 		(pts
@@ -8610,6 +8890,16 @@
 			(type default)
 		)
 		(uuid "67b05894-abc4-4f70-a7a2-e998cb36eb7b")
+	)
+	(wire
+		(pts
+			(xy 335.28 215.9) (xy 335.28 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67b2cbfc-fd5a-43a4-887d-7bb9b97a9d7c")
 	)
 	(wire
 		(pts
@@ -9570,6 +9860,16 @@
 			(type default)
 		)
 		(uuid "9ace1157-4bfb-40e5-963c-a38aa26b4998")
+	)
+	(wire
+		(pts
+			(xy 307.34 198.12) (xy 317.5 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c72069c-1064-43ae-bcfc-31c5c1256877")
 	)
 	(wire
 		(pts
@@ -10690,6 +10990,16 @@
 			(type default)
 		)
 		(uuid "dbefb8e8-b345-4392-8422-0c38695eb963")
+	)
+	(wire
+		(pts
+			(xy 335.28 203.2) (xy 337.82 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbfc1405-c0f5-4e90-a8a1-433dd4f566c7")
 	)
 	(bus
 		(pts
@@ -13612,6 +13922,17 @@
 			(justify right)
 		)
 		(uuid "c169dc25-75e3-4c6e-bb24-c80f293ceef7")
+	)
+	(hierarchical_label "~{NMI}"
+		(shape input)
+		(at 337.82 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d12fb334-3cd0-46c5-9c3b-06673c683f6b")
 	)
 	(hierarchical_label "BA"
 		(shape input)
@@ -17429,6 +17750,193 @@
 		)
 	)
 	(symbol
+		(lib_id "Transistor_BJT:PN2222A")
+		(at 332.74 210.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "86e47066-7ad3-44d1-8db4-c5a76c20e658")
+		(property "Reference" "Q201"
+			(at 337.82 209.5499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PN2222A"
+			(at 337.82 212.0899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+			(at 337.82 212.725 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/PN2222-D.PDF"
+			(at 332.74 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "1A Ic, 40V Vce, NPN Transistor, General Purpose Transistor, TO-92"
+			(at 332.74 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "NPN"
+			(at 332.74 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=E 2=B 3=C"
+			(at 332.74 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "96930e96-cf9e-48a8-834c-cf793244b16e")
+		)
+		(pin "3"
+			(uuid "0880012e-0aac-4809-8665-4ec92c48db9e")
+		)
+		(pin "2"
+			(uuid "262b1546-792c-439e-afab-122c95c637c3")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04"
+					(reference "Q201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 335.28 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "90ec420c-9df5-4be9-8ec5-2bead60a6d11")
+		(property "Reference" "#PWR0226"
+			(at 335.28 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 338.074 220.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 335.28 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1be2d70e-9217-44c5-9fa5-28c7a4292a20")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04"
+					(reference "#PWR0226")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Network04")
 		(at 166.37 48.26 270)
 		(unit 1)
@@ -18508,6 +19016,121 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04"
 					(reference "D101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 317.5 204.47 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cbb5a017-3874-471c-afaa-a4fd78cc0d26")
+		(property "Reference" "R201"
+			(at 322.58 203.1999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4k7"
+			(at 322.326 205.9939 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 317.5 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
+			(at 317.5 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 317.5 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at -52.07 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "9467327"
+			(at -52.07 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MRS25000C3300FCT00"
+			(at -52.07 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bd905f3a-d251-474d-94f6-b0c79141be9e")
+		)
+		(pin "2"
+			(uuid "27168636-aa02-4a70-8f04-ea4c9a305f62")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/28c6c8d2-0580-4eab-892c-2d505be9db04"
+					(reference "R201")
 					(unit 1)
 				)
 			)
