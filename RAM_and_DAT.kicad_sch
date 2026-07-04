@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-06-06")
+		(date "2026-07-04")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -4867,9 +4867,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "This gives us 1MB of RAM, in the\nphysical range 000000-0FFFFF. The\npaging RAMs give Dynamic Adress\nTranslation for logical address range\n0000-FDFF, in 8kB pages. The DAT\nRAM can be read and written in \nthe FE00-FEFF block. The sub-circuit\non this page gives an additional 1MB\nat 100000-1FFFFF."
+	(text "This gives us 1MB of RAM, in the\nphysical range 000000-0FFFFF.\n"
 		(exclude_from_sim no)
-		(at 228.092 46.482 0)
+		(at 226.822 55.626 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4877,6 +4877,28 @@
 			(justify left)
 		)
 		(uuid "148277c4-8dd3-406b-962f-b8469b4f82de")
+	)
+	(text "The Dynamic Adress Translation RAMs\nconvert logical address range\n0000-DFFF, in 8kB pages to addresses\nin the range 000000-1FDFFF. The block\nat 1FE000-1FFFFF is always mapped to\nlogical addresses E000-FFFF. This DAT RAM\ncan itself be read and written as normal\nRAM in the FE00-FEFF block, but only \nby Task 0."
+		(exclude_from_sim no)
+		(at 99.822 24.638 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3fef101e-7478-446e-aaf3-2ebbd8146660")
+	)
+	(text "A mezzanine sub-circuit connected here\ngives an additional 1MB at 100000-1FFFFF."
+		(exclude_from_sim no)
+		(at 341.884 49.276 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4d072311-b0a2-4b96-8b34-9e3c3e986bf6")
 	)
 	(text "This buffer is enabled when\nsystem RAM is being addressed,\nand the DAT/MMU RAM is used in\nDAT mode."
 		(exclude_from_sim no)
@@ -4900,7 +4922,7 @@
 		)
 		(uuid "81b394a5-2eec-4428-b38a-d81b32d73e9e")
 	)
-	(text "This PLD provides further refinement of\nthe memory block policy.\n\n1. When the 6809 addresses 0000-DFFF which\n   is the ~{SEL_{RAM}} signal, then the DAT\n   provides the physical address PA13-PA20.\n   If this physical address is all ones, then\n   NO RAM is selected, but ~{NMI} is asserted.\n\n2. When the 6809 addresses E000-FXXX, which\n   is the ~{MMU_{fixed}} signal, then Physical\n   memory at 1E000-1FXXX is always selected.\n   This means setting the ~{RAM_{3}} line, but\n   elsewhere the DAT RAM is not selected, so\n   PA_{13..20} all float high.\n"
+	(text "This PLD provides further refinement of\nthe memory block policy.\n\n1. When the 6809 addresses 0000-DFFF (which\n   is the ~{SEL_{RAM}} signal), then the DAT\n   provides the physical address PA13-PA20.\n   If this physical address is all ones, then\n   no RAM is selected, and ~{NMI} is asserted.\n\n2. When the 6809 addresses E000-FXXX (which\n   is the ~{MMU_{fixed}} signal), then Physical\n   memory at 1E000-1FXXX is always selected.\n   This means setting the ~{RAM_{3}} line, and\n   DAT RAM translation is not selected, so\n   PA_{13..20} all float high.\n"
 		(exclude_from_sim no)
 		(at 276.86 144.78 0)
 		(effects
@@ -4933,7 +4955,7 @@
 		)
 		(uuid "aa1bdd4f-239c-443e-a296-1b92539fcb27")
 	)
-	(text "This has very nearly the same pinout\nas the AS6C4008s to the left. This is\nfor ease of routing when building the\nmezzanine board for the last two RAMs.\nSee the sub-circuit on this page."
+	(text "This has very nearly the same pinout\nas the AS6C4008s to the left. This is\nfor ease of routing when building the\nmezzanine board for the last two RAMs."
 		(exclude_from_sim no)
 		(at 343.154 125.984 0)
 		(effects
