@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-MC6809")
-		(date "2026-07-04")
+		(date "2026-07-10")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -3656,7 +3656,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP?20*"
+			(property "ki_fp_filters" "DIP?24*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5045,7 +5045,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Power-on reset as the main\nreset is used to control\nthe MC6809. We therefore\nneed this reset for the HD\nand the RTC."
+	(text "Power-on reset as the main\nreset is used to control\nthe MC6809. We also use\nthis reset for other\nperipherals."
 		(exclude_from_sim no)
 		(at 250.444 49.022 0)
 		(effects
@@ -5056,7 +5056,7 @@
 		)
 		(uuid "55cd7085-97a4-4d48-a9ff-134e9dcea317")
 	)
-	(text "The below two bidirectional registers\nplus the logic in the two GALs gives\nus big-endian 16-bit word reads and\nwrites in the data register and packed\n8-bit reads and writes elwhere. No\nmemory locations are wasted."
+	(text "The below two bidirectional registers\nplus the logic in the two GALs gives\nus big-endian 16-bit word reads and\nwrites in the data register and packed\n8-bit reads and writes elsewhere. No\nmemory locations are wasted."
 		(exclude_from_sim no)
 		(at 72.39 76.454 0)
 		(effects
