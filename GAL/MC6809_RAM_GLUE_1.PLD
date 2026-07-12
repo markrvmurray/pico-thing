@@ -1,4 +1,4 @@
-Name     MC6809_DAT_RAM_GLUE;
+Name     MC6809_RAM_GLUE_1;
 PartNo   00;
 Date     06/00/2026;
 Revision 01;
@@ -13,7 +13,7 @@ Device   G22V10;
 PIN 1 = E;
 PIN 2 = R_nW;
 PIN [3..11,13] = [A15..6];
-PIN 14 = TASK0;
+PIN 14 = Root;
 
 /* *************** OUTPUT PINS ********************/
 
@@ -25,7 +25,7 @@ PIN 19 = !MMU_dat;
 PIN 18 = !MMU_wr;
 PIN 17 = !MMU_rd;
 PIN 16 = !MMU_cs;
-PIN 15 = !WR;
+PIN 15 = !MMU_fixed;
 
 /* *************** EQUATIONS *********************/
 
@@ -34,11 +34,12 @@ FIELD ADDR = [A15..6];
 RD =  R_nW;
 WR = !R_nW & E;
 
-SEL_ram = ADDR:['h'0000..'h'FDFF];         /* System RAM, via DAT */
-MMU_cs =  ADDR:['h'FE00..'h'FEFF] & TASK0; /* DAT when used in RAM mode */
-MMU_dat = ADDR:['h'0000..'h'FDFF];         /* DAT when used in DAT mode */
-IOS =     ADDR:['h'FF00..'h'FFBF];         /* The 192 bytes before the Pico2, reserved for I/O */
-CS_PICO = ADDR:['h'FFC0..'h'FFFF];         /* Pico2 registers - 64 bytes */
+SEL_ram   = ADDR:['h'0000..'h'DFFF];         /* System RAM, remappable via DAT */
+MMU_fixed = ADDR:['h'E000..'h'FDFF];         /* System RAM, fixed block */
+MMU_cs    = ADDR:['h'FE00..'h'FEFF] & Root;  /* DAT when used in RAM mode */
+MMU_dat   = ADDR:['h'0000..'h'DFFF];         /* DAT when used in DAT mode */
+IOS       = ADDR:['h'FF00..'h'FFBF];         /* The 192 bytes before the Pico2, reserved for I/O */
+CS_PICO   = ADDR:['h'FFC0..'h'FFFF];         /* Pico2 registers - 64 bytes */
 
 MMU_sel = MMU_dat # MMU_cs; /* Both modes that require the DAT RAMs to be enabled */
 
