@@ -1,0 +1,48 @@
+Name     MC6809_RAM_GLUE_2;
+PartNo   00;
+Date     15/07/2026;
+Revision 01;
+Designer MRVM;
+Company  GTA;
+Assembly None;
+Location U208;
+Device   G22V10;
+
+/* *************** INPUT PINS *********************/
+
+PIN 1 = Q;
+PIN [2..9] = [PA13..20];
+PIN 10 = !MMU_fixed;
+PIN 11 = !SEL_ram;
+PIN 13 = BA;
+PIN 14 = BS;
+
+/* *************** OUTPUT PINS ********************/
+
+PIN 23 = !CS_RAM0;
+PIN 22 = !CS_RAM1;
+PIN 21 = !CS_RAM2;
+PIN 20 = !CS_RAM3;
+PIN 19 = !Run_Ack;
+PIN 18 = !Int_Ack;
+PIN 17 = !Sync_Ack;
+PIN 16 = !Halt_Ack;
+PIN 15 = NMI;
+
+/* *************** EQUATIONS *********************/
+
+FIELD ADDR = [PA20..13];
+
+Last_Block = ADDR:['h'1E000..'h'1FFFF];
+
+CS_RAM0   = ADDR:['h'00000..'h'07FFF];
+CS_RAM1   = ADDR:['h'08000..'h'0FFFF];
+CS_RAM2   = ADDR:['h'10000..'h'17FFF];
+CS_RAM3   = (ADDR:['h'18000..'h'1FFFF] & (SEL_ram & !Last_Block)) # MMU_fixed;
+
+INT.D = SEL_ram & Last_Block;
+
+Run_Ack = !BA & !BS;
+Int_Ack = !BA & BS;
+Sync_Ack = BA & !BS;
+Halt_Ack = BA & BS;
