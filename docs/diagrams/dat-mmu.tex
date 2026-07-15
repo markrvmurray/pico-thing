@@ -1,0 +1,855 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc} % force UTF-8 input encoding (source-file bytes)
+\usepackage[T1]{fontenc}    % T1 font encoding: real "<", ">", accents, etc.
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{lipsum}   % placeholder text
+\usepackage{float}    % [H] placement for figures
+\usepackage{parskip}  % no first-line indent; vertical space between paragraphs
+\usepackage{newtxtext}   % modern Times-clone for serif body text
+\usepackage{newtxmath}   % matching Times-style math fonts
+\usepackage{inconsolata} % Inconsolata for typewriter -- pairs cleanly with Times
+
+\definecolor{mbrown}{HTML}{8B5A2B}  % medium brown for the task-number labels
+
+% Left-shift operator as C-style "<<" treated as a binary operator.
+% Bare "<<" works in \text{} thanks to T1 font encoding; a small
+% negative kern tightens the pair; \mathbin gives operator-class
+% spacing around the whole thing.
+\newcommand{\shl}{\mathbin{\text{<\kern-1pt<}}}
+
+\pagestyle{empty}
+
+\title{The Pico-Thing DAT MMU}
+\author{Mark R V Murray}
+\date{\today}
+
+% Shared TikZ styles for both pictures in this document
+\tikzset{
+    cell/.style     ={draw=black!60, minimum size=6.5mm, inner sep=0pt,
+                      fill=white,    font=\ttfamily\small},
+    cellfixed/.style={draw=black!60, minimum size=6.5mm, inner sep=0pt,
+                      fill=green!60!black, text=yellow, font=\ttfamily\small},
+    celltask/.style ={draw=black!60, minimum size=6.5mm, inner sep=0pt,
+                      fill=blue!15,  font=\ttfamily\small},
+    reg/.style      ={draw=black!80, minimum size=6.5mm, inner sep=0pt,
+                      fill=blue!15,  font=\ttfamily\small},
+    ptr/.style      ={-{Latex[length=3mm]}, thick, color=blue},
+    tsknum/.style   ={color=mbrown, font=\sffamily\footnotesize,
+                      anchor=west, inner sep=0pt},
+    bitres/.style   ={draw=black!60, minimum width=6mm, minimum height=6.5mm,
+                      inner sep=0pt, fill=black!25,  font=\ttfamily\small},
+    bittask/.style  ={draw=black!60, minimum width=6mm, minimum height=6.5mm,
+                      inner sep=0pt, fill=blue!15,   font=\ttfamily\small},
+    bitblock/.style ={draw=black!60, minimum width=6mm, minimum height=6.5mm,
+                      inner sep=0pt, fill=yellow!30, font=\ttfamily\small},
+    bitoffset/.style={draw=black!60, minimum width=6mm, minimum height=6.5mm,
+                      inner sep=0pt, fill=pink!60,   font=\ttfamily\small},
+    bitdat/.style   ={draw=black!60, minimum width=6mm, minimum height=6.5mm,
+                      inner sep=0pt, fill=orange!30, font=\ttfamily\small},
+    lbl/.style      ={font=\ttfamily\footnotesize},
+    hdr/.style      ={font=\sffamily\footnotesize\bfseries},
+    lhdr/.style     ={draw=black!60, inner sep=1mm, anchor=north west,
+                      fill=black!10, minimum height=6mm,
+                      font=\sffamily\footnotesize\bfseries},
+    lswatch/.style  ={draw=black!60, minimum height=6mm, minimum width=18mm,
+                      anchor=north west},
+    lcell/.style    ={draw=black!60, inner sep=1mm, anchor=north west,
+                      minimum height=6mm, font=\ttfamily\footnotesize},
+    arrlbl/.style   ={draw=blue, fill=white, circle, inner sep=1pt,
+                      minimum size=6mm, font=\sffamily\bfseries, text=blue}
+}
+
+% Shared geometry macros
+\def\cstep{0.75}  % cell-to-cell step (cm) for the DAT grid
+\def\gap  {1.4}   % extra horizontal gap between the two grid halves
+\def\bstep{0.6}   % bit-cell horizontal step (cm) for the bit-fields
+\def\gridy{-4.5}  % y-offset for the DAT grid top row
+
+% ---- Shared DAT grid: cells, labels, row/col headers, task numbers,
+%      divider, row 0 (task 0) and row 12 (task 25) page overlays.
+%      Reused by all figures that show the DAT.
+\newcommand{\datgrid}{%
+  \foreach \c in {0,...,15} {
+    \pgfmathsetmacro{\xoff}{\c < 8 ? \c*\cstep : \c*\cstep + \gap}
+    \foreach \r in {0,...,15} {
+      \pgfmathtruncatemacro{\ffixed}{ (\c == 7 || \c == 15) ? 1 : 0 }
+      \pgfmathtruncatemacro{\ftask} { (\r == 0 && \c <= 6)     ? 1 : 0 }
+      \ifnum\ffixed=1
+        \node[cellfixed] (m-\r-\c) at (\xoff, \gridy - \r*\cstep) {FF};
+      \else\ifnum\ftask=1
+        \node[celltask]  (m-\r-\c) at (\xoff, \gridy - \r*\cstep) {-{}-};
+      \else
+        \node[cell]      (m-\r-\c) at (\xoff, \gridy - \r*\cstep) {-{}-};
+      \fi\fi
+    }
+  }
+  \foreach \c/\val in {0/{00}, 1/{01}, 6/{02}} {
+    \node[celltask, fill=green!25] at (\c*\cstep, \gridy) {\val};
+  }
+  \foreach \c in {2, 3, 4, 5} {
+    \node[celltask, fill=green!25, text=red] at (\c*\cstep, \gridy) {FF};
+  }
+  % Row 3 (task 7 pages): 21 44 F0 06 01 A2 (blocks 0-5, valid RAM);
+  %                       FF (block 6, unassigned)
+  \foreach \c/\val in {8/{21}, 9/{44}, 10/{F0}, 11/{06}, 12/{01}, 13/{A2}} {
+    \pgfmathsetmacro{\xoff}{\c*\cstep + \gap}
+    \node[celltask, fill=green!25] at (\xoff, \gridy - 3*\cstep) {\val};
+  }
+  \pgfmathsetmacro{\xoff}{14*\cstep + \gap}
+  \node[celltask, fill=green!25, text=red] at (\xoff, \gridy - 3*\cstep) {FF};
+
+  % Row 12 (task 25 pages): 77 78 79 80 (blocks 0-3, valid RAM);
+  %                         FF FF FF (blocks 4-6, unassigned)
+  \foreach \c/\val in {8/{77}, 9/{78}, 10/{79}, 11/{80}} {
+    \pgfmathsetmacro{\xoff}{\c*\cstep + \gap}
+    \node[celltask, fill=green!25] at (\xoff, \gridy - 12*\cstep) {\val};
+  }
+  \foreach \c in {12, 13, 14} {
+    \pgfmathsetmacro{\xoff}{\c*\cstep + \gap}
+    \node[celltask, fill=green!25, text=red]
+          at (\xoff, \gridy - 12*\cstep) {FF};
+  }
+  \foreach \c/\txt in {0/{\_\,0}, 1/{\_\,1}, 2/{\_\,2}, 3/{\_\,3},
+                        4/{\_\,4}, 5/{\_\,5}, 6/{\_\,6}, 7/{\_\,7},
+                        8/{\_\,8}, 9/{\_\,9}, 10/{\_\,A}, 11/{\_\,B},
+                        12/{\_\,C}, 13/{\_\,D}, 14/{\_\,E}, 15/{\_\,F}} {
+    \node[lbl, above=7mm of m-0-\c] {\txt};
+  }
+  \foreach \c in {0,...,15} {
+    \pgfmathtruncatemacro{\block}{ mod(\c, 8) }
+    \node[color=mbrown, font=\sffamily\footnotesize, above=1mm of m-0-\c]
+          (blk-\c) {\block};
+  }
+  \node[color=mbrown, font=\sffamily\footnotesize, left=2mm of blk-0] {Block};
+  \foreach \r/\txt in {0/{0\,\_}, 1/{1\,\_}, 2/{2\,\_}, 3/{3\,\_},
+                        4/{4\,\_}, 5/{5\,\_}, 6/{6\,\_}, 7/{7\,\_},
+                        8/{8\,\_}, 9/{9\,\_}, 10/{A\,\_}, 11/{B\,\_},
+                        12/{C\,\_}, 13/{D\,\_}, 14/{E\,\_}, 15/{F\,\_}} {
+    \node[lbl, left=1mm of m-\r-0] {\txt};
+  }
+  \node[hdr, anchor=south]
+        at ($(m-0-0.north)!0.5!(m-0-15.north) + (0, 1.2)$)
+        {FE00-FEFF DAT RAM};
+  \foreach \r in {0,...,15} {
+    \pgfmathtruncatemacro{\taskA}{ 2 * \r     }
+    \pgfmathtruncatemacro{\taskB}{ 2 * \r + 1 }
+    \node[tsknum] at ($(m-\r-7.east)  + (0.10, 0)$) {\taskA};
+    \node[tsknum] at ($(m-\r-15.east) + (0.15, 0)$) {\taskB};
+  }
+  \node[color=mbrown, font=\sffamily\scriptsize, anchor=south]
+        at ($(m-0-7.north east)  + (0.35, 0.10)$) {Task};
+  \node[color=mbrown, font=\sffamily\scriptsize, anchor=south]
+        at ($(m-0-15.north east) + (0.35, 0.10)$) {Task};
+  \draw[color=black!25, line width=0.5pt]
+        ($(m-0-7.north east)!0.5!(m-0-8.north west)$) --
+        ($(m-15-7.south east)!0.5!(m-15-8.south west)$);
+}
+
+% ---- Shared legend for the DAT figures
+\newcommand{\datlegend}{%
+  \coordinate (leg) at ($(m-15-0.south west) - (0, 1.0)$);
+  \node[lhdr, minimum width=18mm] (lh1) at (leg) {Colour};
+  \node[lhdr, text width=93mm] (lh2) at (lh1.north east) {Meaning};
+  \node[lswatch, fill=blue!15]      (lc1) at (lh1.south west) {};
+  \node[lcell,  text width=93mm] (lm1) at (lc1.north east) {Selected task};
+  \node[lswatch, fill=yellow!30]    (lc2) at (lc1.south west) {};
+  \node[lcell,  text width=93mm] (lm2) at (lc2.north east) {Selected block};
+  \node[lswatch, fill=green!25, font=\ttfamily\small]
+        (lc3a) at (lc2.south west) {00-FE};
+  \node[lcell,  text width=93mm] (lm3a) at (lc3a.north east)
+        {Selected DAT lookup - valid RAM};
+  \node[lswatch, fill=green!25, text=red, font=\ttfamily\small]
+        (lc3b) at (lc3a.south west) {FF};
+  \node[lcell,  text width=93mm] (lm3b) at (lc3b.north east)
+        {Unassigned block - access will assert NMI};
+  \node[lswatch, fill=green!60!black, text=yellow, font=\ttfamily\small]
+        (lc4) at (lc3b.south west) {FF};
+  \node[lcell,  text width=93mm] (lm4) at (lc4.north east)
+        {1FE000-1FFFFF always};
+}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+
+The MC6809 has a 16-bit logical address space of 64~KiB.  Pico-Thing
+extends this to a 2~MiB physical memory via a Dynamic Address
+Translation (DAT) unit.
+
+The Task register at \texttt{FF00} selects one of 32 concurrent
+tasks; each task views its own logical address space as 8 blocks
+of 8~KiB.  On every bus access the DAT looks up an 8-bit physical
+page number for the current (task, block) pair in a 256-byte on-board
+RAM at \texttt{FE00-FEFF}, and concatenates that page number with
+the low 13~bits of the CPU address to form the final 21-bit physical
+address.
+
+Block~7 of every task is hard-wired to physical page \texttt{FF}
+(address range \texttt{1FE000-1FFFFF}), so vectors, kernel code and
+the I/O window remain visible in every task; an entry of \texttt{FF}
+elsewhere in the DAT marks an unassigned block, and any access to
+it triggers a non-maskable interrupt. Setting the DAT RAM locations
+corresponding to each Task's Block~7 has no effect; it is as if
+\texttt{FF} were always present.
+
+The Task register may be set by the MC6809 to any value, but only
+the lower 5 bits have any effect.  While that low-5-bit field is
+non-zero (i.e., any Task other than Task~0), the DAT RAM read/write
+window at \texttt{FE00-FEFF} is inaccessible; Dynamic Address
+Translation continues normally regardless.
+
+In Fig~\ref{fig:overview} below, a simplified overview is shown.
+Later, in Fig~\ref{fig:dat-ram}, the DAT RAM architecture is shown.
+
+\begin{figure}[H]
+\centering
+\scalebox{0.75}{%
+\begin{tikzpicture}
+
+  % ======================================================================
+  % TOP:  PC/BusAddress bit-field breakdown (16 bits)
+  %       Bits 15..13 -> Block (which of the task's 8 pages).
+  %       Bits 12..0  -> byte offset inside that 8-KiB page.
+  % ======================================================================
+
+  % --- Title (placed later, once the strip is defined, so it can be
+  %     centred over the actual cells).
+
+  % --- 16 bit-cells; bits 15..13 yellow (Block), bits 12..0 pink (offset)
+  \coordinate (abit-origin) at (0, 8.0);
+  \foreach \b/\pos in {15/0, 14/1, 13/2, 12/3, 11/4, 10/5, 9/6, 8/7,
+                        7/8, 6/9, 5/10, 4/11, 3/12, 2/13, 1/14, 0/15} {
+    \pgfmathtruncatemacro{\isblk}{ (\b >= 13) ? 1 : 0 }
+    \ifnum\isblk=1
+      \node[bitblock, anchor=west] (abit-\b)
+            at ($(abit-origin) + (\pos*\bstep, 0)$) {};
+    \else
+      \node[bitoffset, anchor=west] (abit-\b)
+            at ($(abit-origin) + (\pos*\bstep, 0)$) {};
+    \fi
+  }
+
+  % --- Bit-number labels above each cell
+  \foreach \b in {15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of abit-\b] (abnum-\b) {\b};
+  }
+
+  % --- Title centred above the 16-bit PC/Bus Address strip
+  \node[hdr, anchor=south] (addr-title)
+        at ($(abit-15.north)!0.5!(abit-0.north) + (0, 0.5)$)
+        {PC/Bus Address};
+
+  % --- "Block" brace under bits 15..13 (yellow)
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(abit-15.south west) + (0, -0.05)$) --
+        ($(abit-13.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] (block-label) {Block};
+
+  % --- "Address inside block" brace under bits 12..0 (pink)
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(abit-12.south west) + (0, -0.05)$) --
+        ($(abit-0.south east)  + (0, -0.05)$)
+        node[midway, below=5pt, hdr] (offset-label) {Address inside block};
+
+  % --- 5-bit Task register, LEFT of the yellow Block bits --------------
+  %     Same light blue as the Task register bit-field below.
+  %     Task bit 0 sits 3 mm to the left of Block bit 15 (a small gap).
+  \coordinate (tbit-origin) at ($(abit-15.west) - (3.3, 0)$);
+  \foreach \b/\pos in {4/0, 3/1, 2/2, 1/3, 0/4} {
+    \node[bittask, anchor=west] (tbit-\b)
+          at ($(tbit-origin) + (\pos*\bstep, 0)$) {};
+  }
+  \foreach \b in {4,3,2,1,0} {
+    \node[lbl, above=0.5mm of tbit-\b] {\b};
+  }
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(tbit-4.south west) + (0, -0.05)$) --
+        ($(tbit-0.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] (task-brace) {Task};
+
+  % --- "FF00 Task" title, centred above the 5 blue Task bits.
+  \node[hdr, anchor=south]
+        at ($(tbit-4.north)!0.5!(tbit-0.north) + (0, 0.5)$) {FF00 Task};
+
+  % --- 8-bit DAT INDEX strip, below the Task + Block area --------------
+  %     A contiguous 8-cell strip in a new colour (light orange), left-
+  %     aligned with the Task bit 4 above.  This is the DAT lookup index
+  %     that Task[4..0] and Block[2..0] concatenate to form.
+  \coordinate (dbit-origin) at ($(tbit-4.south west) - (0, 2.5)$);
+  \foreach \b/\pos in {7/0, 6/1, 5/2, 4/3, 3/4, 2/5, 1/6, 0/7} {
+    \node[bitdat, anchor=west] (dbit-\b)
+          at ($(dbit-origin) + (\pos*\bstep, 0)$) {};
+  }
+  \foreach \b in {7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of dbit-\b] {\b};
+  }
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(dbit-7.south west) + (0, -0.05)$) --
+        ($(dbit-0.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] (dat-label) {DAT};
+
+  % ======================================================================
+  % Physical Address (21 bits) = DAT[7..0] concat PC[12..0]
+  % ======================================================================
+
+  % --- Title placed later, once the PA strip is defined, so it can
+  %     be centred over the actual cells.
+
+  % --- 21-bit PA strip; bits 20..13 orange (from DAT),
+  %     bits 12..0 pink (from PC[12..0]).
+  %     Positioned so PA bit 12 west lines up with PC bit 12 west.
+  \coordinate (pa-origin) at ($(dbit-origin) + (0.3, -2.7)$);
+  \foreach \b/\pos in {20/0, 19/1, 18/2, 17/3, 16/4, 15/5, 14/6, 13/7,
+                       12/8, 11/9, 10/10, 9/11, 8/12, 7/13, 6/14, 5/15,
+                       4/16, 3/17, 2/18, 1/19, 0/20} {
+    \pgfmathtruncatemacro{\isorange}{ (\b >= 13) ? 1 : 0 }
+    \ifnum\isorange=1
+      \node[bitdat,    anchor=west] (pa-\b)
+            at ($(pa-origin) + (\pos*\bstep, 0)$) {};
+    \else
+      \node[bitoffset, anchor=west] (pa-\b)
+            at ($(pa-origin) + (\pos*\bstep, 0)$) {};
+    \fi
+  }
+
+  % --- Bit-number labels above each cell (20 .. 0)
+  \foreach \b in {20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of pa-\b] {\b};
+  }
+
+  % --- Title centred above the PA strip
+  \node[hdr, anchor=south] (pa-title)
+        at ($(pa-20.north)!0.5!(pa-0.north) + (0, 0.5)$) {Physical Address};
+
+  % --- Arrow: DAT strip -> PA bits [20..13] (orange)
+  \draw[-{Latex[length=3mm]}, thick, color=orange!70!black]
+        (dat-label.south) to[out=270, in=90]
+        ($(pa-20.north west)!0.5!(pa-13.north east)$);
+
+  % --- Arrow: PC[12..0] -> PA bits [12..0] (pink)
+  \draw[-{Latex[length=3mm]}, thick, color=pink!70!black]
+        (offset-label.south) to[out=270, in=90]
+        ($(pa-12.north west)!0.5!(pa-0.north east)$);
+
+  % --- Arrow: Task register -> DAT bits [7..3] (top 5 of DAT)
+  \draw[-{Latex[length=3mm]}, thick, color=blue!70!black]
+        (task-brace.south) to[out=270, in=90]
+        ($(dbit-7.north west)!0.5!(dbit-3.north east)$);
+
+  % --- Arrow: Block field -> DAT bits [2..0] (bottom 3 of DAT)
+  \draw[-{Latex[length=3mm]}, thick, color=yellow!50!black]
+        (block-label.south) to[out=270, in=90]
+        ($(dbit-2.north west)!0.5!(dbit-0.north east)$);
+
+  % --- Title centred above the DAT strip.  Drawn AFTER the Task->DAT
+  %     arrow so its white fill masks the arrow line where they overlap.
+  \node[hdr, anchor=south, fill=white, inner sep=2pt]
+        (dat-lookup-title)
+        at ($(dbit-7.north west)!0.5!(dbit-0.north east) + (0, 0.5)$)
+        {DAT Lookup};
+
+\end{tikzpicture}%
+}%
+\caption{Overview of the Dynamic Address Translation architecture}
+\label{fig:overview}
+\end{figure}
+
+\newpage
+
+\section*{How it Works}
+
+Figure~\ref{fig:dat-ram} shows the 256-byte DAT RAM laid out as a
+$16\times16$ grid, one cell per byte.  The row labels
+\texttt{0\_}..\texttt{F\_} and column labels \texttt{\_0}..\texttt{\_F}
+give the high and low hex nibbles of each byte's offset within the
+DAT: cell \texttt{3D}, for instance, lives at logical address
+\texttt{FE3D}.
+
+The grid is split down the middle by a light divider because each
+row of 16 bytes holds two tasks' page-mapping tables side by side
+--- the left half serves the task whose number appears in brown to
+the right of column~\texttt{\_7}, and the right half serves the
+task numbered to the right of column~\texttt{\_F}, giving 32 tasks
+in total (\texttt{0}..\texttt{31}, a consecutive even/odd pair per
+row).
+
+Within each half, the small brown \texttt{Block} labels above the
+columns identify the eight logical blocks (0..7) that the task can
+see; the cell at (task, block) holds the 8-bit physical page number
+the DAT emits whenever that task issues an access into that block.
+
+The rightmost column of each half (block 7) is drawn in dark green:
+those cells are hard-wired to physical page \texttt{FF} irrespective
+of what any DAT RAM write puts there.
+
+Each entry supplies the high 8 bits of the physical address after
+translation. If an entry is valued $N$, then the 8~KiB physical
+block that it addresses is at address $P = N \times 8192$.
+
+The Task register at \texttt{FF00} thus selects which of the 32
+rows is currently the active DAT map. If the task is not zero, then
+the DAT block cannot be read/written as RAM, but the Dynamic address
+Translation remains active.
+
+\begin{figure}[H]
+\centering
+\scalebox{0.5}{%
+\begin{tikzpicture}
+
+  % ======================================================================
+  % MIDDLE:  Task-register bit-field  +  PC/Bus Address bit-field (partial)
+  % ======================================================================
+
+  % --- 8-bit Task-register bit-field
+  %     Bits 7..5 reserved (grey X); bits 4..0 = Task (blue, 0s).
+  \coordinate (bit-origin) at (0, -0.1);
+  \foreach \b/\pos in {7/0, 6/1, 5/2, 4/3, 3/4, 2/5, 1/6, 0/7} {
+    \pgfmathtruncatemacro{\isres}{ (\b >= 5) ? 1 : 0 }
+    \ifnum\isres=1
+      \node[bitres, anchor=west] (bit-\b)
+            at ($(bit-origin) + (\pos*\bstep, 0)$) {X};
+    \else
+      \node[bittask, anchor=west] (bit-\b)
+            at ($(bit-origin) + (\pos*\bstep, 0)$) {0};
+    \fi
+  }
+  \foreach \b in {7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of bit-\b] (bnum-\b) {\b};
+  }
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit-4.south west) + (0, -0.05)$) --
+        ($(bit-0.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Task};
+
+  % --- "FF00 Task" title centred above the Task bit-field
+  \node[hdr, anchor=south]
+        at ($(bit-7.north)!0.5!(bit-0.north) + (0, 0.675)$) {FF00 Task};
+
+  % --- 7-bit PC/Bus Address bit-field (partial, with continuation)
+  %     3 yellow bits (15..13 = Block, all 0 here); 4 pink bits (12..9
+  %     = start of Block offset).  Right side is left open (dots) to
+  %     imply the offset field continues down to bit 0 off-diagram.
+  \coordinate (pbit-origin) at ($(bit-0.east) + (1.2, 0)$);   % gap for "+"
+  \foreach \b/\pos in {15/0, 14/1, 13/2, 12/3, 11/4, 10/5, 9/6} {
+    \pgfmathtruncatemacro{\isblk}{ (\b >= 13) ? 1 : 0 }
+    \ifnum\isblk=1
+      \node[bitblock,  anchor=west] (pbit-\b)
+            at ($(pbit-origin) + (\pos*\bstep, 0)$) {0};
+    \else
+      \node[bitoffset, anchor=west] (pbit-\b)
+            at ($(pbit-origin) + (\pos*\bstep, 0)$) {};
+    \fi
+  }
+
+  % --- "+" between the blue Task bit-field and the yellow Block bits
+  \node[font=\ttfamily\bfseries\large]
+        at ($(bit-0.east)!0.5!(pbit-15.west)$) {+};
+  \foreach \b in {15,14,13,12,11,10,9} {
+    \node[lbl, above=0.5mm of pbit-\b] {\b};
+  }
+
+  % Open-ended continuation: a stub with only top/bottom borders (no
+  % right side), containing an ellipsis.  Reads as "[..." fading off.
+  \path[fill=pink!60]
+        (pbit-9.north east) rectangle ($(pbit-9.south east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit-9.north east) -- ($(pbit-9.north east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit-9.south east) -- ($(pbit-9.south east) + (0.7, 0)$);
+  \node[font=\ttfamily\small]
+        at ($(pbit-9.east) + (0.30, 0)$) {\dots};
+
+  % --- "Block" brace under yellow bits 15..13
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(pbit-15.south west) + (0, -0.05)$) --
+        ($(pbit-13.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Block};
+
+  % --- "PC/Bus Address" title centred above the 7-bit block
+  \node[hdr, anchor=south]
+        at ($(pbit-15.north)!0.5!(pbit-9.north) + (0, 0.675)$)
+        {PC/Bus Address};
+
+  % --- Joining brace under blue Task bits and yellow Block bits.
+  %     These 5 + 3 = 8 bits together form the DAT lookup index.
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit-4.south west)   - (0, 0.85)$) --
+        ($(pbit-13.south east) - (0, 0.85)$)
+        node[midway, below=3pt] (join-mid) {};
+
+  % ======================================================================
+  % Block 2 -- Task = 00111 (7);  Block = 101 (5);  arrow points at cell 3D.
+  %   Placed to the right of the original at (15, -0.1).
+  % ======================================================================
+  \coordinate (bit2-origin) at (15, -0.1);
+
+  % --- 8-bit Task-register bit-field; values 0 0 1 1 1 (bits 4..0 = 7)
+  \foreach \b/\pos/\val in {7/0/X, 6/1/X, 5/2/X,
+                             4/3/0, 3/4/0, 2/5/1, 1/6/1, 0/7/1} {
+    \pgfmathtruncatemacro{\isres}{ (\b >= 5) ? 1 : 0 }
+    \ifnum\isres=1
+      \node[bitres,  anchor=west] (bit2-\b)
+            at ($(bit2-origin) + (\pos*\bstep, 0)$) {\val};
+    \else
+      \node[bittask, anchor=west] (bit2-\b)
+            at ($(bit2-origin) + (\pos*\bstep, 0)$) {\val};
+    \fi
+  }
+  \foreach \b in {7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of bit2-\b] {\b};
+  }
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit2-4.south west) + (0, -0.05)$) --
+        ($(bit2-0.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Task};
+  \node[hdr, anchor=south]
+        at ($(bit2-7.north)!0.5!(bit2-0.north) + (0, 0.675)$) {FF00 Task};
+
+  % --- 7-bit PC/Bus Address bit-field; yellow values 1 0 1 (bits 15..13)
+  \coordinate (pbit2-origin) at ($(bit2-0.east) + (1.2, 0)$);
+  \foreach \b/\pos/\val in {15/0/1, 14/1/0, 13/2/1,
+                             12/3/{}, 11/4/{}, 10/5/{}, 9/6/{}} {
+    \pgfmathtruncatemacro{\isblk}{ (\b >= 13) ? 1 : 0 }
+    \ifnum\isblk=1
+      \node[bitblock,  anchor=west] (pbit2-\b)
+            at ($(pbit2-origin) + (\pos*\bstep, 0)$) {\val};
+    \else
+      \node[bitoffset, anchor=west] (pbit2-\b)
+            at ($(pbit2-origin) + (\pos*\bstep, 0)$) {\val};
+    \fi
+  }
+  \node[font=\ttfamily\bfseries\large]
+        at ($(bit2-0.east)!0.5!(pbit2-15.west)$) {+};
+  \foreach \b in {15,14,13,12,11,10,9} {
+    \node[lbl, above=0.5mm of pbit2-\b] {\b};
+  }
+  \path[fill=pink!60]
+        (pbit2-9.north east) rectangle ($(pbit2-9.south east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit2-9.north east) -- ($(pbit2-9.north east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit2-9.south east) -- ($(pbit2-9.south east) + (0.7, 0)$);
+  \node[font=\ttfamily\small]
+        at ($(pbit2-9.east) + (0.30, 0)$) {\dots};
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(pbit2-15.south west) + (0, -0.05)$) --
+        ($(pbit2-13.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Block};
+  \node[hdr, anchor=south]
+        at ($(pbit2-15.north)!0.5!(pbit2-9.north) + (0, 0.675)$)
+        {PC/Bus Address};
+
+  % --- Joining brace for the duplicate
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit2-4.south west)   - (0, 0.85)$) --
+        ($(pbit2-13.south east) - (0, 0.85)$)
+        node[midway, below=3pt] (join-mid2) {};
+
+  % ======================================================================
+  % Block 3 -- Task 25 (bits 11001), Block 4 (bits 100)
+  %   Placed to the RIGHT of the DAT grid, next to row 3.
+  %   Arrow points at cell CC = m-12-12 (unassigned FF).
+  % ======================================================================
+  \coordinate (bit3-origin) at (16, -5.5);
+  \foreach \b/\pos/\val in {7/0/X, 6/1/X, 5/2/X,
+                             4/3/1, 3/4/1, 2/5/0, 1/6/0, 0/7/1} {
+    \pgfmathtruncatemacro{\isres}{ (\b >= 5) ? 1 : 0 }
+    \ifnum\isres=1
+      \node[bitres,  anchor=west] (bit3-\b)
+            at ($(bit3-origin) + (\pos*\bstep, 0)$) {\val};
+    \else
+      \node[bittask, anchor=west] (bit3-\b)
+            at ($(bit3-origin) + (\pos*\bstep, 0)$) {\val};
+    \fi
+  }
+  \foreach \b in {7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of bit3-\b] {\b};
+  }
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit3-4.south west) + (0, -0.05)$) --
+        ($(bit3-0.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Task};
+  \node[hdr, anchor=south]
+        at ($(bit3-7.north)!0.5!(bit3-0.north) + (0, 0.675)$) {FF00 Task};
+
+  \coordinate (pbit3-origin) at ($(bit3-0.east) + (1.2, 0)$);
+  \foreach \b/\pos/\val in {15/0/1, 14/1/0, 13/2/0,
+                             12/3/{}, 11/4/{}, 10/5/{}, 9/6/{}} {
+    \pgfmathtruncatemacro{\isblk}{ (\b >= 13) ? 1 : 0 }
+    \ifnum\isblk=1
+      \node[bitblock,  anchor=west] (pbit3-\b)
+            at ($(pbit3-origin) + (\pos*\bstep, 0)$) {\val};
+    \else
+      \node[bitoffset, anchor=west] (pbit3-\b)
+            at ($(pbit3-origin) + (\pos*\bstep, 0)$) {\val};
+    \fi
+  }
+  \node[font=\ttfamily\bfseries\large]
+        at ($(bit3-0.east)!0.5!(pbit3-15.west)$) {+};
+  \foreach \b in {15,14,13,12,11,10,9} {
+    \node[lbl, above=0.5mm of pbit3-\b] {\b};
+  }
+  \path[fill=pink!60]
+        (pbit3-9.north east) rectangle ($(pbit3-9.south east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit3-9.north east) -- ($(pbit3-9.north east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit3-9.south east) -- ($(pbit3-9.south east) + (0.7, 0)$);
+  \node[font=\ttfamily\small]
+        at ($(pbit3-9.east) + (0.30, 0)$) {\dots};
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(pbit3-15.south west) + (0, -0.05)$) --
+        ($(pbit3-13.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Block};
+  \node[hdr, anchor=south]
+        at ($(pbit3-15.north)!0.5!(pbit3-9.north) + (0, 0.675)$)
+        {PC/Bus Address};
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit3-4.south west)   - (0, 0.85)$) --
+        ($(pbit3-13.south east) - (0, 0.85)$)
+        node[midway, below=3pt] (join-mid3) {};
+
+  % ======================================================================
+  % Block 4 -- Task 29 (bits *****), Block 7 (bits 111)
+  %   Placed to the RIGHT of the DAT grid, near row 14.
+  %   Arrow points at cell EF = m-14-15 (fixed page; dark-green FF).
+  % ======================================================================
+  \coordinate (bit4-origin) at (16, -11.5);
+  \foreach \b/\pos/\val in {7/0/X, 6/1/X, 5/2/X,
+                             4/3/*, 3/4/*, 2/5/*, 1/6/*, 0/7/*} {
+    \pgfmathtruncatemacro{\isres}{ (\b >= 5) ? 1 : 0 }
+    \ifnum\isres=1
+      \node[bitres,  anchor=west] (bit4-\b)
+            at ($(bit4-origin) + (\pos*\bstep, 0)$) {\val};
+    \else
+      \node[bittask, anchor=west] (bit4-\b)
+            at ($(bit4-origin) + (\pos*\bstep, 0)$) {\val};
+    \fi
+  }
+  \foreach \b in {7,6,5,4,3,2,1,0} {
+    \node[lbl, above=0.5mm of bit4-\b] {\b};
+  }
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit4-4.south west) + (0, -0.05)$) --
+        ($(bit4-0.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Task};
+  \node[hdr, anchor=south]
+        at ($(bit4-7.north)!0.5!(bit4-0.north) + (0, 0.675)$) {FF00 Task};
+
+  \coordinate (pbit4-origin) at ($(bit4-0.east) + (1.2, 0)$);
+  \foreach \b/\pos/\val in {15/0/1, 14/1/1, 13/2/1,
+                             12/3/{}, 11/4/{}, 10/5/{}, 9/6/{}} {
+    \pgfmathtruncatemacro{\isblk}{ (\b >= 13) ? 1 : 0 }
+    \ifnum\isblk=1
+      \node[bitblock,  anchor=west] (pbit4-\b)
+            at ($(pbit4-origin) + (\pos*\bstep, 0)$) {\val};
+    \else
+      \node[bitoffset, anchor=west] (pbit4-\b)
+            at ($(pbit4-origin) + (\pos*\bstep, 0)$) {\val};
+    \fi
+  }
+  \node[font=\ttfamily\bfseries\large]
+        at ($(bit4-0.east)!0.5!(pbit4-15.west)$) {+};
+  \foreach \b in {15,14,13,12,11,10,9} {
+    \node[lbl, above=0.5mm of pbit4-\b] {\b};
+  }
+  \path[fill=pink!60]
+        (pbit4-9.north east) rectangle ($(pbit4-9.south east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit4-9.north east) -- ($(pbit4-9.north east) + (0.7, 0)$);
+  \draw[black!60]
+        (pbit4-9.south east) -- ($(pbit4-9.south east) + (0.7, 0)$);
+  \node[font=\ttfamily\small]
+        at ($(pbit4-9.east) + (0.30, 0)$) {\dots};
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(pbit4-15.south west) + (0, -0.05)$) --
+        ($(pbit4-13.south east) + (0, -0.05)$)
+        node[midway, below=5pt, hdr] {Block};
+  \node[hdr, anchor=south]
+        at ($(pbit4-15.north)!0.5!(pbit4-9.north) + (0, 0.675)$)
+        {PC/Bus Address};
+  \draw [decorate, decoration={brace, amplitude=3pt, mirror}]
+        ($(bit4-4.south west)   - (0, 0.85)$) --
+        ($(pbit4-13.south east) - (0, 0.85)$)
+        node[midway, below=3pt] (join-mid4) {};
+
+  % ======================================================================
+  % BOTTOM:  DAT RAM grid, labels, overlays, task numbers, divider
+  % ======================================================================
+  \datgrid
+
+  % --- Arrow 1: task 0 block 0 -> m-0-0 (cell 00, valid RAM)
+  \draw[ptr, color=green!60!black]
+        (join-mid) to[out=270, in=90] (m-0-0.center);
+  \node[arrlbl] at ($(join-mid)!0.5!(m-0-0.center)$) {1};
+
+  % --- Arrow 2: task 7 block 5 -> m-3-13 (cell 3D, valid RAM = A2)
+  \draw[ptr, color=green!60!black]
+        (join-mid2) to[out=270, in=90] (m-3-13.center);
+  \node[arrlbl] at ($(join-mid2)!0.5!(m-3-13.center)$) {2};
+
+  % --- Arrow 3: task 25 block 4 -> m-12-12 (cell CC, unassigned FF)
+  \draw[ptr, color=green!60!black]
+        (join-mid3) to[out=180, in=0] (m-12-12.center);
+  \node[arrlbl] at ($(join-mid3)!0.5!(m-12-12.center)$) {3};
+
+  % --- Arrow 4: task 29 block 7 -> m-14-15 (cell EF, fixed page)
+  \draw[ptr, color=green!60!black]
+        (join-mid4) to[out=180, in=0] (m-14-15.center);
+  \node[arrlbl] at ($(join-mid4)!0.5!(m-14-15.center)$) {4};
+
+  % ======================================================================
+  % Legend, below the grid
+  % ======================================================================
+  \datlegend
+
+\end{tikzpicture}%
+}%
+\caption{The DAT RAM architecture, with four worked lookup examples}
+\label{fig:dat-ram}
+\end{figure}
+
+\newpage
+
+\section*{Examples}
+
+Four worked examples are drawn above the DAT grid in
+Figure~\ref{fig:dat-ram}, each with a numbered blue badge on its
+arrow.  In every case the CPU-side bit-fields on the left of the
+``\texttt{+}'' show what the Task register contains, and those on
+the right of the ``\texttt{+}'' show the Block index taken from the
+CPU's address bits 15..13.  Concatenating the low 5 bits of the
+Task register (higher) with the 3 Block bits (lower) gives the 8-bit
+DAT INDEX, which selects a byte in the DAT RAM; the arrow points
+at that byte.
+
+\begin{itemize}
+\item \textbf{Arrow~1} shows the simplest case.  The Task register
+  holds \texttt{00}, and the CPU issues an access whose top three
+  address bits are also zero, i.e., Block~0.  The DAT INDEX is
+  therefore \texttt{00}, so the DAT is read at address \texttt{FE00};
+  the cell there holds \texttt{00}, so the physical page number is
+  \texttt{00}.  Concatenating that page number with the 13-bit
+  block-offset field of the CPU address yields a physical-address
+  range of \texttt{000000-001FFF} --- the first 8~KiB of physical
+  RAM.  The light-green background of the cell matches the ``Selected
+  DAT lookup --- valid RAM'' row of the legend.
+
+\item \textbf{Arrow~2} is another valid-RAM lookup, but for a
+  different task.  The Task register holds \texttt{07} (bit pattern
+  \texttt{00111}, decimal~7), and Block~5 is being accessed (yellow
+  bits \texttt{101}).  The joined index is $(7 \shl 3) \,|\, 5 =
+  \texttt{3D}$, so the DAT is read at address \texttt{FE3D}.  That
+  cell holds \texttt{A2}, the physical page number Task~7 has
+  assigned to its logical Block~5.  Concatenation with the 13-bit
+  block offset produces a final physical address in the range
+  \texttt{144000-145FFF}.  Task~7's full page table is visible in
+  row~\texttt{3\_} of the grid.
+
+\item \textbf{Arrow~3} demonstrates an unassigned block.  The Task
+  register holds \texttt{19} (bit pattern \texttt{11001}, decimal~25),
+  and Block~4 is being accessed (yellow bits \texttt{100}).  The
+  index is $(25 \shl 3) \,|\, 4 = \texttt{CC}$, so the DAT is read
+  at address \texttt{FECC}, and the cell there holds \texttt{FF}.
+  The board hardware will detect this, and the fact that Block~7
+  is \emph{not} being addressed, and raise an NMI.
+
+\item \textbf{Arrow~4} shows a lookup that always succeeds.  The
+  Task register holds \texttt{1D} (bit pattern \texttt{11101},
+  decimal~29), (but could be any value). The CPU accesses Block~7
+  (yellow bits \texttt{111}) so is addressing Block~7.  Block~7 of
+  every task is hard-wired to physical page \texttt{FF} at
+  \texttt{1FE000-1FFFFF}. It is intended to
+   give this block always to the operating system.
+
+  Any write to this DAT RAM byte is visible but ignored by the
+  hardware; the mapping cannot be changed, in effect.
+\end{itemize}
+
+\section*{Finally}
+
+\subsection*{Software conventions}
+
+The DAT is in a random state until the OS sets it up.  On reset,
+the MC6809 fetches its reset vector from \texttt{FFFE-FFFF} ---
+which is provided by the Pico firmware.  The reset handler is
+therefore always the first code to run.  Its first job is to set
+the Task register to zero (\texttt{CLR \$FF00}) so that the DAT RAM
+becomes readable and writable, then to populate Task~0's eight slots
+(\texttt{FE00}--\texttt{FE07}) with physical page numbers for the
+kernel's own logical blocks.  Block~7's DAT slot is written for
+completeness but has no effect.  Every other task's page table is
+then set up in turn; tasks are cheap because a full page table is
+only 8 bytes long.
+
+A task switch is a single-instruction operation: \texttt{STA \$FF00}
+with the new task number in \texttt{A}.  The very next instruction
+fetch goes through the new mapping.  Because Block~7 is always the
+fixed kernel page, the kernel remains executable across a task
+switch, and the switch itself can be executed from kernel code that
+was running in the old task's context.
+
+An access to an unassigned block asserts $\overline{\text{NMI}}$
+(vector at \texttt{FFFC-FFFD}).  The NMI service routine runs in
+the fixed page, so it is always executable; the register set
+(including \texttt{PC}) has already been pushed onto the current
+task's stack by the CPU, and the Task register still identifies the
+offending task, so the handler can determine both the faulting
+address and the (task, block) pair that caused it.  From there,
+handler policy is application-specific: page a new physical block
+in (write the DAT RAM slot and \texttt{RTI}), terminate the task,
+or signal the OS scheduler.
+
+\subsection*{Hardware implementation}
+
+The DAT hardware lives on the \emph{RAM and DAT} sheet of the
+schematic.  A pair of ATF22V10 GALs (\texttt{U208} and \texttt{U209})
+decode the CPU's address, drive the DAT RAM's chip-enable, and
+produce the physical page number that feeds the SRAM bank.  A pair
+of 256$\,\times\,$4-bit SRAM chips (wired side-by-side to give
+256$\,\times\,$8 bits, i.e., 256 bytes) stores the DAT RAM at
+\texttt{FE00-FEFF}.  Three octal tri-state buffers provide the
+gating of the data bus and address bus to the DAT RAM.
+
+The fixed-page rule for Block~7 is baked into the GAL equations:
+when the top three CPU address bits are \texttt{111}, the physical-page
+output is forced to \texttt{FF} irrespective of what the DAT RAM
+byte at that slot happens to hold.  The unassigned-block detection
+is likewise handled in the GALs: when the DAT RAM byte reads
+\texttt{FF} and the block is \emph{not}~7, $\overline{\text{NMI}}$
+is asserted.
+
+DAT RAM contents are indeterminate at power-up, so the kernel must
+populate Task~0 before doing anything that spans a block boundary.
+
+The DAT lookup itself completes within a single MC6809 bus cycle
+(0.33\,$\mu$s at 3\,MHz) and inserts no wait states: the address
+propagates through the GALs and the DAT RAM in less than the
+MC6809's memory-access window.
+
+\subsection*{Further reading}
+
+\begin{itemize}
+\item The Pico-Thing schematic PDF at
+  \texttt{docs/pico-thing-schematic.pdf} --- the ``RAM and DAT''
+  sheet contains the actual GAL and SRAM wiring described above.
+\item The CUPL sources for \texttt{U208} and \texttt{U209} under
+  \texttt{GAL/} --- the authoritative implementation of the DAT
+  policy (fixed Block~7, unassigned-\texttt{FF} NMI, Task-0-only
+  DAT RAM access).
+\item The MC6809E datasheet, section on interrupt processing, for
+  the exact register-push order that an NMI causes.
+\item The Motorola/Tandy Color Computer~3 GIME chip is a
+  conceptually similar 6809-era paged-memory scheme; its 512~KiB
+  address space, task-switching bit, and MMU registers make useful
+  comparative reading.
+\item The NitrOS-9 kernel source, in particular the memory-manager
+  modules, for a working example of an OS built around a
+  similar paged-memory MC6809 system.
+\end{itemize}
+
+\end{document}
