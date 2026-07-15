@@ -27,6 +27,29 @@ _autosave*
 *.lck
 *.zip
 
+# Exceptions: hand-authored explainers/reports under docs/ carry their
+# rendered PDF alongside the source so it is viewable without any
+# toolchain installed.  Matches PDFs at any depth under docs/.
+!docs/*.pdf
+!docs/**/*.pdf
+
+# ========================================
+# LaTeX build artefacts
+# ========================================
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
 # OS-specific files
 .DS_Store
 Thumbs.db
