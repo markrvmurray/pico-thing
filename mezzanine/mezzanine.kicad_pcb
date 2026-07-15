@@ -8,7 +8,7 @@
 	)
 	(paper "A5")
 	(title_block
-		(title "Pico-MC6809 Mezzanine Board")
+		(title "Pico-Thing Mezzanine Board")
 		(date "2026-05-17")
 		(rev "${VERSION}")
 		(company "GTA")

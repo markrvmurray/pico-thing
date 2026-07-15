@@ -5,8 +5,8 @@
 	(uuid "215409df-a257-4cc0-9f14-08549787a6bf")
 	(paper "A3")
 	(title_block
-		(title "Pico-MC6809")
-		(date "2026-07-10")
+		(title "Pico-Thing")
+		(date "2026-07-12")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -10235,17 +10235,6 @@
 		)
 		(uuid "1521b4bb-4222-4fee-9ab7-2f5607cfec37")
 	)
-	(text "On v1.0 of the board, USB+ and\nUSB- are switched. They need to\nbe cut close to the PGA2350 and\nswapped over with bodge wires."
-		(exclude_from_sim no)
-		(at 341.63 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "167eb825-8c5d-4f7a-b909-61bdff42c74f")
-	)
 	(text "5V for the CPU, RAM\nand glue logic is on."
 		(exclude_from_sim no)
 		(at 131.064 221.996 0)
@@ -10374,7 +10363,7 @@
 		)
 		(uuid "c80f0bf2-e2d6-4adc-ab8c-47737b4ab2b6")
 	)
-	(text "We use the HD reset signal here\nbecause the more general MC6809\nreset is used to control the\nMC6809 by the Pico. (v1.0 of the\nPCB missed this track, so it must\nbe placed by a bodge wire)"
+	(text "We use the HD reset signal here\nbecause the more general MC6809\nreset is used to control the\nMC6809 by the Pico."
 		(exclude_from_sim no)
 		(at 226.06 224.79 0)
 		(effects

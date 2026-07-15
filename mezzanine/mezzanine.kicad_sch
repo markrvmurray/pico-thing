@@ -5,7 +5,7 @@
 	(uuid "215409df-a257-4cc0-9f14-08549787a6bf")
 	(paper "A5")
 	(title_block
-		(title "Pico-MC6809 Mezzanine Board")
+		(title "Pico-Thing Mezzanine Board")
 		(date "2026-02-11")
 		(rev "${VERSION}")
 		(company "GTA")
