@@ -1,0 +1,203 @@
+
+*******************************************************************************
+                             MC6809_IDE_ADDR_LATCH
+*******************************************************************************
+
+CUPL(WM)        5.0a Serial# 60008009
+Device          g16v8ms  Library DLIB-h-40-11
+Created         Fri Jul 17 19:56:03 2026
+Name            MC6809_IDE_ADDR_LATCH
+Partno          00
+Revision        00
+Date            17/07/2026
+Designer        MRVM
+Company         GTA
+Assembly        None
+Location        U401
+
+===============================================================================
+                            Expanded Product Terms
+===============================================================================
+
+ADDR =>
+    CS , Ad , Ac , Ab , Aa
+
+DADDR =>
+    SELECT , LOW , WORD , DCSb , DCSa , DAc , DAb , DAa
+
+DAa.d  =>
+    !Aa & !Ab & !Ac & Ad & CS
+  # !Aa & !Ab & Ac & !Ad & CS
+  # !Aa & Ab & !Ad & CS
+
+DAb.d  =>
+    !Aa & !Ab & !Ac & Ad & CS
+  # !Aa & !Ab & Ac & !Ad & CS
+  # Aa & Ab & !Ad & CS
+
+DAc.d  =>
+    !Aa & !Ab & !Ac & Ad & CS
+  # !Aa & Ab & Ac & !Ad & CS
+  # Aa & Ac & !Ad & CS
+
+DCSa.d  =>
+    !Aa & !Ab & !Ac & Ad & CS
+  # !Ad & CS
+
+DCSb.d  =>
+    Aa & !Ab & !Ac & Ad & CS
+
+LOW.d  =>
+    Aa & !Ab & !Ac & !Ad & CS
+
+SELECT.d  =>
+    !Ad & CS
+  # !Ab & !Ac & CS
+
+WORD.d  =>
+    !Ab & !Ac & !Ad & CS
+
+
+===============================================================================
+                                 Symbol Table
+===============================================================================
+
+Pin Variable                                    Pterms   Max     Min    
+Pol   Name              Ext     Pin     Type     Used   Pterms  Level   
+--- --------            ---     ---     ----    ------  ------  -----   
+
+    ADDR                        0        F        -       -       -     
+    Aa                          4        V        -       -       -     
+    Ab                          5        V        -       -       -     
+    Ac                          6        V        -       -       -     
+    Ad                          7        V        -       -       -     
+ !  CS                          8        V        -       -       -     
+    DADDR                       0        F        -       -       -     
+    DAa                         19       V        -       -       -     
+    DAa                 d       19       X        3       8       4     
+    DAb                         18       V        -       -       -     
+    DAb                 d       18       X        3       8       4     
+    DAc                         17       V        -       -       -     
+    DAc                 d       17       X        3       8       4     
+ !  DCSa                        13       V        -       -       -     
+ !  DCSa                d       13       X        2       8       4     
+ !  DCSb                        12       V        -       -       -     
+ !  DCSb                d       12       X        1       8       4     
+    E                           3        V        -       -       -     
+    LOW                         16       V        -       -       -     
+    LOW                 d       16       X        1       8       4     
+    Q                           2        V        -       -       -     
+    Qclk                        1        V        -       -       -     
+    SELECT                      14       V        -       -       -     
+    SELECT              d       14       X        2       8       4     
+    WORD                        15       V        -       -       -     
+    WORD                d       15       X        1       8       4     
+
+
+LEGEND    D : default variable         F : field      G : group
+          I : intermediate variable    N : node       M : extended node
+          U : undefined                V : variable   X : extended variable
+          T : function
+
+
+===============================================================================
+                                   Fuse Plot
+===============================================================================
+
+Syn   02192 x Ac0   02193 - 
+
+Pin #19  02048  Pol -  02120  Ac1 x 
+ 00000 ---------x---x---x--x----x------ 
+ 00032 ---------x---x--x----x---x------ 
+ 00064 ---------x--x--------x---x------ 
+ 00096 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00128 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00160 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00192 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00224 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #18  02049  Pol -  02121  Ac1 x 
+ 00256 ---------x---x---x--x----x------ 
+ 00288 ---------x---x--x----x---x------ 
+ 00320 --------x---x--------x---x------ 
+ 00352 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00384 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00416 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00448 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00480 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #17  02050  Pol -  02122  Ac1 x 
+ 00512 ---------x---x---x--x----x------ 
+ 00544 ---------x--x---x----x---x------ 
+ 00576 --------x-------x----x---x------ 
+ 00608 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00640 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00672 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00704 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00736 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #16  02051  Pol -  02123  Ac1 x 
+ 00768 --------x----x---x---x---x------ 
+ 00800 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00832 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00864 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00896 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00928 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00960 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00992 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #15  02052  Pol -  02124  Ac1 x 
+ 01024 -------------x---x---x---x------ 
+ 01056 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01088 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01120 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01152 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01184 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01216 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01248 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #14  02053  Pol -  02125  Ac1 x 
+ 01280 ---------------------x---x------ 
+ 01312 -------------x---x-------x------ 
+ 01344 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01376 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01408 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01440 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01472 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01504 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #13  02054  Pol x  02126  Ac1 x 
+ 01536 ---------x---x---x--x----x------ 
+ 01568 ---------------------x---x------ 
+ 01600 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01632 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01664 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01696 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01728 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01760 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #12  02055  Pol x  02127  Ac1 x 
+ 01792 --------x----x---x--x----x------ 
+ 01824 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01856 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01888 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01920 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01952 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01984 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 02016 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+
+
+LEGEND    X : fuse not blown 
+          - : fuse blown 
+
+===============================================================================
+                                 Chip Diagram
+===============================================================================
+
+                               ______________
+                              |MC6809_IDE_ADD|
+                     Qclk x---|1           20|---x Vcc                      
+                        Q x---|2           19|---x DAa                      
+                        E x---|3           18|---x DAb                      
+                       Aa x---|4           17|---x DAc                      
+                       Ab x---|5           16|---x LOW                      
+                       Ac x---|6           15|---x WORD                     
+                       Ad x---|7           14|---x SELECT                   
+                      !CS x---|8           13|---x !DCSa                    
+                          x---|9           12|---x !DCSb                    
+                      GND x---|10          11|---x                          
+                              |______________|
+

@@ -1,6 +1,6 @@
 Name     MC6809_RAM_GLUE_1;
 PartNo   00;
-Date     15/07/2026;
+Date     17/07/2026;
 Revision 01;
 Designer MRVM;
 Company  GTA;
@@ -19,7 +19,7 @@ PIN 14 = Root;
 
 PIN 23 = !CS_PICO;
 PIN 22 = !IOS;
-PIN 21 = !SEL_ram;
+PIN 21 = !WR;
 PIN 20 = !MMU_sel;
 PIN 19 = !MMU_dat;
 PIN 18 = !MMU_wr;
@@ -34,7 +34,6 @@ FIELD ADDR = [A15..6];
 RD =  R_nW;
 WR = !R_nW & E;
 
-SEL_ram   = ADDR:['h'0000..'h'DFFF];         /* System RAM, remappable via DAT */
 MMU_fixed = ADDR:['h'E000..'h'FDFF];         /* System RAM, fixed block */
 MMU_cs    = ADDR:['h'FE00..'h'FEFF] & Root;  /* DAT when used in RAM mode */
 MMU_dat   = ADDR:['h'0000..'h'DFFF];         /* DAT when used in DAT mode */

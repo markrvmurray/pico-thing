@@ -1,6 +1,6 @@
 Name     MC6809_IDE_ADDR_LATCH;
 PartNo   00;
-Date     21/02/2026;
+Date     17/07/2026;
 Revision 00;
 Designer MRVM;
 Company  GTA;
@@ -18,17 +18,17 @@ PIN 6 = Ac;
 PIN 7 = Ad;
 PIN 8 = !CS;
 /* PIN 9 = ; */
-/* PIN 11 = !OE; */
+/* PIN 11 = ; */
 
 /* *************** OUTPUT PINS *********************/
-PIN 12 = SELECT;
-PIN 13 = WORD;
-PIN 14 = LOW;
-PIN 15 = !DCSb;
-PIN 16 = !DCSa;
-PIN 17 = DAc;
-PIN 18 = DAb;
 PIN 19 = DAa;
+PIN 18 = DAb;
+PIN 17 = DAc;
+PIN 16 = LOW;
+PIN 15 = WORD;
+PIN 14 = SELECT;
+PIN 13 = !DCSa;
+PIN 12 = !DCSb;
 
 /* *************** PINS *********************/
 FIELD ADDR = [CS, Ad, Ac, Ab, Aa];

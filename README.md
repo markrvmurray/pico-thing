@@ -8,17 +8,32 @@ intelligent bus peripherals, a 1–2 MB banked-RAM DAT/MMU, a
 The board is entirely through-hole where it matters — old-school
 sockets, hand-solderable, KiCad 10 project.
 
+> **Pre-release — v2.0 work-in-progress.** This snapshot has not been
+> fabricated end-to-end. Individual blocks are at different maturity
+> levels, and several are *known to be untested on real hardware*:
+> the real-time clock, the LCD interface, the revised v2.0 power
+> arrangement (external +VDC input + MIC29501 5 V rail switched by
+> A101), the external USB-A input, the EMC ferrites, and the
+> top-level sheet reorganisation are all fresh since the last spun
+> board. Look for `(untested)` markers on the sections below.
+>
+> The last hardware that was actually fabricated and *partially*
+> tested lives on the [`RELEASE_1.0`](#branches) branch — read its
+> notes before assuming any v2.0 change is known-good. Bring-up and
+> OS-port work is being done against the [`usim`](#simulator)
+> simulator in parallel.
+
 ## Repository layout
 
 | Path                         | What's in it                                     |
 | ---------------------------- | ------------------------------------------------ |
 | `pico-thing.kicad_pro`       | KiCad project (schematic, PCB, netlists)         |
 | `pico-thing.kicad_sch`       | Top-level sheet — CPU, glue, power               |
-| `RAM_and_DAT.kicad_sch`      | Main RAM bank + DAT/MMU logic (two ATF22V10s)    |
+| `RAM_and_DAT.kicad_sch`      | Main RAM bank + DAT/MMU logic (two 22V10s)       |
 | `ATA_IDE.kicad_sch`          | PATA hard-disk interface                         |
 | `Video.kicad_sch`            | HDMI connector + companion PGA2350               |
 | `mezzanine/`                 | Sub-project: 1 MB RAM daughterboard              |
-| `GAL/`                       | CUPL sources for the ATF22V10 GALs               |
+| `GAL/`                       | `.PLD` sources, `.jed` fuse maps and `.doc` compile reports for the five GALs (four 22V10 + one 16V8)       |
 | `docs/`                      | PDFs, Gerbers, assembly drawings (see below)     |
 | `RELEASE-HISTORY.txt`        | Terse per-release changes                        |
 
@@ -64,7 +79,7 @@ sockets, hand-solderable, KiCad 10 project.
 ### DAT RAM architecture
 
 The memory system is a poor-man's 6809 MMU built out of static RAM
-and two ATF22V10 GALs (**U208**, **U209**) on the `RAM_and_DAT`
+and two 22V10 GALs (**U208**, **U209**) on the `RAM_and_DAT`
 sheet. It gives the 6809 a **21-bit physical address space (2 MB)**
 paged into its native 16-bit logical space in **8 kB pages**:
 
@@ -248,8 +263,13 @@ porting.
 - **KiCad 10** to open the schematic and PCB.
 - **lwtools** (`lwasm`, `lwlink`) to build any of the boot ROMs
   or GAL programming aids.
-- A CUPL toolchain (WinCUPL or equivalent) to (re)build the
-  ATF22V10 fuse maps in [`GAL/`](GAL/).
+- A CUPL toolchain (WinCUPL or equivalent) is **only needed to
+  rebuild** the GAL fuse maps — the current `.jed` files ship
+  alongside their `.PLD` sources in [`GAL/`](GAL/), ready to burn
+  onto the appropriate 22V10 or 16V8 with your usual programmer
+  (Atmel ATF, Lattice GAL, or any other compatible-family part —
+  the JEDEC file is the same; only the programmer's device selection
+  differs).
 
 ## License
 

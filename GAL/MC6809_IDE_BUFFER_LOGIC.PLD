@@ -1,6 +1,6 @@
 Name     MC6809_IDE_BUFFER_LOGIC;
 PartNo   00;
-Date     07/01/2026;
+Date     17/07/2026;
 Revision 00;
 Designer MRVM;
 Company  GTA;
@@ -23,16 +23,16 @@ PIN 7 = SELECT;
 /* PIN 13 = ; */
 
 /* *************** OUTPUT PINS *********************/
-/* PIN 14 = ; */
-PIN 15 = READ;
-PIN 16 = !RD;
-PIN 17 = !WR;
-PIN 18 = !LOW_OE_BA;
-PIN 19 = LOW_S_BA;
-PIN 20 = LOW_CP_BA;
-PIN 21 = OE_AB;
-PIN 22 = HIGH_CP_AB;
 PIN 23 = !HIGH_OE_BA;
+PIN 22 = HIGH_CP_AB;
+PIN 21 = OE_AB;
+PIN 20 = LOW_CP_BA;
+PIN 19 = LOW_S_BA;
+PIN 18 = !LOW_OE_BA;
+PIN 17 = !WR;
+PIN 16 = !RD;
+PIN 15 = READ; /* Internal */
+/* PIN 14 = ; */
 
 /* *************** EQUATIONS *********************/
 BYTE = !WORD;

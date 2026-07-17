@@ -1,6 +1,6 @@
 Name     MC6809_RAM_GLUE_2;
 PartNo   00;
-Date     15/07/2026;
+Date     17/07/2026;
 Revision 01;
 Designer MRVM;
 Company  GTA;
@@ -13,9 +13,9 @@ Device   G22V10;
 PIN 1 = Q;
 PIN [2..9] = [PA13..20];
 PIN 10 = !MMU_fixed;
-PIN 11 = !SEL_ram;
-PIN 13 = BA;
-PIN 14 = BS;
+PIN 11 = !MMU_dat;
+PIN 13 = E;
+PIN 14 = R_nW;
 
 /* *************** OUTPUT PINS ********************/
 
@@ -23,26 +23,23 @@ PIN 23 = !CS_RAM0;
 PIN 22 = !CS_RAM1;
 PIN 21 = !CS_RAM2;
 PIN 20 = !CS_RAM3;
-PIN 19 = !Run_Ack;
-PIN 18 = !Int_Ack;
-PIN 17 = !Sync_Ack;
-PIN 16 = !Halt_Ack;
+/* PIN 19 = ; */
+/* PIN 18 = ; */
+/* PIN 17 = ; */
+/* PIN 16 = ; */
 PIN 15 = NMI;
 
 /* *************** EQUATIONS *********************/
 
 FIELD ADDR = [PA20..13];
 
-Last_Block = ADDR:['h'1E000..'h'1FFFF];
+Last_Block = ADDR:['h'1FE000..'h'1FFFFF];
 
-CS_RAM0   = ADDR:['h'00000..'h'07FFF];
-CS_RAM1   = ADDR:['h'08000..'h'0FFFF];
-CS_RAM2   = ADDR:['h'10000..'h'17FFF];
-CS_RAM3   = (ADDR:['h'18000..'h'1FFFF] & (SEL_ram & !Last_Block)) # MMU_fixed;
+CS_RAM0 = ADDR:['h'000000..'h'07FFFF];
+CS_RAM1 = ADDR:['h'080000..'h'0FFFFF];
+CS_RAM2 = ADDR:['h'100000..'h'17FFFF];
+CS_RAM3 = (ADDR:['h'180000..'h'1FFFFF] & (MMU_dat & !Last_Block)) # MMU_fixed;
 
-INT.D = SEL_ram & Last_Block;
-
-Run_Ack = !BA & !BS;
-Int_Ack = !BA & BS;
-Sync_Ack = BA & !BS;
-Halt_Ack = BA & BS;
+NMI.AR = 'b'0;
+NMI.SP = 'b'0;
+NMI.D = MMU_dat & Last_Block;
