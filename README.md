@@ -69,6 +69,8 @@ sockets, hand-solderable, KiCad 10 project.
   firmware-emulated devices (serial ACIAs, storage helpers,
   boot-ROM loading, host-side gadgets) live. `!RESET` is observed;
   `!IRQ` is driven back to the CPU as a simulated open-collector.
+  Firmware lives in the sibling repo
+  [`../pico-thing-main`](../pico-thing-main).
 - **A601** — a second PGA2350 dedicated to video. It observes the
   E/Q clocks that A101 produces, uses the RP2350's HSTX peripheral
   to drive a DVI-over-HDMI output at 1024×480 RGB332 ~60 Hz, and
@@ -252,6 +254,11 @@ porting.
 
 ## Related projects
 
+- [`../pico-thing-main`](../pico-thing-main) — firmware for the CPU-side
+  PGA2350 (A101): E/Q clock generation, bus-slave register window,
+  firmware-emulated peripherals (ACIAs, storage helpers, boot-ROM
+  loading). Published at
+  <https://github.com/markrvmurray/pico-thing-main>.
 - [`../pico-thing-video`](../pico-thing-video) — firmware for the
   video PGA2350 (A601): HSTX→DVI engine, bus-slave register window,
   Spleen-font text overlay.
