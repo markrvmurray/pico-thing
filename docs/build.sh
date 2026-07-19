@@ -12,6 +12,8 @@
 #   <name>-pcb-fab.pdf       Front-side fabrication view: Edge.Cuts,
 #                            F.Silkscreen, F.Courtyard, F.Fab (drill
 #                            marks appear via --drill-shape-opt default)
+#   <name>-bom.csv           Flat CSV BOM, grouped by Value+Footprint,
+#                            DNPs marked (not excluded)
 #   <name>-gerbers.zip       Gerbers + Excellon drill files (+ drill map)
 #
 # for both the main pico-thing project and the mezzanine sub-project.
@@ -80,6 +82,12 @@ export_project() {
         --layers "$LAYERS_FAB" \
         --mode-single \
         "$pcb"
+
+    echo "==> $base: BOM CSV"
+    "$KICAD_CLI" sch export bom \
+        --output "$DOCS/${base}-bom.csv" \
+        --group-by "Value,Footprint" \
+        "$sch"
 
     echo "==> $base: Gerbers + drill"
     local tmp

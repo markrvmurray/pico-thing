@@ -199,6 +199,8 @@ Main board:
 - [`docs/pico-thing-pcb-front.pdf`](docs/pico-thing-pcb-front.pdf) — composite front view (copper + silk + mask + paste + adhesive, drill markers)
 - [`docs/pico-thing-pcb-back.pdf`](docs/pico-thing-pcb-back.pdf) — composite back view, mirrored so `B.Silkscreen` reads right way round
 - [`docs/pico-thing-pcb-fab.pdf`](docs/pico-thing-pcb-fab.pdf) — front fabrication view (Edge.Cuts, F.Silkscreen, F.Courtyard, F.Fab)
+- [`docs/pico-thing-bom.csv`](docs/pico-thing-bom.csv) — flat CSV BOM, grouped by Value+Footprint, DNPs marked
+- [`docs/pico-thing-gerbers.zip`](docs/pico-thing-gerbers.zip) — Gerbers + Excellon drill files + drill map — hand this to your fab
 
 [Mezzanine daughterboard](mezzanine/) — same set with the
 `mezzanine-` prefix:
@@ -208,15 +210,13 @@ Main board:
 - [`docs/mezzanine-pcb-front.pdf`](docs/mezzanine-pcb-front.pdf)
 - [`docs/mezzanine-pcb-back.pdf`](docs/mezzanine-pcb-back.pdf)
 - [`docs/mezzanine-pcb-fab.pdf`](docs/mezzanine-pcb-fab.pdf)
+- [`docs/mezzanine-bom.csv`](docs/mezzanine-bom.csv)
+- [`docs/mezzanine-gerbers.zip`](docs/mezzanine-gerbers.zip)
 
 Regenerate with [`docs/build.sh`](docs/build.sh) after changing the
 schematic or PCB. Needs KiCad 10 (defaults to
 `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` on macOS;
-override with `KICAD_CLI=/path/to/kicad-cli ./docs/build.sh`). The
-same script also writes `docs/pico-thing-gerbers.zip` and
-`docs/mezzanine-gerbers.zip` (Gerbers + Excellon drill + drill map)
-— those aren't kept in git; regenerate before submitting to your
-fab.
+override with `KICAD_CLI=/path/to/kicad-cli ./docs/build.sh`).
 
 ## Simulator
 

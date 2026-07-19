@@ -27,11 +27,13 @@ _autosave*
 *.lck
 *.zip
 
-# Exceptions: hand-authored explainers/reports under docs/ carry their
-# rendered PDF alongside the source so it is viewable without any
-# toolchain installed.  Matches PDFs at any depth under docs/.
+# Exceptions: keep the rendered / generated artefacts under docs/
+# alongside their sources so the design is reviewable straight from
+# the repo without any toolchain installed.  Matches at any depth.
 !docs/*.pdf
 !docs/**/*.pdf
+!docs/*.zip
+!docs/**/*.zip
 
 # ========================================
 # LaTeX build artefacts
