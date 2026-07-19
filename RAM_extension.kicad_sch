@@ -2132,11 +2132,12 @@
 	)
 	(text "This mezzaanine board gives us\nanother 1MB of RAM, for a total\nof 2MB."
 		(exclude_from_sim no)
-		(at 174.752 43.942 0)
+		(at 163.322 46.736 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "6de7fb61-e634-4382-aabd-a35330139e1a")
 	)
