@@ -7333,8 +7333,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "A101"
-				(at 18.6533 -34.29 0)
+			(property "Reference" "A"
+				(at 27.432 33.02 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -7345,7 +7345,7 @@
 				)
 			)
 			(property "Value" "Pimoroni_PGA2350"
-				(at -9.2867 11.43 0)
+				(at -8.636 6.096 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -7355,7 +7355,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Pimoroni_PGA2350:pimoroni_pga2350"
+			(property "Footprint" "MarkM:pimoroni_pga2350"
 				(at 0 -49.53 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7388,7 +7388,51 @@
 					)
 				)
 			)
-			(property "ki_keywords" "RP2350, Pin Grid Array, 48 GPIOs"
+			(property "BOM Comments" "Not stocked by Farnell — order direct from Pimoroni (~£19.50) or The Pi Hut."
+				(at -326.39 118.11 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Farnell" ""
+				(at -326.39 118.11 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Pimoroni"
+				(at -326.39 118.11 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "PGA2350"
+				(at -326.39 118.11 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Schematic" "https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_PGA2350_Schematic.pdf?v=1724926880"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7399,7 +7443,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "RaspberryPi?Pico?Common* RaspberryPi?Pico?Original*"
+			(property "ki_keywords" "RP2350, Pin Grid Array, 48 GPIOs"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8595,13 +8639,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at 12.7 35.56 270)
@@ -8620,13 +8657,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at 20.32 35.56 270)
@@ -8645,13 +8675,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at 10.16 35.56 270)
@@ -8670,13 +8693,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at 17.78 35.56 270)
@@ -8695,13 +8711,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at 25.4 35.56 270)
@@ -8720,13 +8729,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at 2.54 35.56 270)
@@ -8745,15 +8747,8 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
-				(pin bidirectional line
+				(pin unspecified line
 					(at -5.08 35.56 270)
 					(length 3.81)
 					(name "3V3"
@@ -8770,13 +8765,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin bidirectional line
 					(at -2.54 35.56 270)
@@ -8795,13 +8783,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin power_in line
 					(at -7.62 35.56 270)
@@ -8820,13 +8801,6 @@
 							)
 						)
 					)
-					(alternate "ADC2" input line)
-					(alternate "GPIO28" bidirectional line)
-					(alternate "I2C0_SDA" bidirectional line)
-					(alternate "PWM6_A" output line)
-					(alternate "SPI1_RX" input line)
-					(alternate "UART0_TX" output line)
-					(alternate "USB_VBUS_DET" input line)
 				)
 				(pin power_in line
 					(at -12.7 35.56 270)
@@ -8845,7 +8819,6 @@
 							)
 						)
 					)
-					(alternate "GND_IN" power_in line)
 				)
 				(pin power_in line
 					(at -15.24 35.56 270)
@@ -13941,7 +13914,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 196.85) (xy 358.14 196.85)
+			(xy 391.16 191.77) (xy 383.54 191.77)
 		)
 		(stroke
 			(width 0)
@@ -13991,7 +13964,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 218.44) (xy 358.14 218.44)
+			(xy 347.98 212.09) (xy 355.6 212.09)
 		)
 		(stroke
 			(width 0)
@@ -14041,7 +14014,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 191.77) (xy 358.14 191.77)
+			(xy 347.98 191.77) (xy 355.6 191.77)
 		)
 		(stroke
 			(width 0)
@@ -14221,7 +14194,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 199.39) (xy 358.14 199.39)
+			(xy 391.16 194.31) (xy 383.54 194.31)
 		)
 		(stroke
 			(width 0)
@@ -14251,7 +14224,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 226.06) (xy 358.14 226.06)
+			(xy 347.98 219.71) (xy 355.6 219.71)
 		)
 		(stroke
 			(width 0)
@@ -15021,7 +14994,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 204.47) (xy 358.14 204.47)
+			(xy 347.98 196.85) (xy 355.6 196.85)
 		)
 		(stroke
 			(width 0)
@@ -15391,7 +15364,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 210.82) (xy 358.14 210.82)
+			(xy 347.98 201.93) (xy 355.6 201.93)
 		)
 		(stroke
 			(width 0)
@@ -15771,7 +15744,7 @@
 	)
 	(bus
 		(pts
-			(xy 350.52 215.9) (xy 358.14 215.9)
+			(xy 347.98 214.63) (xy 355.6 214.63)
 		)
 		(stroke
 			(width 0)
@@ -16261,7 +16234,7 @@
 	)
 	(bus
 		(pts
-			(xy 350.52 222.25) (xy 358.14 222.25)
+			(xy 347.98 207.01) (xy 355.6 207.01)
 		)
 		(stroke
 			(width 0)
@@ -17861,7 +17834,7 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 207.01) (xy 358.14 207.01)
+			(xy 347.98 199.39) (xy 355.6 199.39)
 		)
 		(stroke
 			(width 0)
@@ -18140,7 +18113,7 @@
 		(uuid "0a62462c-0418-410d-adf2-536fed24249c")
 	)
 	(label "Q"
-		(at 350.52 207.01 180)
+		(at 347.98 199.39 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18180,7 +18153,7 @@
 		(uuid "0fe13eef-4618-45ac-8f96-371aa2bc74b8")
 	)
 	(label "R{slash}~{W}"
-		(at 350.52 210.82 180)
+		(at 347.98 201.93 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18470,7 +18443,7 @@
 		(uuid "3c56c150-797c-45ec-926f-6d70a3509cad")
 	)
 	(label "~{Reset_{HD}}"
-		(at 350.52 191.77 180)
+		(at 347.98 191.77 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18980,12 +18953,12 @@
 		(uuid "78d617c4-4f47-4b71-9b7e-14c2ce5da374")
 	)
 	(label "UART_{Tx}"
-		(at 350.52 199.39 180)
+		(at 391.16 194.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "7c556384-6537-46c3-b789-5dbf847963fd")
 	)
@@ -19080,7 +19053,7 @@
 		(uuid "8a23c232-24f7-4ef6-967c-6e74f8a00894")
 	)
 	(label "~{CS_{Video}}"
-		(at 350.52 218.44 180)
+		(at 347.98 212.09 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19150,7 +19123,7 @@
 		(uuid "8e75d286-fd3b-4f05-b269-18120e422d77")
 	)
 	(label "A[0..15]"
-		(at 350.52 215.9 180)
+		(at 347.98 214.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19360,7 +19333,7 @@
 		(uuid "a3ba8f1d-9924-4f55-a8e4-2d173af94f35")
 	)
 	(label "~{IRQ}"
-		(at 350.52 226.06 180)
+		(at 347.98 219.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19390,7 +19363,7 @@
 		(uuid "a617a497-15fa-4c7a-baec-d5ae8039d6fd")
 	)
 	(label "E"
-		(at 350.52 204.47 180)
+		(at 347.98 196.85 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19580,12 +19553,12 @@
 		(uuid "c716b260-f6a1-44f6-ac71-c50804b7bef8")
 	)
 	(label "UART_{Rx}"
-		(at 350.52 196.85 180)
+		(at 391.16 191.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "c7435b60-b35e-41e1-b268-6c0e83ccc580")
 	)
@@ -19880,7 +19853,7 @@
 		(uuid "ef7b6252-d173-49ce-a6e3-89aaa76bf14c")
 	)
 	(label "D[0..9]"
-		(at 351.79 222.25 180)
+		(at 347.98 207.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20810,7 +20783,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 351.79 242.57 0)
+		(at 344.17 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20821,7 +20794,7 @@
 		(fields_autoplaced yes)
 		(uuid "0dac8aac-29fe-43b8-ad0c-5f18c76cb4ea")
 		(property "Reference" "H4"
-			(at 354.33 241.2999 0)
+			(at 346.71 241.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20832,7 +20805,7 @@
 			)
 		)
 		(property "Value" "5mm"
-			(at 354.33 243.8399 0)
+			(at 346.71 243.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20843,7 +20816,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_5mm"
-			(at 351.79 242.57 0)
+			(at 344.17 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20854,7 +20827,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 351.79 242.57 0)
+			(at 344.17 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20865,7 +20838,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 351.79 242.57 0)
+			(at 344.17 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22647,328 +22620,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "TP108")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "MarkM:Pimoroni_PGA2350")
-		(at 326.39 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2264839e-08f4-42c8-ab83-4db4a3c9955c")
-		(property "Reference" "A101"
-			(at 353.822 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Pimoroni_PGA2350"
-			(at 317.754 112.014 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MarkM:pimoroni_pga2350"
-			(at 326.39 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://shop.pimoroni.com/products/pga2350"
-			(at 326.39 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RP2350 breakout board modelled on a Pin Grid Array with all 48 GPIOs broken out"
-			(at 326.39 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM Comments" "Not stocked by Farnell — order direct from Pimoroni (~£19.50) or The Pi Hut."
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Farnell" ""
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Pimoroni"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PGA2350"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Schematic" "https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_PGA2350_Schematic.pdf?v=1724926880"
-			(at 326.39 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "0"
-			(uuid "412e635e-052d-407d-83bd-751c7ec9b479")
-		)
-		(pin "1"
-			(uuid "aeec82bc-0f6e-4387-9e52-302f755f9f39")
-		)
-		(pin "2"
-			(uuid "b6144b95-5494-4cd6-98ff-e8bdcfea1870")
-		)
-		(pin "3"
-			(uuid "feec4482-39f7-48de-aed4-ce8b08c59502")
-		)
-		(pin "4"
-			(uuid "101bc21d-5a5e-4a1f-bc17-287c21458583")
-		)
-		(pin "5"
-			(uuid "a26de511-74c5-4c1d-bb0e-0320eddf3717")
-		)
-		(pin "6"
-			(uuid "e3bbebb4-8489-4424-ba4f-9cea9228c94a")
-		)
-		(pin "7"
-			(uuid "399cb2db-df47-469c-8435-4bb61367c2cf")
-		)
-		(pin "8"
-			(uuid "d6d8ea09-b7a4-4151-bc01-520296f0ca34")
-		)
-		(pin "9"
-			(uuid "e450259c-2cab-4740-a8e9-ff456ba3a970")
-		)
-		(pin "10"
-			(uuid "ec97f9e5-c792-4b90-abd7-fd33eecdae2d")
-		)
-		(pin "11"
-			(uuid "0b8aab07-f178-4056-918a-cc38470109a9")
-		)
-		(pin "12"
-			(uuid "388d1a91-78bd-4065-8808-cf42ae6f5300")
-		)
-		(pin "13"
-			(uuid "f607c5c6-3359-40f4-9414-19bb7222a083")
-		)
-		(pin "14"
-			(uuid "72043d82-5ef8-4e74-8327-5e844583b96b")
-		)
-		(pin "15"
-			(uuid "e1f53aed-e08d-4203-92f1-acbd0a378988")
-		)
-		(pin "16"
-			(uuid "b0a57e52-20eb-440a-8212-d30f421c9573")
-		)
-		(pin "17"
-			(uuid "ddff7c0f-0f53-4f85-a64f-c02b6f463591")
-		)
-		(pin "18"
-			(uuid "3f837af5-3fb4-4f4d-9417-c7b014c4d511")
-		)
-		(pin "19"
-			(uuid "feb4bfbc-2117-4de5-9b86-05f813b07995")
-		)
-		(pin "20"
-			(uuid "a213d0cc-ec4d-42ce-89c9-1d3ed4ab73cf")
-		)
-		(pin "21"
-			(uuid "d009feb3-77a6-4350-88fd-ca5f92921487")
-		)
-		(pin "22"
-			(uuid "39d9d2ac-b2bd-4562-b8ff-37ecd80a95d6")
-		)
-		(pin "23"
-			(uuid "ded00910-b3ee-42a7-88e4-16b16de66599")
-		)
-		(pin "24"
-			(uuid "fc9f7c27-3e70-401c-ab67-3a24c6405d1f")
-		)
-		(pin "25"
-			(uuid "ec43bb55-f5cf-49d1-8c39-a8b5918fc6f0")
-		)
-		(pin "26"
-			(uuid "c2454417-d2e4-41e7-ad5c-bef6b95b1d1c")
-		)
-		(pin "27"
-			(uuid "156116b1-9afa-46df-bb8a-0e4b59c7dfdd")
-		)
-		(pin "28"
-			(uuid "76544e04-5831-48f4-aa77-5a360b596a54")
-		)
-		(pin "29"
-			(uuid "bc4e68d4-ae87-423b-bde5-cbc024be7ff7")
-		)
-		(pin "30"
-			(uuid "9964a1b8-0a10-449d-9434-9f8ffb827c0c")
-		)
-		(pin "31"
-			(uuid "9e8e290f-637a-432a-91cb-62c5c76b3141")
-		)
-		(pin "32"
-			(uuid "a3229ef3-5b42-4097-9507-7419ab9d1561")
-		)
-		(pin "33"
-			(uuid "001cc3bc-1b60-4f02-8695-1b107bbd8583")
-		)
-		(pin "34"
-			(uuid "fe1e0557-2bf3-4614-a3fc-4d95ad360a42")
-		)
-		(pin "35"
-			(uuid "3286852a-230a-4227-a30f-1dab3852dc85")
-		)
-		(pin "36"
-			(uuid "822b9131-e1ec-4193-ab7a-e11fe6b29c2f")
-		)
-		(pin "37"
-			(uuid "7f183c9d-50a8-4e2e-ad11-5215b052f943")
-		)
-		(pin "38"
-			(uuid "9cec7e9b-954f-4bf5-bbc3-86bd814de799")
-		)
-		(pin "39"
-			(uuid "f938a701-de5b-482b-b077-fec18ca38cb0")
-		)
-		(pin "40"
-			(uuid "fd9eebf3-3727-4c93-bb84-e0002209ccfe")
-		)
-		(pin "41"
-			(uuid "f9f5fdeb-159e-4a50-91ef-fee9b3d3cf8a")
-		)
-		(pin "42"
-			(uuid "2c0580c7-ff83-4be4-b6ef-873111f67f86")
-		)
-		(pin "43"
-			(uuid "78ffa223-867d-4813-8671-7799359ad4e0")
-		)
-		(pin "44"
-			(uuid "98e8adf0-8397-4df3-91ef-15ede947e8ea")
-		)
-		(pin "45"
-			(uuid "bdd47877-3c94-424c-8d93-82475211e513")
-		)
-		(pin "46"
-			(uuid "30c10d3d-9526-42b6-8d21-7f49f88431be")
-		)
-		(pin "47"
-			(uuid "b8c12ebd-9ddf-4172-a6fb-e8fe4d231b4a")
-		)
-		(pin "48"
-			(uuid "4ec29474-d35e-4292-8aa5-be3f2696144c")
-		)
-		(pin "49"
-			(uuid "8e347980-da33-4c21-90b2-e841c7cc59e6")
-		)
-		(pin "50"
-			(uuid "3b8ea65c-82ae-44b8-9bd6-32792988f452")
-		)
-		(pin "51"
-			(uuid "9cece32a-5d6c-4a8d-99f9-e9f72f912294")
-		)
-		(pin "52"
-			(uuid "c3230228-829b-44fb-a097-ae1d99937e7c")
-		)
-		(pin "53"
-			(uuid "b387f059-5e2f-48c9-9d61-cee47e91a6d5")
-		)
-		(pin "54"
-			(uuid "c293ebed-6b60-46f3-9281-39c0a0a2ac1c")
-		)
-		(pin "55"
-			(uuid "f4e791e1-3732-43ec-ab4a-76f14c17511e")
-		)
-		(pin "56"
-			(uuid "5600ae82-0972-46ff-b042-99d852a23f73")
-		)
-		(pin "57"
-			(uuid "ae651758-6ba8-4245-8cb2-c63010b7d977")
-		)
-		(pin "58"
-			(uuid "1c4840d7-2f14-4aca-b0af-a3db0e8fa565")
-		)
-		(pin "59"
-			(uuid "aee1d04e-1c36-48fe-969b-420dc4593e1e")
-		)
-		(pin "60"
-			(uuid "59d7dbcd-b7a5-45a6-b384-763afb8c9295")
-		)
-		(pin "61"
-			(uuid "2e4f3194-0a51-4e87-bb48-d52e34f195d3")
-		)
-		(pin "62"
-			(uuid "79b4b219-dac7-4074-b4f9-ffc387071250")
-		)
-		(pin "63"
-			(uuid "c8d6284d-1a6c-43ef-beba-061ed426fc9c")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "A101")
 					(unit 1)
 				)
 			)
@@ -24855,7 +24506,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 339.09 242.57 0)
+		(at 331.47 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24866,7 +24517,7 @@
 		(fields_autoplaced yes)
 		(uuid "354bb552-1aec-4dad-866e-ef861be07133")
 		(property "Reference" "H3"
-			(at 341.63 241.2999 0)
+			(at 334.01 241.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24877,7 +24528,7 @@
 			)
 		)
 		(property "Value" "5mm"
-			(at 341.63 243.8399 0)
+			(at 334.01 243.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24888,7 +24539,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_5mm"
-			(at 339.09 242.57 0)
+			(at 331.47 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24899,7 +24550,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 339.09 242.57 0)
+			(at 331.47 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24910,7 +24561,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 339.09 242.57 0)
+			(at 331.47 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30263,7 +29914,7 @@
 			)
 		)
 		(property "Value" "TP0604N3-G"
-			(at 194.31 153.6701 0)
+			(at 188.722 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32910,7 +32561,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 326.39 242.57 0)
+		(at 318.77 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32921,7 +32572,7 @@
 		(fields_autoplaced yes)
 		(uuid "9882e82b-9a68-4f76-bd0d-378dcdecbe6f")
 		(property "Reference" "H2"
-			(at 328.93 241.2999 0)
+			(at 321.31 241.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32932,7 +32583,7 @@
 			)
 		)
 		(property "Value" "5mm"
-			(at 328.93 243.8399 0)
+			(at 321.31 243.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32943,7 +32594,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_5mm"
-			(at 326.39 242.57 0)
+			(at 318.77 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32954,7 +32605,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 242.57 0)
+			(at 318.77 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32965,7 +32616,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 326.39 242.57 0)
+			(at 318.77 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35840,7 +35491,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 313.69 242.57 0)
+		(at 306.07 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -35851,7 +35502,7 @@
 		(fields_autoplaced yes)
 		(uuid "d0f4dc10-6af8-44c3-8542-59c1ac2f80d6")
 		(property "Reference" "H1"
-			(at 316.23 241.2999 0)
+			(at 308.61 241.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35862,7 +35513,7 @@
 			)
 		)
 		(property "Value" "5mm"
-			(at 316.23 243.8399 0)
+			(at 308.61 243.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35873,7 +35524,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_5mm"
-			(at 313.69 242.57 0)
+			(at 306.07 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35884,7 +35535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 313.69 242.57 0)
+			(at 306.07 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35895,7 +35546,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 313.69 242.57 0)
+			(at 306.07 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35909,6 +35560,329 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "MarkM:Pimoroni_PGA2350")
+		(at 326.39 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d1a262b6-2681-43c3-b5cc-13b5619cef1c")
+		(property "Reference" "A101"
+			(at 345.0433 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Pimoroni_PGA2350"
+			(at 345.0433 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MarkM:pimoroni_pga2350"
+			(at 326.39 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://shop.pimoroni.com/products/pga2350"
+			(at 326.39 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RP2350 breakout board modelled on a Pin Grid Array with all 48 GPIOs broken out"
+			(at 326.39 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Not stocked by Farnell — order direct from Pimoroni (~£19.50) or The Pi Hut."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Pimoroni"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PGA2350"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Schematic" "https://cdn.shopify.com/s/files/1/0174/1800/files/Pimoroni_PGA2350_Schematic.pdf?v=1724926880"
+			(at 326.39 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "50"
+			(uuid "675f513a-ba66-49b7-8450-0a6216da6c9d")
+		)
+		(pin "53"
+			(uuid "79bd4af6-54fc-41f2-8aea-aacc0baa8802")
+		)
+		(pin "51"
+			(uuid "0938bbcb-0f5a-4c02-9066-ff0f93d65260")
+		)
+		(pin "54"
+			(uuid "e47b97ad-8bc4-4334-9be2-5992e967afc9")
+		)
+		(pin "49"
+			(uuid "bfe21f68-9995-487a-8d7f-5be691c811ec")
+		)
+		(pin "56"
+			(uuid "7a6e4110-a003-4265-bda0-38953491effd")
+		)
+		(pin "55"
+			(uuid "ff24428d-32fb-49bf-8bad-ce73aab7ce92")
+		)
+		(pin "52"
+			(uuid "c5872b5a-c820-4fcf-9b68-538e187c7578")
+		)
+		(pin "5"
+			(uuid "ef9eb7ce-322a-430b-94b4-d6b79f14c1ca")
+		)
+		(pin "14"
+			(uuid "0688d203-358b-4479-b4e1-df7b75276faf")
+		)
+		(pin "7"
+			(uuid "19b3a56f-12a6-417a-ada1-eb94ee9a0638")
+		)
+		(pin "15"
+			(uuid "64096384-f36d-455a-9b52-cd5b97bf380b")
+		)
+		(pin "13"
+			(uuid "69eae97c-e6b0-439f-ae8c-d3ca5054928f")
+		)
+		(pin "4"
+			(uuid "9f48eed2-b1f0-4d32-9dba-ba47bc57287a")
+		)
+		(pin "18"
+			(uuid "9eb8eea4-3121-4d8e-af1b-a6a6d8e5a3a4")
+		)
+		(pin "6"
+			(uuid "ae0da002-064e-48f9-96ec-6f4086395751")
+		)
+		(pin "3"
+			(uuid "85185500-d944-46b1-9fc7-c27428b150c9")
+		)
+		(pin "8"
+			(uuid "3e4f29e3-5a6d-4ff6-bce5-088d72777297")
+		)
+		(pin "2"
+			(uuid "bea6ca52-b78d-4002-998b-a225d7db1af3")
+		)
+		(pin "16"
+			(uuid "43fd3155-8b4a-43cc-8793-e7c142ec9486")
+		)
+		(pin "0"
+			(uuid "19c271d7-377e-43c6-82c5-685514359806")
+		)
+		(pin "12"
+			(uuid "d5019ebc-99e8-48eb-a9f9-374e444f533f")
+		)
+		(pin "11"
+			(uuid "7720fada-7ba2-434e-a899-026f01d56c41")
+		)
+		(pin "17"
+			(uuid "7633943f-46f7-4f53-9948-5531c5e81b20")
+		)
+		(pin "9"
+			(uuid "8be4e65a-a823-4c5b-aa55-0c9ed00d2be6")
+		)
+		(pin "10"
+			(uuid "bd1f8e5d-fa72-4d1e-a2a1-d64fc51a0e75")
+		)
+		(pin "19"
+			(uuid "2ae6fafe-8bb0-4cdd-afb2-6a267449cfb0")
+		)
+		(pin "1"
+			(uuid "1e8fbe04-ff38-4725-92cb-bbffb22148a1")
+		)
+		(pin "40"
+			(uuid "39cf4b79-ed9c-4a5e-9652-81f48b9f2c4d")
+		)
+		(pin "41"
+			(uuid "e7d7a0e7-61bd-43a3-973e-6ab643788761")
+		)
+		(pin "43"
+			(uuid "5132b77c-a1bd-4826-90a9-1a8cdc8cc89b")
+		)
+		(pin "42"
+			(uuid "38661249-131b-4682-85cd-391b68a7ab56")
+		)
+		(pin "35"
+			(uuid "b0231c79-c55e-481f-b798-ca6a6a318d5d")
+		)
+		(pin "27"
+			(uuid "18db8a33-27bd-42bd-ba4b-bcbc0943ec2c")
+		)
+		(pin "28"
+			(uuid "6ff14c97-e1f5-4664-bc0f-0789fded426f")
+		)
+		(pin "24"
+			(uuid "c17119f8-db94-4bbd-a2a4-40f254d57eb2")
+		)
+		(pin "29"
+			(uuid "0c1094ea-4522-4d31-8c31-3486d7193e18")
+		)
+		(pin "34"
+			(uuid "971aaf51-2d75-4e25-82c0-cee779ea7fee")
+		)
+		(pin "30"
+			(uuid "5fa7c420-1a6a-43b4-ab71-a200412564bc")
+		)
+		(pin "26"
+			(uuid "a1a1fe7b-6978-4780-8e51-df9ba182a86e")
+		)
+		(pin "20"
+			(uuid "0b40d95e-bace-44eb-9347-5c70a4d3a33f")
+		)
+		(pin "31"
+			(uuid "25bb1655-2300-4184-ace0-8cc9578a0e6c")
+		)
+		(pin "21"
+			(uuid "69daf6cd-3d0f-4e9d-9172-bc2899e353cd")
+		)
+		(pin "25"
+			(uuid "ac2852a3-6c4c-47b7-b94d-ddbc78cef876")
+		)
+		(pin "33"
+			(uuid "39d77ab8-6260-495a-be03-b3819536242d")
+		)
+		(pin "37"
+			(uuid "25f527d7-7e09-4816-b527-3a2f3eca09ef")
+		)
+		(pin "23"
+			(uuid "8f74be75-c8cf-418b-a407-dadba51944f4")
+		)
+		(pin "32"
+			(uuid "b5e53069-1390-45fd-9597-c916be45f9f3")
+		)
+		(pin "36"
+			(uuid "2e24cfaa-da82-4397-84b2-121f79f1c00b")
+		)
+		(pin "38"
+			(uuid "c314077b-2669-4f7f-a033-a2befceb41b8")
+		)
+		(pin "22"
+			(uuid "a45919b1-c8a8-4122-99c6-79965f3f0979")
+		)
+		(pin "48"
+			(uuid "2c541822-a68e-40a6-84ee-140c04fd909b")
+		)
+		(pin "46"
+			(uuid "17461fca-231f-47ce-bbc1-b19ae2b1b650")
+		)
+		(pin "44"
+			(uuid "d13fe40e-1fb0-4122-ae89-6517abf8335a")
+		)
+		(pin "47"
+			(uuid "ecee7ce4-6f21-4268-9603-4852d6690a25")
+		)
+		(pin "45"
+			(uuid "3540f5ad-db9c-432c-8918-85d65280e9ca")
+		)
+		(pin "60"
+			(uuid "2f573f43-994b-4c40-9ed7-3de6469f8a2e")
+		)
+		(pin "63"
+			(uuid "a9f1ac3e-ab56-4295-8b71-7f7922808e19")
+		)
+		(pin "59"
+			(uuid "f23a5fd7-6eac-45c1-a043-d12e9a7f4f38")
+		)
+		(pin "62"
+			(uuid "da3056c2-1f6d-415b-a26e-8851341c1bcb")
+		)
+		(pin "57"
+			(uuid "139607bb-6bf8-441c-a000-60a864049878")
+		)
+		(pin "61"
+			(uuid "f5706f52-1a7c-4cc1-bc31-cdb1fd2b90a8")
+		)
+		(pin "58"
+			(uuid "0e410d1e-271b-467f-adab-593508aca212")
+		)
+		(pin "39"
+			(uuid "200e0b44-9fd8-4105-bce0-505ebebe9184")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "A101")
 					(unit 1)
 				)
 			)
@@ -36139,8 +36113,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47"
-			(at 190.2459 160.782 90)
+		(property "Value" "1k0"
+			(at 190.754 160.782 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39109,8 +39083,8 @@
 		)
 	)
 	(sheet
-		(at 358.14 186.69)
-		(size 16.51 44.45)
+		(at 355.6 186.69)
+		(size 27.94 39.37)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -39125,7 +39099,7 @@
 		)
 		(uuid "c4ca67c6-76e5-421a-bbcd-f847c7b14e69")
 		(property "Sheetname" "Video"
-			(at 358.14 185.9784 0)
+			(at 355.6 185.9784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39136,7 +39110,7 @@
 			)
 		)
 		(property "Sheetfile" "Video.kicad_sch"
-			(at 358.14 231.7246 0)
+			(at 355.6 226.6446 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39147,7 +39121,7 @@
 			)
 		)
 		(pin "E" input
-			(at 358.14 204.47 180)
+			(at 355.6 196.85 180)
 			(uuid "52bef4df-f7df-44a0-b640-79202171c15b")
 			(effects
 				(font
@@ -39157,27 +39131,27 @@
 			)
 		)
 		(pin "UART_{Tx}" input
-			(at 358.14 199.39 180)
+			(at 383.54 194.31 0)
 			(uuid "f4b201d1-c081-4fec-8054-fa8805b85944")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(pin "UART_{Rx}" input
-			(at 358.14 196.85 180)
+			(at 383.54 191.77 0)
 			(uuid "f273e904-bb30-406f-b7f0-378036883131")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(pin "~{CS_{Video}}" input
-			(at 358.14 218.44 180)
+			(at 355.6 212.09 180)
 			(uuid "e8c8fe83-9b22-47c7-a58d-0b5361f39ff7")
 			(effects
 				(font
@@ -39187,7 +39161,7 @@
 			)
 		)
 		(pin "Q" input
-			(at 358.14 207.01 180)
+			(at 355.6 199.39 180)
 			(uuid "74982a36-29d9-414f-b27a-9ea607af170a")
 			(effects
 				(font
@@ -39197,7 +39171,7 @@
 			)
 		)
 		(pin "R{slash}~{W}" input
-			(at 358.14 210.82 180)
+			(at 355.6 201.93 180)
 			(uuid "f296cb9e-7ffb-41cc-97d1-e4a48ad3eabb")
 			(effects
 				(font
@@ -39207,7 +39181,7 @@
 			)
 		)
 		(pin "A[0..15]" input
-			(at 358.14 215.9 180)
+			(at 355.6 214.63 180)
 			(uuid "7d6b564d-3a89-4af6-85c3-639c36b8bfab")
 			(effects
 				(font
@@ -39217,7 +39191,7 @@
 			)
 		)
 		(pin "D[0..9]" input
-			(at 358.14 222.25 180)
+			(at 355.6 207.01 180)
 			(uuid "c542c584-1db3-4c63-8b6c-83a439199f4a")
 			(effects
 				(font
@@ -39227,7 +39201,7 @@
 			)
 		)
 		(pin "~{IRQ}" input
-			(at 358.14 226.06 180)
+			(at 355.6 219.71 180)
 			(uuid "59a4a0fe-b9de-4418-a615-310081b81168")
 			(effects
 				(font
@@ -39237,7 +39211,7 @@
 			)
 		)
 		(pin "~{Reset_{HD}}" input
-			(at 358.14 191.77 180)
+			(at 355.6 191.77 180)
 			(uuid "53760543-22a6-4054-b2a8-71c0c6f672d5")
 			(effects
 				(font
