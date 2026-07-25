@@ -6,13 +6,255 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-07-12")
+		(date "2026-07-19")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
 		(comment 2 "BSD 2-Clause License applies")
 	)
 	(lib_symbols
+		(symbol "74xGxx:74LVC1G139"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 7.62 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74LVC1G139"
+				(at 7.62 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "2 to 4 Decoder, Low-Voltage CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Single Decoder LVC CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SSOP* VSSOP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "74LVC1G139_0_1"
+				(rectangle
+					(start -3.81 6.35)
+					(end 3.81 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "74LVC1G139_1_1"
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 6.35)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 6.35)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 -5.08 180)
+					(length 6.35)
+					(name "Y3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -12.7 90)
+					(length 6.35)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 -2.54 180)
+					(length 6.35)
+					(name "Y2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 6.35)
+					(name "Y1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 5.08 180)
+					(length 6.35)
+					(name "Y0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 12.7 270)
+					(length 6.35)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "74xx:74LS125"
 			(pin_names
 				(offset 1.016)
@@ -418,435 +660,6 @@
 				)
 			)
 			(symbol "74LS125_5_1"
-				(rectangle
-					(start -5.08 7.62)
-					(end 5.08 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "74xx:74LS139"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -7.62 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "74LS139"
-				(at -7.62 -8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74ls139a.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Dual Decoder 1 of 4, Active low outputs"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "TTL DECOD4"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "DIP?16*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "74LS139_1_0"
-				(pin input inverted
-					(at -12.7 -5.08 0)
-					(length 5.08)
-					(name "E"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 0 0)
-					(length 5.08)
-					(name "A0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 2.54 0)
-					(length 5.08)
-					(name "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 2.54 180)
-					(length 5.08)
-					(name "O0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 0 180)
-					(length 5.08)
-					(name "O1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 -2.54 180)
-					(length 5.08)
-					(name "O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 -5.08 180)
-					(length 5.08)
-					(name "O3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74LS139_1_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "74LS139_2_0"
-				(pin output inverted
-					(at 12.7 -5.08 180)
-					(length 5.08)
-					(name "O3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 -2.54 180)
-					(length 5.08)
-					(name "O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 0 180)
-					(length 5.08)
-					(name "O1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 2.54 180)
-					(length 5.08)
-					(name "O0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 2.54 0)
-					(length 5.08)
-					(name "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 0 0)
-					(length 5.08)
-					(name "A0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input inverted
-					(at -12.7 -5.08 0)
-					(length 5.08)
-					(name "E"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74LS139_2_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "74LS139_3_0"
-				(pin power_in line
-					(at 0 -12.7 90)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 12.7 270)
-					(length 5.08)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74LS139_3_1"
 				(rectangle
 					(start -5.08 7.62)
 					(end 5.08 -7.62)
@@ -5448,446 +5261,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Jumper:SolderJumper_2_Open"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "JP"
-				(at 0 2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_2_Open"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "solder jumper SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Open*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Open_0_1"
-				(polyline
-					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Open_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Jumper:SolderJumper_3_Open"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "JP"
-				(at -2.54 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_3_Open"
-				(at 0 2.794 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder Jumper, 3-pole, open"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property private "KLC_S5.1" "This is a generic symbol, it has fp-filter, but no default footprint"
-				(at 0 -17.78 0)
-				(show_name yes)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property private "KLC_S3.3" "Graphical-Symbol: thickness is 6mm, fill is background"
-				(at 0 -20.32 0)
-				(show_name yes)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Solder Jumper SPDT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Open*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SolderJumper_3_Open_0_1"
-				(polyline
-					(pts
-						(xy -2.54 0) (xy -2.032 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 1.016) (xy -1.016 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -1.016 -1.016)
-					(mid -2.0276 0)
-					(end -1.016 1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start -0.508 1.016)
-					(end 0.508 -1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 1.016 1.016)
-					(mid 2.0276 0)
-					(end 1.016 -1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 1.016) (xy 1.016 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 2.032 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_3_Open_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.54)
-					(name "C"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -11398,12 +10771,6 @@
 		(uuid "4bbb56df-ed9a-4fc4-9139-19c742c0d200")
 	)
 	(junction
-		(at 133.35 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4d88fd01-f63f-439f-a409-d60280c96bfb")
-	)
-	(junction
 		(at 196.85 256.54)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11534,6 +10901,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a120ae2d-6f7e-44a9-be41-31cd49fc0fad")
+	)
+	(junction
+		(at 133.35 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a45bd713-2444-44a0-90f9-122ae48941ae")
 	)
 	(junction
 		(at 50.8 215.9)
@@ -11702,24 +11075,12 @@
 		(uuid "126bfd21-c0d7-40ec-a4e0-eea31ad1eb42")
 	)
 	(no_connect
-		(at 64.77 267.97)
-		(uuid "16935a0d-0b7f-40b2-aaa1-a1bc339a0781")
-	)
-	(no_connect
 		(at 227.33 91.44)
 		(uuid "249526eb-c8e5-477d-b1e6-14e6f464f698")
 	)
 	(no_connect
-		(at 64.77 270.51)
-		(uuid "418cb6a2-bcbd-4e1b-8c36-4dcabe485564")
-	)
-	(no_connect
 		(at 361.95 109.22)
 		(uuid "58457caf-3726-4040-9bf1-a22101f041bf")
-	)
-	(no_connect
-		(at 64.77 275.59)
-		(uuid "758c9e5f-ffe5-476d-b98f-1dda1714507f")
 	)
 	(no_connect
 		(at 351.79 82.55)
@@ -11748,10 +11109,6 @@
 	(no_connect
 		(at 285.75 186.69)
 		(uuid "ccd95156-5dbd-4561-8953-3e232d399b99")
-	)
-	(no_connect
-		(at 64.77 273.05)
-		(uuid "d4757ece-596c-4fac-b176-dd8161a72c0f")
 	)
 	(no_connect
 		(at 323.85 82.55)
@@ -12644,7 +12001,7 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 118.11) (xy 92.71 118.11)
+			(xy 102.87 120.65) (xy 97.79 120.65)
 		)
 		(stroke
 			(width 0)
@@ -12791,16 +12148,6 @@
 			(type default)
 		)
 		(uuid "0fbec70e-adc2-49df-bb5d-8096861cb44b")
-	)
-	(wire
-		(pts
-			(xy 137.16 271.78) (xy 137.16 274.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "100a8a44-590e-46a5-8678-2b08b1a0ba86")
 	)
 	(wire
 		(pts
@@ -13304,16 +12651,6 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 270.51) (xy 39.37 270.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "251ca662-ccdb-4e9e-a4a0-7675fd80ba80")
-	)
-	(wire
-		(pts
 			(xy 20.32 110.49) (xy 22.86 110.49)
 		)
 		(stroke
@@ -13334,7 +12671,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 123.19) (xy 156.21 123.19)
+			(xy 123.19 125.73) (xy 156.21 125.73)
 		)
 		(stroke
 			(width 0)
@@ -13441,6 +12778,16 @@
 			(type default)
 		)
 		(uuid "29d79de6-ec9c-45fe-9d9a-59e9ba7785e2")
+	)
+	(wire
+		(pts
+			(xy 113.03 107.95) (xy 113.03 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a471862-c3ae-45c3-bd3e-3d4cb8e4aef0")
 	)
 	(wire
 		(pts
@@ -13644,16 +12991,6 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 275.59) (xy 39.37 275.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "336c8a9b-b2ad-4ccb-ba62-703a87286846")
-	)
-	(wire
-		(pts
 			(xy 99.06 67.31) (xy 104.14 67.31)
 		)
 		(stroke
@@ -13704,16 +13041,6 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 265.43) (xy 24.13 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37da7211-3d25-41c4-ab8d-400632b84f86")
-	)
-	(wire
-		(pts
 			(xy 257.81 142.24) (xy 257.81 144.78)
 		)
 		(stroke
@@ -13744,7 +13071,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 125.73) (xy 95.25 128.27)
+			(xy 113.03 135.89) (xy 113.03 138.43)
 		)
 		(stroke
 			(width 0)
@@ -14374,7 +13701,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 111.76) (xy 156.21 123.19)
+			(xy 156.21 111.76) (xy 156.21 125.73)
 		)
 		(stroke
 			(width 0)
@@ -14851,26 +14178,6 @@
 			(type default)
 		)
 		(uuid "6b025236-728b-4234-8797-ff9a0eed9a6a")
-	)
-	(wire
-		(pts
-			(xy 35.56 267.97) (xy 35.56 257.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c129b68-61ae-4ea0-a928-63b94a5d1d5b")
-	)
-	(wire
-		(pts
-			(xy 21.59 259.08) (xy 21.59 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c5b6b7d-6997-4710-83fd-d07f449e0863")
 	)
 	(bus
 		(pts
@@ -15464,16 +14771,6 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 257.81) (xy 30.48 257.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b8c1586-9828-4ecd-bb3a-82ab1359ccb3")
-	)
-	(wire
-		(pts
 			(xy 194.31 223.52) (xy 201.93 223.52)
 		)
 		(stroke
@@ -15501,16 +14798,6 @@
 			(type default)
 		)
 		(uuid "8d21732f-e945-43cc-8d78-949d7df81e87")
-	)
-	(wire
-		(pts
-			(xy 30.48 257.81) (xy 30.48 260.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8d86fce8-5cb6-4d4e-8d19-5404d3559e20")
 	)
 	(bus
 		(pts
@@ -15701,16 +14988,6 @@
 			(type default)
 		)
 		(uuid "953100b7-b72b-454f-87e0-faa22b7b905f")
-	)
-	(wire
-		(pts
-			(xy 39.37 267.97) (xy 35.56 267.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "953b5d0e-0d88-4584-89ea-7ddaef196ae8")
 	)
 	(wire
 		(pts
@@ -16222,16 +15499,6 @@
 		)
 		(uuid "ad0e4712-2c41-4a3a-983a-8baa6d31dc5a")
 	)
-	(wire
-		(pts
-			(xy 21.59 270.51) (xy 21.59 275.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad10a28e-65d6-4dc8-9905-cd8571ab4fd2")
-	)
 	(bus
 		(pts
 			(xy 347.98 207.01) (xy 355.6 207.01)
@@ -16624,16 +15891,6 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 265.43) (xy 24.13 278.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c565b3aa-3702-4040-86ea-f86e5caf0856")
-	)
-	(wire
-		(pts
 			(xy 325.12 30.48) (xy 325.12 38.1)
 		)
 		(stroke
@@ -16694,7 +15951,7 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 120.65) (xy 92.71 120.65)
+			(xy 102.87 125.73) (xy 97.79 125.73)
 		)
 		(stroke
 			(width 0)
@@ -16714,7 +15971,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 125.73) (xy 167.64 125.73)
+			(xy 123.19 128.27) (xy 167.64 128.27)
 		)
 		(stroke
 			(width 0)
@@ -16871,16 +16128,6 @@
 			(type default)
 		)
 		(uuid "cbbf1912-7f0a-4242-b2d2-fd982d63ef13")
-	)
-	(wire
-		(pts
-			(xy 137.16 241.3) (xy 137.16 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cbf9a420-6fbd-44a0-8cda-e665df9d5ba4")
 	)
 	(wire
 		(pts
@@ -17164,16 +16411,6 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 125.73) (xy 95.25 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5bf012f-f0e8-4eef-bf15-d3dea4f6c4e1")
-	)
-	(wire
-		(pts
 			(xy 335.28 153.67) (xy 335.28 168.91)
 		)
 		(stroke
@@ -17281,16 +16518,6 @@
 			(type default)
 		)
 		(uuid "d9b27585-7800-42de-a34b-128224419c7c")
-	)
-	(wire
-		(pts
-			(xy 26.67 275.59) (xy 21.59 275.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d9f775c6-3f85-45b2-895f-c62658705570")
 	)
 	(wire
 		(pts
@@ -17984,7 +17211,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 111.76) (xy 167.64 125.73)
+			(xy 167.64 111.76) (xy 167.64 128.27)
 		)
 		(stroke
 			(width 0)
@@ -18103,7 +17330,7 @@
 		(uuid "0925d3bc-36a1-46c1-8ec6-ff1dff02d9ec")
 	)
 	(label "~{HaltAck}"
-		(at 123.19 125.73 0)
+		(at 123.19 128.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18403,7 +17630,7 @@
 		(uuid "2f85bda6-e040-4aa2-b73f-04f031fb0860")
 	)
 	(label "BA"
-		(at 92.71 118.11 180)
+		(at 97.79 120.65 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18803,7 +18030,7 @@
 		(uuid "68bd208a-1bcd-42dd-81c5-62885f25abe1")
 	)
 	(label "BS"
-		(at 92.71 120.65 180)
+		(at 97.79 125.73 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -19643,7 +18870,7 @@
 		(uuid "d0a9d68b-dc08-4e26-b26b-96d772aabb98")
 	)
 	(label "~{SyncAck}"
-		(at 123.19 123.19 0)
+		(at 123.19 125.73 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20350,6 +19577,83 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "TP116")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 113.03 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "091e2068-747c-4923-b952-3c1ca1547d7e")
+		(property "Reference" "#PWR0111"
+			(at 113.03 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 115.316 105.156 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 113.03 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 113.03 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cfad6396-c4be-414c-9ab6-5b35c9656f24")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "#PWR0111")
 					(unit 1)
 				)
 			)
@@ -23063,83 +22367,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 137.16 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2946e085-103d-42ed-a128-1e11bb584d56")
-		(property "Reference" "#PWR0111"
-			(at 137.16 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 139.446 238.506 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 137.16 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 137.16 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6ddef56a-6b48-4a72-9aea-3535abf4af2b")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "#PWR0111")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
 		(at 180.34 205.74 0)
 		(unit 1)
@@ -24774,121 +24001,6 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 21.59 267.97 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "361ff25d-f01a-4964-9ce4-14ad330be274")
-		(property "Reference" "R108"
-			(at 21.59 265.176 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4k7"
-			(at 20.574 268.224 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 21.59 267.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 21.59 267.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 21.59 267.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay"
-			(at -99.06 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Farnell" "9467327"
-			(at -99.06 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MRS25000C3300FCT00"
-			(at -99.06 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "125677da-bbaf-4b48-aca5-56e2b4d01277")
-		)
-		(pin "2"
-			(uuid "6e3fcf0b-094c-4730-9442-f79f8503b4f5")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "R108")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Small")
 		(at 156.21 99.06 0)
 		(mirror y)
 		(unit 1)
@@ -26160,112 +25272,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "#PWR0156")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_3_Open")
-		(at 30.48 265.43 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "411ba46c-9b51-4242-a3a1-d933a16096fb")
-		(property "Reference" "JP101"
-			(at 32.766 263.906 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SolderJumper_3_Open"
-			(at 22.606 260.858 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm_NumberLabels"
-			(at 30.48 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 15.24 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 3-pole, open"
-			(at 17.78 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property private "KLC_S5.1" "This is a generic symbol, it has fp-filter, but no default footprint"
-			(at 12.7 265.43 0)
-			(hide yes)
-			(show_name yes)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property private "KLC_S3.3" "Graphical-Symbol: thickness is 6mm, fill is background"
-			(at 10.16 265.43 0)
-			(hide yes)
-			(show_name yes)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "49e3b052-072a-4c57-9556-b7817aa0b4cc")
-		)
-		(pin "1"
-			(uuid "b2d5dca0-24ef-4bed-b78e-b5dfe64f017f")
-		)
-		(pin "3"
-			(uuid "2859d9e0-5b89-4369-8e1f-453264734f68")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "JP101")
 					(unit 1)
 				)
 			)
@@ -30023,83 +29029,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 137.16 274.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "75c9ae79-05a8-47d1-bbd1-85f73e63593a")
-		(property "Reference" "#PWR0141"
-			(at 137.16 280.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.954 276.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 137.16 274.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 274.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 137.16 274.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e2cc0c29-0776-473a-99fb-83aad8394602")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "#PWR0141")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 95.25 160.02 90)
 		(unit 1)
@@ -32243,129 +31172,6 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74LS139")
-		(at 137.16 259.08 0)
-		(unit 3)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "935b5183-6dfc-40bd-b5a7-84a744aef845")
-		(property "Reference" "U109"
-			(at 138.938 249.428 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HCT139"
-			(at 140.462 264.668 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket"
-			(at 137.16 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74ls139a.pdf"
-			(at 137.16 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Dual Decoder 1 of 4, Active low outputs"
-			(at 137.16 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "853f3d3c-a166-4f37-a912-8632a060b008")
-		)
-		(pin "2"
-			(uuid "5944985d-5182-4023-b302-ab4962a16a59")
-		)
-		(pin "12"
-			(uuid "cc81f137-20d5-415a-9513-a6a1803b6322")
-		)
-		(pin "11"
-			(uuid "eaafc066-cc4c-4b3d-a776-6529a3ead4e3")
-		)
-		(pin "5"
-			(uuid "70a66196-a9fb-4c85-9663-80f66f9ff739")
-		)
-		(pin "8"
-			(uuid "409133eb-dccc-4364-98e1-f42867329fe2")
-		)
-		(pin "3"
-			(uuid "d28cce46-cb50-4876-869f-3d8f5664ebda")
-		)
-		(pin "4"
-			(uuid "ab35a54e-b47e-4de3-b84d-9d040ad793a3")
-		)
-		(pin "13"
-			(uuid "dcb4a2eb-90fd-4a34-852f-ef9f2c02ffd0")
-		)
-		(pin "14"
-			(uuid "4565462b-aa95-4f7d-adaf-1230975c9ae9")
-		)
-		(pin "7"
-			(uuid "6e22ad49-3f7d-42e4-924a-145f480ec610")
-		)
-		(pin "15"
-			(uuid "608c335d-5ecb-4d0f-b8c6-50f3f6c4c74c")
-		)
-		(pin "9"
-			(uuid "6ab37d3f-0467-4cce-8166-30a618d0a928")
-		)
-		(pin "16"
-			(uuid "6f8242c4-7129-45a0-b390-88ab479034cf")
-		)
-		(pin "6"
-			(uuid "17569a05-23ae-4157-a342-8ccb44923d92")
-		)
-		(pin "10"
-			(uuid "b36f83ce-ffa4-4a19-b5e8-d282343e2044")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "U109")
-					(unit 3)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:Barrel_Jack_Switch")
 		(at 27.94 234.95 0)
 		(unit 1)
@@ -32630,128 +31436,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "74xx:74LS139")
-		(at 52.07 270.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "98cafd4a-367f-4e3a-ba21-45e470ebea97")
-		(property "Reference" "U109"
-			(at 52.07 260.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74HCT139"
-			(at 52.07 262.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket"
-			(at 52.07 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74ls139a.pdf"
-			(at 52.07 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Dual Decoder 1 of 4, Active low outputs"
-			(at 52.07 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "853f3d3c-a166-4f37-a912-8632a060b009")
-		)
-		(pin "2"
-			(uuid "5944985d-5182-4023-b302-ab4962a16a5a")
-		)
-		(pin "12"
-			(uuid "cc81f137-20d5-415a-9513-a6a1803b6323")
-		)
-		(pin "11"
-			(uuid "eaafc066-cc4c-4b3d-a776-6529a3ead4e4")
-		)
-		(pin "5"
-			(uuid "70a66196-a9fb-4c85-9663-80f66f9ff73a")
-		)
-		(pin "8"
-			(uuid "409133eb-dccc-4364-98e1-f42867329fe3")
-		)
-		(pin "3"
-			(uuid "d28cce46-cb50-4876-869f-3d8f5664ebdb")
-		)
-		(pin "4"
-			(uuid "ab35a54e-b47e-4de3-b84d-9d040ad793a4")
-		)
-		(pin "13"
-			(uuid "dcb4a2eb-90fd-4a34-852f-ef9f2c02ffd1")
-		)
-		(pin "14"
-			(uuid "4565462b-aa95-4f7d-adaf-1230975c9aea")
-		)
-		(pin "7"
-			(uuid "6e22ad49-3f7d-42e4-924a-145f480ec611")
-		)
-		(pin "15"
-			(uuid "608c335d-5ecb-4d0f-b8c6-50f3f6c4c74d")
-		)
-		(pin "9"
-			(uuid "6ab37d3f-0467-4cce-8166-30a618d0a929")
-		)
-		(pin "16"
-			(uuid "6f8242c4-7129-45a0-b390-88ab479034d0")
-		)
-		(pin "6"
-			(uuid "17569a05-23ae-4157-a342-8ccb44923d93")
-		)
-		(pin "10"
-			(uuid "b36f83ce-ffa4-4a19-b5e8-d282343e2045")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "U109")
 					(unit 1)
 				)
 			)
@@ -34396,84 +33080,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 24.13 278.13 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bbaf6f6f-8850-42a3-a509-edfefa684483")
-		(property "Reference" "#PWR0151"
-			(at 24.13 284.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 21.336 280.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 24.13 278.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 24.13 278.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 24.13 278.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5b712979-12ba-4283-96be-9cbbabc3506e")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "#PWR0151")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 67.31 204.47 0)
 		(mirror y)
 		(unit 1)
@@ -34551,87 +33157,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 31.75 275.59 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bd94a5bf-76ad-4a5a-a06e-ec5809df648b")
-		(property "Reference" "JP102"
-			(at 31.496 273.558 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 31.75 277.622 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
-			(at 31.75 275.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 31.75 283.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 31.75 280.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b090b224-8b96-4b3c-85ba-f031b925d705")
-		)
-		(pin "2"
-			(uuid "3eab73b4-3a8d-44e1-be13-8f97095bc82a")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "JP102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 95.25 128.27 0)
+		(at 113.03 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34641,7 +33168,7 @@
 		(dnp no)
 		(uuid "c0fb0aec-26f3-4d66-8e3f-f4ffbb1eb621")
 		(property "Reference" "#PWR0171"
-			(at 95.25 134.62 0)
+			(at 113.03 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34652,7 +33179,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 98.044 130.81 0)
+			(at 115.824 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34662,7 +33189,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 95.25 128.27 0)
+			(at 113.03 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34673,7 +33200,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 95.25 128.27 0)
+			(at 113.03 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34684,7 +33211,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 95.25 128.27 0)
+			(at 113.03 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35363,128 +33890,6 @@
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "D109")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "74xx:74LS139")
-		(at 110.49 120.65 0)
-		(unit 2)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "cc1ea121-bbae-4365-8fe2-3c34169a9ba0")
-		(property "Reference" "U109"
-			(at 110.49 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74HCT139"
-			(at 110.49 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket"
-			(at 110.49 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74ls139a.pdf"
-			(at 110.49 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Dual Decoder 1 of 4, Active low outputs"
-			(at 110.49 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "853f3d3c-a166-4f37-a912-8632a060b00a")
-		)
-		(pin "2"
-			(uuid "5944985d-5182-4023-b302-ab4962a16a5b")
-		)
-		(pin "12"
-			(uuid "cc81f137-20d5-415a-9513-a6a1803b6324")
-		)
-		(pin "11"
-			(uuid "eaafc066-cc4c-4b3d-a776-6529a3ead4e5")
-		)
-		(pin "5"
-			(uuid "70a66196-a9fb-4c85-9663-80f66f9ff73b")
-		)
-		(pin "8"
-			(uuid "409133eb-dccc-4364-98e1-f42867329fe4")
-		)
-		(pin "3"
-			(uuid "d28cce46-cb50-4876-869f-3d8f5664ebdc")
-		)
-		(pin "4"
-			(uuid "ab35a54e-b47e-4de3-b84d-9d040ad793a5")
-		)
-		(pin "13"
-			(uuid "dcb4a2eb-90fd-4a34-852f-ef9f2c02ffd2")
-		)
-		(pin "14"
-			(uuid "4565462b-aa95-4f7d-adaf-1230975c9aeb")
-		)
-		(pin "7"
-			(uuid "6e22ad49-3f7d-42e4-924a-145f480ec612")
-		)
-		(pin "15"
-			(uuid "608c335d-5ecb-4d0f-b8c6-50f3f6c4c74e")
-		)
-		(pin "9"
-			(uuid "6ab37d3f-0467-4cce-8166-30a618d0a92a")
-		)
-		(pin "16"
-			(uuid "6f8242c4-7129-45a0-b390-88ab479034d1")
-		)
-		(pin "6"
-			(uuid "17569a05-23ae-4157-a342-8ccb44923d94")
-		)
-		(pin "10"
-			(uuid "b36f83ce-ffa4-4a19-b5e8-d282343e2046")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "U109")
-					(unit 2)
 				)
 			)
 		)
@@ -37347,6 +35752,106 @@
 		)
 	)
 	(symbol
+		(lib_id "74xGxx:74LVC1G139")
+		(at 113.03 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dee3296b-b0f4-412c-9dea-a2bfb44e8126")
+		(property "Reference" "U101"
+			(at 115.1733 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74LVC1G139"
+			(at 115.1733 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+			(at 113.03 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 113.03 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2 to 4 Decoder, Low-Voltage CMOS"
+			(at 113.03 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "96e54632-aaf3-4828-be9f-774ac9cf28fa")
+		)
+		(pin "1"
+			(uuid "fd03b292-06a1-4be9-94ac-8a4df6a58177")
+		)
+		(pin "2"
+			(uuid "9e36d6f5-1498-4bf7-924b-f23f2a8f5adb")
+		)
+		(pin "3"
+			(uuid "581d10cf-7674-4cf2-8729-5cfa383cf2b1")
+		)
+		(pin "5"
+			(uuid "00106205-38c8-458d-8bac-c0057b49204b")
+		)
+		(pin "6"
+			(uuid "2afd532c-fa81-4ca0-a101-ad6cda0295f9")
+		)
+		(pin "8"
+			(uuid "b54aae41-be27-4b4f-ae87-3c83d9693700")
+		)
+		(pin "7"
+			(uuid "7e6e699a-f443-4a4a-88b1-4f3d9e4fd8f5")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
+					(reference "U101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 370.84 38.1 0)
 		(unit 1)
@@ -37454,83 +35959,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
 					(reference "SW101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 21.59 259.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e2acc091-4021-427e-93d0-8e74d448ce1f")
-		(property "Reference" "#PWR0117"
-			(at 21.59 262.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 23.876 256.286 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 21.59 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 21.59 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 21.59 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25d559eb-ad7b-4af9-91e8-9b8eddd024c0")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf"
-					(reference "#PWR0117")
 					(unit 1)
 				)
 			)

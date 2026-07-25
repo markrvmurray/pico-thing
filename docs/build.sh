@@ -18,6 +18,9 @@
 #
 # for both the main pico-thing project and the mezzanine sub-project.
 #
+# Also rebuilds hand-authored LaTeX documents (dat-mmu.pdf) via three
+# pdflatex passes so table-of-contents / cross-references settle.
+#
 # Usage: run from anywhere.
 #   ./docs/build.sh
 #
@@ -28,6 +31,7 @@
 set -euo pipefail
 
 KICAD_CLI="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
+PDFLATEX="${PDFLATEX:-pdflatex}"
 
 DOCS=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$DOCS/.." && pwd)
@@ -119,6 +123,24 @@ export_project \
     "$ROOT/mezzanine/mezzanine.kicad_sch" \
     "$ROOT/mezzanine/mezzanine.kicad_pcb" \
     "mezzanine"
+
+# build_latex <basename>   e.g. build_latex dat-mmu
+# Runs pdflatex three times so ToC / cross-references converge,
+# then cleans the intermediate auxiliary files.
+build_latex() {
+    local base="$1"
+
+    echo "==> $base: LaTeX (3 pdflatex passes)"
+    (cd "$DOCS" && \
+        "$PDFLATEX" -interaction=nonstopmode -halt-on-error "${base}.tex" >/dev/null && \
+        "$PDFLATEX" -interaction=nonstopmode -halt-on-error "${base}.tex" >/dev/null && \
+        "$PDFLATEX" -interaction=nonstopmode -halt-on-error "${base}.tex" >/dev/null)
+    (cd "$DOCS" && rm -f \
+        "${base}.aux" "${base}.log" "${base}.out" \
+        "${base}.toc" "${base}.lof" "${base}.lot")
+}
+
+build_latex "dat-mmu"
 
 echo
 echo "Done.  Artefacts in $DOCS:"

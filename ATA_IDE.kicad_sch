@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-07-12")
+		(date "2026-07-19")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -5045,6 +5045,27 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "This GAL is in registered mode,\nso pin 1 is pernmanently set up\nas CLK and pin 11 is permanently\nset up as ~{OE}."
+		(exclude_from_sim no)
+		(at 18.034 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "299a250d-a8e8-4dd9-a56c-d64890d1eb76")
+	)
+	(text "Address\nLatch"
+		(exclude_from_sim no)
+		(at 54.61 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "35932f19-a0aa-40ee-83a9-0e95eb3127a9")
+	)
 	(text "Power-on reset as the main\nreset is used to control\nthe MC6809. We also use\nthis reset for other\nperipherals."
 		(exclude_from_sim no)
 		(at 250.444 49.022 0)
@@ -5066,6 +5087,16 @@
 			(justify left)
 		)
 		(uuid "7b43773b-1bd6-4ae7-956f-05c77234b010")
+	)
+	(text "Buffer\nLogic"
+		(exclude_from_sim no)
+		(at 134.62 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "847cf170-af6a-4415-9f04-393a4d9b19cd")
 	)
 	(text "Hard disk activity"
 		(exclude_from_sim no)

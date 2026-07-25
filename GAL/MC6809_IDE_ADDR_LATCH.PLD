@@ -18,7 +18,7 @@ PIN 6 = Ac;
 PIN 7 = Ad;
 PIN 8 = !CS;
 /* PIN 9 = ; */
-/* PIN 11 = ; */
+/* PIN 11 = !OE; */
 
 /* *************** OUTPUT PINS *********************/
 PIN 19 = DAa;

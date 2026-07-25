@@ -1,6 +1,6 @@
 Name     MC6809_DEVICES_GLUE;
 PartNo   00;
-Date     17/07/2026;
+Date     19/07/2026;
 Revision 01;
 Designer MRVM;
 Company  GTA;
@@ -24,7 +24,7 @@ PIN 21 = CS_LCD;
 PIN 20 = RTC_AS;
 PIN 19 = RTC_DS;
 PIN 18 = !CS_RTC;
-PIN 17 = !CS_VIDEO;
+PIN 17 = !CS_VID;
 /* PIN 16 = ; */
 /* PIN 15 = ; */
 /* PIN 14 = ; */
@@ -34,7 +34,7 @@ PIN 17 = !CS_VIDEO;
 FIELD ADDR = [A7..0]; /* We have 00 -> BF available */
 
 CS_ATA = IOS & ADDR:['h'00..'h'09];
-CS_VIDEO = IOS & ADDR:['h'10..'h'17];
+CS_VID = IOS & ADDR:['h'10..'h'17];
 CS_VIA = IOS & ADDR:['h'20..'h'2F];
 CS_LCD = IOS & ADDR:['h'30..'h'31];
 CS_RTC = IOS & ADDR:['h'32..'h'33];
