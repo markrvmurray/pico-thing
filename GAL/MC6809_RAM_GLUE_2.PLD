@@ -1,6 +1,6 @@
 Name     MC6809_RAM_GLUE_2;
 PartNo   00;
-Date     17/07/2026;
+Date     19/07/2026;
 Revision 01;
 Designer MRVM;
 Company  GTA;
@@ -35,9 +35,9 @@ FIELD ADDR = [PA20..13];
 
 Last_Block = ADDR:['h'1FE000..'h'1FFFFF];
 
-CS_RAM0 = ADDR:['h'000000..'h'07FFFF];
-CS_RAM1 = ADDR:['h'080000..'h'0FFFFF];
-CS_RAM2 = ADDR:['h'100000..'h'17FFFF];
+CS_RAM0 =  ADDR:['h'000000..'h'07FFFF];
+CS_RAM1 =  ADDR:['h'080000..'h'0FFFFF];
+CS_RAM2 =  ADDR:['h'100000..'h'17FFFF];
 CS_RAM3 = (ADDR:['h'180000..'h'1FFFFF] & (MMU_dat & !Last_Block)) # MMU_fixed;
 
 NMI.AR = 'b'0;

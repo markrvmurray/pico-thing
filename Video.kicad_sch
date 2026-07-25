@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-07-12")
+		(date "2026-07-19")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -14355,7 +14355,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Radial_D8.0mm_H7.0mm_P3.50mm"
+		(property "Footprint" "Inductor_THT:L_Radial_D7.0mm_P3.00mm"
 			(at 43.18 83.82 0)
 			(hide yes)
 			(show_name no)
