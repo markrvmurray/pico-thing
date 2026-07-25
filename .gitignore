@@ -27,6 +27,12 @@ _autosave*
 *.lck
 *.zip
 
+# Exceptions: keep the rendered / generated PDFs under docs/ alongside
+# their sources so the design is reviewable straight from the repo
+# without any toolchain installed.  Matches at any depth.
+!docs/*.pdf
+!docs/**/*.pdf
+
 # OS-specific files
 .DS_Store
 Thumbs.db
