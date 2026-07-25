@@ -13,7 +13,7 @@ Device   G22V10;
 PIN 1 = Q;
 PIN [2..9] = [PA13..20];
 PIN 10 = !MMU_fixed;
-PIN 11 = !SEL_ram;
+PIN 11 = !MMU_dat;
 PIN 13 = E;
 PIN 14 = R_nW;
 
@@ -26,22 +26,20 @@ PIN 20 = !CS_RAM3;
 /* PIN 19 = ; */
 /* PIN 18 = ; */
 /* PIN 17 = ; */
-PIN 16 = !NMI;
-PIN 15 = !WR;
+/* PIN 16 = ; */
+PIN 15 = NMI;
 
 /* *************** EQUATIONS *********************/
 
 FIELD ADDR = [PA20..13];
 
-Last_Block = ADDR:['h'1E0000..'h'1FFFFF];
+Last_Block = ADDR:['h'1FE000..'h'1FFFFF];
 
 CS_RAM0 =  ADDR:['h'000000..'h'07FFFF];
 CS_RAM1 =  ADDR:['h'080000..'h'0FFFFF];
 CS_RAM2 =  ADDR:['h'100000..'h'17FFFF];
-CS_RAM3 = (ADDR:['h'180000..'h'1FFFFF] & (SEL_ram & !Last_Block)) # MMU_fixed;
-
-WR = E & !R_nW;
+CS_RAM3 = (ADDR:['h'180000..'h'1FFFFF] & (MMU_dat & !Last_Block)) # MMU_fixed;
 
 NMI.AR = 'b'0;
-NMI.PS = 'b'0;
-NMI.D = SEL_ram & Last_Block;
+NMI.SP = 'b'0;
+NMI.D = MMU_dat & Last_Block;

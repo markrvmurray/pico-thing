@@ -8621,7 +8621,7 @@
 	)
 	(rectangle
 		(start 220.98 -29.21)
-		(end 255.27 -21.59)
+		(end 255.27 -17.78)
 		(stroke
 			(width 0)
 			(type solid)
@@ -8669,6 +8669,19 @@
 			(color 221 133 0 1)
 		)
 		(uuid "c0291f5c-78d1-4d71-9bfd-89aacffbeddc")
+	)
+	(rectangle
+		(start 177.8 45.72)
+		(end 203.2 54.61)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 221 133 0 1)
+		)
+		(uuid "c9c6c9ee-d9a6-4ef2-b32e-ffe6db7a8ec6")
 	)
 	(rectangle
 		(start 381 45.72)
@@ -8799,6 +8812,17 @@
 		)
 		(uuid "96f41aac-6060-45e9-970d-7cd474df7df7")
 	)
+	(text "~{SEL_{ram}} is the same as\n~{MMU_{dat}}; it's being\nreplaced by ~{MMU_{fixed}}."
+		(exclude_from_sim no)
+		(at 178.816 50.292 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a25c7fff-6a40-4f58-9ea6-87c82c2a147c")
+	)
 	(text "These signals are mostly for the DAT RAM\nand System RAM. Seee the hierarchical\npage at the bottom of this page for the\nRAM details."
 		(exclude_from_sim no)
 		(at 154.686 23.876 0)
@@ -8862,9 +8886,9 @@
 		)
 		(uuid "e218aacf-afcd-417c-bbe1-d6d9014e46e2")
 	)
-	(text "This is U209 in V2.x.\nThe signals are unchanged except\nfor ~{SEL_{ram}} -> ~{MMU_{fixed}}\n"
+	(text "This is U209 in V2.x.\nThe signals are unchanged except\nfor ~{SEL_{ram}} -> ~{MMU_{fixed}}\nMarked as \"Do Not Poulate\" ro\nallow work on the PCB to proceed."
 		(exclude_from_sim no)
-		(at 220.98 -25.4 0)
+		(at 220.98 -23.368 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13240,6 +13264,16 @@
 	)
 	(wire
 		(pts
+			(xy 262.89 241.3) (xy 267.97 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f02777c-d382-4c8a-8cb2-e65dec757082")
+	)
+	(wire
+		(pts
 			(xy 59.69 259.08) (xy 59.69 261.62)
 		)
 		(stroke
@@ -15977,6 +16011,16 @@
 			(justify right bottom)
 		)
 		(uuid "28d78cd7-7093-44bc-b54b-b61ddf02a502")
+	)
+	(label "~{WR}"
+		(at 262.89 241.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "29610c02-8147-4669-a299-6db7c357a2e1")
 	)
 	(label "A11"
 		(at 191.77 -40.64 180)
@@ -25910,10 +25954,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b39fcbea-5483-403e-bbd5-21e01e00ac42")
 		(property "Reference" "UZ101"
 			(at 210.9821 -59.69 0)
@@ -29329,6 +29373,16 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "~{WR}" input
+			(at 267.97 241.3 180)
+			(uuid "23e7047f-5765-4f2b-8fae-ff28b040556f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
