@@ -5,11 +5,11 @@
 
 CUPL(WM)        5.0a Serial# 60008009
 Device          g22v10  Library DLIB-h-40-1
-Created         Sat Jul 25 16:09:22 2026
+Created         Sat Jul 25 17:33:45 2026
 Name            MC6809_DEVICES_GLUE
 Partno          00
 Revision        01
-Date            19/07/2026
+Date            25/07/2026
 Designer        MRVM
 Company         GTA
 Assembly        None
