@@ -5,11 +5,11 @@
 
 CUPL(WM)        5.0a Serial# 60008009
 Device          g22v10  Library DLIB-h-40-1
-Created         Fri Jul 17 19:36:30 2026
+Created         Sat Aug 01 12:10:23 2026
 Name            MC6809_RAM_GLUE_2
 Partno          00
 Revision        01
-Date            17/07/2026
+Date            01/08/2026
 Designer        MRVM
 Company         GTA
 Assembly        None
@@ -18,9 +18,6 @@ Location        U208
 ===============================================================================
                             Expanded Product Terms
 ===============================================================================
-
-ADDR =>
-    PA20 , PA19 , PA18 , PA17 , PA16 , PA15 , PA14 , PA13
 
 CS_RAM0 =>
     !PA19 & !PA20
@@ -40,17 +37,30 @@ CS_RAM3 =>
   # MMU_dat & !PA13 & PA19 & PA20
   # MMU_fixed
 
+Fault.d  =>
+    MMU_dat & PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & PA20
+
+Fault.ar  =>
+    0 
+
+Fault.sp  =>
+    0 
+
 Last_Block =>
     PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & PA20
 
 NMI.d  =>
-    MMU_dat & PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & PA20
+    MMU_dat & !NMIBlock & PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & 
+      PA20
 
 NMI.ar  =>
     0 
 
 NMI.sp  =>
     0 
+
+PADDR =>
+    PA20 , PA19 , PA18 , PA17 , PA16 , PA15 , PA14 , PA13
 
 CS_RAM0.oe  =>
     1 
@@ -64,8 +74,14 @@ CS_RAM2.oe  =>
 CS_RAM3.oe  =>
     1 
 
+Fault.oe  =>
+    1 
+
 NMI.oe  =>
     1 
+
+NMIBlock.oe  =>
+    0 
 
 
 ===============================================================================
@@ -76,19 +92,23 @@ Pin Variable                                    Pterms   Max     Min
 Pol   Name              Ext     Pin     Type     Used   Pterms  Level   
 --- --------            ---     ---     ----    ------  ------  -----   
 
-    ADDR                        0        F        -       -       -     
  !  CS_RAM0                     23       V        1       8       4     
  !  CS_RAM1                     22       V        1       10      4     
  !  CS_RAM2                     21       V        1       12      4     
  !  CS_RAM3                     20       V        7       14      4     
     E                           13       V        -       -       -     
+    Fault                       17       V        -       -       -     
+    Fault               d       17       X        1       14      4     
+    Fault               ar      17       X        1       1       1     
+    Fault               sp      17       X        1       1       1     
     Last_Block                  0        I        1       -       -     
  !  MMU_dat                     11       V        -       -       -     
  !  MMU_fixed                   10       V        -       -       -     
-    NMI                         15       V        -       -       -     
-    NMI                 d       15       X        1       10      4     
-    NMI                 ar      15       X        1       1       1     
-    NMI                 sp      15       X        1       1       1     
+    NMI                         18       V        -       -       -     
+    NMI                 d       18       X        1       16      4     
+    NMI                 ar      18       X        1       1       1     
+    NMI                 sp      18       X        1       1       1     
+    NMIBlock                    16       V        -       -       -     
     PA13                        2        V        -       -       -     
     PA14                        3        V        -       -       -     
     PA15                        4        V        -       -       -     
@@ -97,13 +117,17 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
     PA18                        7        V        -       -       -     
     PA19                        8        V        -       -       -     
     PA20                        9        V        -       -       -     
+    PADDR                       0        F        -       -       -     
     Q                           1        V        -       -       -     
     R_nW                        14       V        -       -       -     
+    Root                        15       V        -       -       -     
     CS_RAM0             oe      23       D        1       1       0     
     CS_RAM1             oe      22       D        1       1       0     
     CS_RAM2             oe      21       D        1       1       0     
     CS_RAM3             oe      20       D        1       1       0     
-    NMI                 oe      15       D        1       1       0     
+    Fault               oe      17       D        1       1       0     
+    NMI                 oe      18       D        1       1       0     
+    NMIBlock            oe      16       D        1       1       0     
 
 
 LEGEND    D : default variable         F : field      G : group
@@ -192,9 +216,9 @@ Pin #19  05816 Mode  xx
  02772 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02816 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02860 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #18  05818 Mode  xx 
- 02904 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 02948 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #18  05818 Mode  -x 
+ 02904 -------------------------------------------- 
+ 02948 ----x---x---x---x---x---x---x--xx--------x-- 
  02992 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03036 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03080 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -210,9 +234,9 @@ Pin #18  05818 Mode  xx
  03520 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03564 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03608 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #17  05820 Mode  xx 
- 03652 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 03696 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #17  05820 Mode  -x 
+ 03652 -------------------------------------------- 
+ 03696 ----x---x---x---x---x---x---x---x--------x-- 
  03740 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03784 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03828 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -226,7 +250,7 @@ Pin #17  05820 Mode  xx
  04180 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04224 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04268 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #16  05822 Mode  xx 
+Pin #16  05822 Mode  x- 
  04312 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04356 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04400 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -240,9 +264,9 @@ Pin #16  05822 Mode  xx
  04752 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04796 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04840 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #15  05824 Mode  -x 
- 04884 -------------------------------------------- 
- 04928 ----x---x---x---x---x---x---x---x--------x-- 
+Pin #15  05824 Mode  xx 
+ 04884 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 04928 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04972 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  05016 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  05060 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -279,10 +303,10 @@ LEGEND    X : fuse not blown
                      PA15 x---|4           21|---x !CS_RAM2                 
                      PA16 x---|5           20|---x !CS_RAM3                 
                      PA17 x---|6           19|---x                          
-                     PA18 x---|7           18|---x                          
-                     PA19 x---|8           17|---x                          
-                     PA20 x---|9           16|---x                          
-               !MMU_fixed x---|10          15|---x NMI                      
+                     PA18 x---|7           18|---x NMI                      
+                     PA19 x---|8           17|---x Fault                    
+                     PA20 x---|9           16|---x NMIBlock                 
+               !MMU_fixed x---|10          15|---x Root                     
                  !MMU_dat x---|11          14|---x R_nW                     
                       GND x---|12          13|---x E                        
                               |______________|

@@ -5,11 +5,11 @@
 
 CUPL(WM)        5.0a Serial# 60008009
 Device          g22v10  Library DLIB-h-40-1
-Created         Fri Jul 17 18:46:37 2026
+Created         Sat Aug 01 12:06:50 2026
 Name            MC6809_DEVICES_GLUE
 Partno          00
 Revision        01
-Date            17/07/2026
+Date            01/08/2026
 Designer        MRVM
 Company         GTA
 Assembly        None
@@ -35,7 +35,7 @@ CS_RTC =>
 CS_VIA =>
     !A4 & A5 & !A6 & !A7 & IOS
 
-CS_VIDEO =>
+CS_VID =>
     !A3 & A4 & !A5 & !A6 & !A7 & IOS
 
 RTC_AS =>
@@ -56,7 +56,7 @@ CS_RTC.oe  =>
 CS_VIA.oe  =>
     1 
 
-CS_VIDEO.oe  =>
+CS_VID.oe  =>
     1 
 
 RTC_AS.oe  =>
@@ -87,7 +87,7 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
     CS_LCD                      21       V        1       12      4     
  !  CS_RTC                      18       V        1       16      4     
  !  CS_VIA                      22       V        1       10      4     
- !  CS_VIDEO                    17       V        1       14      4     
+ !  CS_VID                      17       V        1       14      4     
     E                           1        V        -       -       -     
  !  IOS                         13       V        -       -       -     
     Q                           2        V        -       -       -     
@@ -98,7 +98,7 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
     CS_LCD              oe      21       D        1       1       0     
     CS_RTC              oe      18       D        1       1       0     
     CS_VIA              oe      22       D        1       1       0     
-    CS_VIDEO            oe      17       D        1       1       0     
+    CS_VID              oe      17       D        1       1       0     
     RTC_AS              oe      20       D        1       1       0     
     RTC_DS              oe      19       D        1       1       0     
 
@@ -277,7 +277,7 @@ LEGEND    X : fuse not blown
                        A1 x---|5           20|---x RTC_AS                   
                        A2 x---|6           19|---x RTC_DS                   
                        A3 x---|7           18|---x !CS_RTC                  
-                       A4 x---|8           17|---x !CS_VIDEO                
+                       A4 x---|8           17|---x !CS_VID                  
                        A5 x---|9           16|---x                          
                        A6 x---|10          15|---x                          
                        A7 x---|11          14|---x                          

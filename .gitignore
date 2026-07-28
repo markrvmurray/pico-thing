@@ -60,6 +60,12 @@ desktop.ini
 # Editor / IDE local-history (VS Code "Local History" extension, Cursor, etc.)
 .history/
 
+# BOM skill working files: distributor-synced datasheet PDFs.  Large
+# binaries, per-user, regenerable via the element14/DigiKey sync
+# scripts.  Kept out of git; only the URL survives in the schematic
+# Datasheet property.
+datasheets/
+
 # KiCad internal caches
 *.kicad_mod-bak*
 *.pretty/*.kicad_mod-bak*

@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-07-19")
+		(date "2026-07-30")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -1012,7 +1012,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:USB_C_Receptacle_USB2.0_14P"
+		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1031,7 +1031,7 @@
 					)
 				)
 			)
-			(property "Value" "USB_C_Receptacle_USB2.0_14P"
+			(property "Value" "USB_C_Receptacle_USB2.0_16P"
 				(at 0 19.685 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1063,7 +1063,7 @@
 					)
 				)
 			)
-			(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
+			(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1096,7 +1096,7 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_14P_0_0"
+			(symbol "USB_C_Receptacle_USB2.0_16P_0_0"
 				(rectangle
 					(start -0.254 -17.78)
 					(end 0.254 -16.764)
@@ -1185,8 +1185,30 @@
 						(type none)
 					)
 				)
+				(rectangle
+					(start 10.16 -12.446)
+					(end 9.144 -12.954)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -14.986)
+					(end 9.144 -15.494)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_14P_0_1"
+			(symbol "USB_C_Receptacle_USB2.0_16P_0_1"
 				(rectangle
 					(start -10.16 17.78)
 					(end 10.16 -17.78)
@@ -1387,7 +1409,7 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_14P_1_1"
+			(symbol "USB_C_Receptacle_USB2.0_16P_1_1"
 				(pin passive line
 					(at 0 -22.86 90)
 					(length 5.08)
@@ -1471,6 +1493,24 @@
 						)
 					)
 					(number "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -12.7 180)
+					(length 5.08)
+					(name "SBU1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1601,6 +1641,24 @@
 						)
 					)
 					(number "B7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -15.24 180)
+					(length 5.08)
+					(name "SBU2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1825,7 +1883,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x03"
+		(symbol "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1845,14 +1903,15 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x03"
-				(at 0 -5.08 0)
+			(property "Value" "Conn_01x03_MountingPin"
+				(at 1.27 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -1877,7 +1936,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1899,7 +1958,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1910,7 +1969,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x03_1_1"
+			(symbol "Conn_01x03_MountingPin_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 1.27 -3.81)
@@ -1953,6 +2012,26 @@
 					)
 					(fill
 						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -4.572) (xy 1.016 -4.572)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "Mounting"
+					(at 0 -4.191 0)
+					(effects
+						(font
+							(size 0.381 0.381)
+						)
 					)
 				)
 				(pin passive line
@@ -2002,6 +2081,24 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5796,7 +5893,7 @@
 	)
 	(text "The UART Tx and Rx line are\ncrossed-over between Picos."
 		(exclude_from_sim no)
-		(at 82.55 97.79 0)
+		(at 96.266 78.486 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5835,12 +5932,6 @@
 			(justify left)
 		)
 		(uuid "d11a9e58-6622-428b-b229-d3b4206cbbc9")
-	)
-	(junction
-		(at 73.66 138.43)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0092a44c-1c9c-4d44-ad7a-f49d517a7812")
 	)
 	(junction
 		(at 106.68 187.96)
@@ -5933,12 +6024,6 @@
 		(uuid "61db47dd-fcd6-4be2-a03c-6d7fe9581ffd")
 	)
 	(junction
-		(at 44.45 171.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "68999cd4-7b47-41a7-a89c-67c6315f2b0d")
-	)
-	(junction
 		(at 118.11 177.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5957,10 +6042,16 @@
 		(uuid "73635ba0-6c2b-4f4b-a58d-6277eb632768")
 	)
 	(junction
-		(at 82.55 113.03)
+		(at 82.55 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "77d95104-7394-4797-8d4a-6e9891a28bdd")
+	)
+	(junction
+		(at 44.45 171.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "780373d2-400e-4fda-ba16-6a1cfc23cbdb")
 	)
 	(junction
 		(at 149.86 71.12)
@@ -5991,6 +6082,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bd815b69-946a-4d80-804d-979fa2466de5")
+	)
+	(junction
+		(at 87.63 138.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c05973cb-45cf-43f9-a815-d1679588662f")
 	)
 	(junction
 		(at 153.67 187.96)
@@ -6041,8 +6138,16 @@
 		(uuid "0965f2a4-4aca-4e86-a1a0-5e407820b80d")
 	)
 	(no_connect
+		(at 187.96 52.07)
+		(uuid "097f6a07-d9aa-4d13-aa9f-78b750278a09")
+	)
+	(no_connect
 		(at 132.08 105.41)
 		(uuid "11a345bb-1e9c-4dad-8935-cf6236831ad2")
+	)
+	(no_connect
+		(at 129.54 62.23)
+		(uuid "1a4f435b-a79d-4f82-99f4-299c41d026ef")
 	)
 	(no_connect
 		(at 161.29 144.78)
@@ -6051,6 +6156,10 @@
 	(no_connect
 		(at 203.2 97.79)
 		(uuid "33a7285c-e35b-4ecb-acb8-b6a5415bf579")
+	)
+	(no_connect
+		(at 59.69 161.29)
+		(uuid "53593730-cf49-4237-a900-3e1504c6c551")
 	)
 	(no_connect
 		(at 165.1 73.66)
@@ -6095,6 +6204,10 @@
 	(no_connect
 		(at 203.2 92.71)
 		(uuid "d190d32a-7f5a-4659-ad86-58c749ea796a")
+	)
+	(no_connect
+		(at 59.69 158.75)
+		(uuid "d9c36750-4a7d-4790-b439-2997d705b361")
 	)
 	(no_connect
 		(at 255.27 57.15)
@@ -6325,6 +6438,16 @@
 	)
 	(wire
 		(pts
+			(xy 44.45 171.45) (xy 53.34 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11887770-afd8-4048-b0c4-ee8e8c70693e")
+	)
+	(wire
+		(pts
 			(xy 243.84 46.99) (xy 255.27 46.99)
 		)
 		(stroke
@@ -6355,7 +6478,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 138.43) (xy 73.66 135.89)
+			(xy 87.63 138.43) (xy 87.63 135.89)
 		)
 		(stroke
 			(width 0)
@@ -6372,6 +6495,16 @@
 			(type default)
 		)
 		(uuid "1db2eed2-8a2e-40ee-8cc1-b24352cfd5be")
+	)
+	(wire
+		(pts
+			(xy 44.45 171.45) (xy 44.45 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e31fefb-8c7d-43c2-996a-ffe1f6f4d377")
 	)
 	(wire
 		(pts
@@ -6475,7 +6608,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 113.03) (xy 82.55 125.73)
+			(xy 82.55 120.65) (xy 82.55 125.73)
 		)
 		(stroke
 			(width 0)
@@ -6615,7 +6748,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 113.03) (xy 72.39 107.95)
+			(xy 73.66 120.65) (xy 73.66 115.57)
 		)
 		(stroke
 			(width 0)
@@ -6715,7 +6848,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 113.03) (xy 82.55 113.03)
+			(xy 73.66 120.65) (xy 82.55 120.65)
 		)
 		(stroke
 			(width 0)
@@ -6732,16 +6865,6 @@
 			(type default)
 		)
 		(uuid "4a991d92-3f47-442e-aa26-896261caa5e1")
-	)
-	(wire
-		(pts
-			(xy 44.45 171.45) (xy 44.45 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ad2d76e-b943-43fa-aa7c-1112833bdecb")
 	)
 	(wire
 		(pts
@@ -6785,7 +6908,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 138.43) (xy 73.66 138.43)
+			(xy 68.58 138.43) (xy 87.63 138.43)
 		)
 		(stroke
 			(width 0)
@@ -7035,7 +7158,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 138.43) (xy 73.66 177.8)
+			(xy 87.63 138.43) (xy 87.63 144.78)
 		)
 		(stroke
 			(width 0)
@@ -7195,7 +7318,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 135.89) (xy 73.66 135.89)
+			(xy 68.58 135.89) (xy 87.63 135.89)
 		)
 		(stroke
 			(width 0)
@@ -7212,16 +7335,6 @@
 			(type default)
 		)
 		(uuid "9daab609-54b6-4eee-a2b3-273ed7ae3657")
-	)
-	(wire
-		(pts
-			(xy 53.34 171.45) (xy 44.45 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9dfcb143-0644-4a6f-9a29-b374d3577f1a")
 	)
 	(wire
 		(pts
@@ -7245,7 +7358,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 107.95) (xy 82.55 113.03)
+			(xy 82.55 115.57) (xy 82.55 120.65)
 		)
 		(stroke
 			(width 0)
@@ -8757,7 +8870,7 @@
 		(uuid "5c08825e-cef7-4732-8594-c9c85132fd8b")
 	)
 	(hierarchical_label "UART_{Rx}"
-		(shape input)
+		(shape output)
 		(at 90.17 87.63 180)
 		(effects
 			(font
@@ -8800,8 +8913,8 @@
 		)
 		(uuid "c4d82ddc-6b1c-4d0f-ac31-dd53f3eac337")
 	)
-	(hierarchical_label "D[0..9]"
-		(shape input)
+	(hierarchical_label "D[0..7]"
+		(shape bidirectional)
 		(at 210.82 130.81 0)
 		(effects
 			(font
@@ -8812,7 +8925,7 @@
 		(uuid "cc6c98f1-416b-407f-be13-1c8fca1f7747")
 	)
 	(hierarchical_label "~{IRQ}"
-		(shape input)
+		(shape output)
 		(at 158.75 147.32 270)
 		(effects
 			(font
@@ -8822,8 +8935,8 @@
 		)
 		(uuid "d0f7d957-4e2b-46a5-addb-50077cdbd8f9")
 	)
-	(hierarchical_label "D[0..9]"
-		(shape input)
+	(hierarchical_label "D[0..7]"
+		(shape bidirectional)
 		(at 181.61 157.48 270)
 		(effects
 			(font
@@ -8909,8 +9022,30 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1450206"
 			(at 25.4 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Molex"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "67643-0910"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9177,7 +9312,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_14P")
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
 		(at 44.45 146.05 0)
 		(unit 1)
 		(body_style 1)
@@ -9186,10 +9321,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "0fd13c48-bd65-42e1-a2a5-ee6e98245f30")
 		(property "Reference" "J601"
-			(at 44.45 123.19 0)
+			(at 51.816 126.746 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9198,8 +9332,8 @@
 				)
 			)
 		)
-		(property "Value" "USB_C_Receptacle_USB2.0_14P"
-			(at 44.45 125.73 0)
+		(property "Value" "USB_C_Receptacle_USB2.0_16P"
+			(at 31.75 148.336 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9319,6 +9453,12 @@
 		(pin "A6"
 			(uuid "657de7c0-0413-4f32-a248-191200abd401")
 		)
+		(pin "B8"
+			(uuid "dd96366c-ec01-437e-8b88-55b5725ad20c")
+		)
+		(pin "A8"
+			(uuid "7e7dd67b-6577-4c06-85fa-fccd919ca9dd")
+		)
 		(instances
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
@@ -9330,7 +9470,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 82.55 107.95 0)
+		(at 82.55 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9340,7 +9480,7 @@
 		(dnp no)
 		(uuid "17efa27d-9e52-4f79-b5b2-e7ee97399285")
 		(property "Reference" "#PWR0602"
-			(at 82.55 111.76 0)
+			(at 82.55 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9351,7 +9491,7 @@
 			)
 		)
 		(property "Value" "+5Video"
-			(at 79.502 104.394 0)
+			(at 79.502 112.014 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9361,7 +9501,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 82.55 107.95 0)
+			(at 82.55 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9372,7 +9512,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82.55 107.95 0)
+			(at 82.55 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9383,7 +9523,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 82.55 107.95 0)
+			(at 82.55 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9406,7 +9546,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
+		(lib_id "Connector_Generic_MountingPin:Conn_01x03_MountingPin")
 		(at 121.92 62.23 90)
 		(unit 1)
 		(body_style 1)
@@ -9427,8 +9567,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x03"
-			(at 138.684 61.722 90)
+		(property "Value" "JST BM03B SRSS-TB"
+			(at 145.288 65.532 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9438,7 +9578,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical"
 			(at 121.92 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -9449,7 +9589,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.harwin.com/pdfs/M20-999.pdf"
+		(property "Datasheet" "http://www.farnell.com/datasheets/2082363.pdf"
 			(at 121.92 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -9460,7 +9600,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" ""
 			(at 121.92 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -9471,7 +9611,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "1×3 pin header; cheaper to break from a 1×40 strip."
+		(property "BOM Comments" ""
 			(at -3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9482,7 +9622,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1679128"
 			(at -3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9493,7 +9633,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Harwin"
+		(property "Manufacturer" "JST"
 			(at -3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9504,7 +9644,7 @@
 				)
 			)
 		)
-		(property "MPN" "M20-9990346"
+		(property "MPN" "BM03B-SRSS-TB(LF)(SN)"
 			(at -3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9523,6 +9663,9 @@
 		)
 		(pin "3"
 			(uuid "56cabb21-d676-4d85-b520-ddee376ad71d")
+		)
+		(pin "MP"
+			(uuid "b5e35d54-2585-49ad-b8aa-738537da8992")
 		)
 		(instances
 			(project "pico-thing"
@@ -10151,7 +10294,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "2908151"
 			(at -6.35 -62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11610,7 +11753,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "2908151"
 			(at -6.35 -62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11793,7 +11936,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 72.39 107.95 0)
+		(at 73.66 115.57 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -11804,7 +11947,7 @@
 		(dnp no)
 		(uuid "80fdad21-8672-4a44-8658-3d3a69d365df")
 		(property "Reference" "#FLG0604"
-			(at 72.39 106.045 0)
+			(at 73.66 113.665 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11815,7 +11958,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 67.564 105.156 0)
+			(at 68.834 112.522 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11825,7 +11968,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 107.95 0)
+			(at 73.66 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11836,7 +11979,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 72.39 107.95 0)
+			(at 73.66 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11847,7 +11990,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 72.39 107.95 0)
+			(at 73.66 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12792,7 +12935,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
+		(lib_id "Connector_Generic_MountingPin:Conn_01x03_MountingPin")
 		(at 187.96 44.45 0)
 		(unit 1)
 		(body_style 1)
@@ -12814,7 +12957,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x03"
+		(property "Value" "JST BM03B SRSS-TB"
 			(at 190.5 45.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12825,7 +12968,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical"
 			(at 187.96 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12836,7 +12979,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.harwin.com/pdfs/M20-999.pdf"
+		(property "Datasheet" "http://www.farnell.com/datasheets/2082363.pdf"
 			(at 187.96 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12847,7 +12990,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" ""
 			(at 187.96 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12858,7 +13001,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "1×3 pin header; cheaper to break from a 1×40 strip."
+		(property "BOM Comments" ""
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -12869,7 +13012,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1679128"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -12880,7 +13023,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Harwin"
+		(property "Manufacturer" "JST"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -12891,7 +13034,7 @@
 				)
 			)
 		)
-		(property "MPN" "M20-9990346"
+		(property "MPN" "BM03B-SRSS-TB(LF)(SN)"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -12910,6 +13053,9 @@
 		)
 		(pin "3"
 			(uuid "0511be57-01ee-41b8-9c21-b1911147ca43")
+		)
+		(pin "MP"
+			(uuid "b8a5ff2c-111d-4a2a-9164-a077c6836a22")
 		)
 		(instances
 			(project "pico-thing"
@@ -13268,7 +13414,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 73.66 177.8 0)
+		(at 87.63 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13278,7 +13424,7 @@
 		(dnp no)
 		(uuid "ccad3d21-74a6-430c-b75b-136ecca2eadc")
 		(property "Reference" "#PWR0603"
-			(at 73.66 184.15 0)
+			(at 87.63 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13289,7 +13435,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 177.546 0)
+			(at 90.17 144.526 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13299,7 +13445,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 177.8 0)
+			(at 87.63 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13310,7 +13456,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 177.8 0)
+			(at 87.63 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13321,7 +13467,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 177.8 0)
+			(at 87.63 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13498,7 +13644,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1022245"
 			(at -135.89 -21.59 0)
 			(hide yes)
 			(show_name no)
@@ -13930,7 +14076,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1022245"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -14426,7 +14572,7 @@
 			)
 		)
 		(property "Value" "STPS20L25CT"
-			(at 81.534 134.112 0)
+			(at 82.804 133.858 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

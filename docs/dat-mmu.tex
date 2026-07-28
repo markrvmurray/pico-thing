@@ -180,7 +180,7 @@ The MC6809 has a 16-bit logical address space of 64~KiB.  Pico-Thing
 extends this to a 2~MiB physical memory via a Dynamic Address
 Translation (DAT) unit.
 
-The Task register at \texttt{FF00} selects one of 32 concurrent
+The Task register at \texttt{FFC0} selects one of 32 concurrent
 tasks; each task views its own logical address space as 8 blocks
 of 8~KiB.  On every bus access the DAT looks up an 8-bit physical
 page number for the current (task, block) pair in a 256-byte on-board
@@ -201,6 +201,19 @@ the lower 5 bits have any effect.  While that low-5-bit field is
 non-zero (i.e., any Task other than Task~0), the DAT RAM read/write
 window at \texttt{FE00-FEFF} is inaccessible; Dynamic Address
 Translation continues normally regardless.
+
+The Task register is not a discrete chip on the board.
+\texttt{MC6809\_RAM\_GLUE\_1} splits the top of memory into two
+regions: \texttt{IOS} at \texttt{FF00-FFBF}, the conventional on-board
+I/O bus that carries the PATA interface and its neighbours, and
+\texttt{CS\_PICO} at \texttt{FFC0-FFFF}, which the Pico claims in its
+entirety.  \texttt{FFC0} falls in the latter, so a write to the Task
+register is captured by the Pico's bus-write DMA, which updates its
+own copy of the task number and drives the five TASK pins --- and the
+\texttt{Root} pin, asserted when the task number is zero --- that the
+DAT GALs consume.  Reads of \texttt{FFC0} are served from the same
+window.  It is \texttt{Root}, not the Task register directly, that
+gates the DAT RAM window described above.
 
 In Fig~\ref{fig:overview} below, a simplified overview is shown.
 Later, in Fig~\ref{fig:dat-ram}, the DAT RAM architecture is shown.
@@ -271,9 +284,9 @@ Later, in Fig~\ref{fig:dat-ram}, the DAT RAM architecture is shown.
         ($(tbit-0.south east) + (0, -0.05)$)
         node[midway, below=5pt, hdr] (task-brace) {Task};
 
-  % --- "FF00 Task" title, centred above the 5 blue Task bits.
+  % --- "FFC0 Task" title, centred above the 5 blue Task bits.
   \node[hdr, anchor=south]
-        at ($(tbit-4.north)!0.5!(tbit-0.north) + (0, 0.5)$) {FF00 Task};
+        at ($(tbit-4.north)!0.5!(tbit-0.north) + (0, 0.5)$) {FFC0 Task};
 
   % --- 8-bit DAT INDEX strip, below the Task + Block area --------------
   %     A contiguous 8-cell strip in a new colour (light orange), left-
@@ -390,7 +403,7 @@ Each entry supplies the high 8 bits of the physical address after
 translation. If an entry is valued $N$, then the 8~KiB physical
 block that it addresses is at address $P = N \times 8192$.
 
-The Task register at \texttt{FF00} thus selects which of the 32
+The Task register at \texttt{FFC0} thus selects which of the 32
 rows is currently the active DAT map. If the task is not zero, then
 the DAT block cannot be read/written as RAM, but the Dynamic address
 Translation remains active.
@@ -425,9 +438,9 @@ Translation remains active.
         ($(bit-0.south east) + (0, -0.05)$)
         node[midway, below=5pt, hdr] {Task};
 
-  % --- "FF00 Task" title centred above the Task bit-field
+  % --- "FFC0 Task" title centred above the Task bit-field
   \node[hdr, anchor=south]
-        at ($(bit-7.north)!0.5!(bit-0.north) + (0, 0.675)$) {FF00 Task};
+        at ($(bit-7.north)!0.5!(bit-0.north) + (0, 0.675)$) {FFC0 Task};
 
   % --- 7-bit PC/Bus Address bit-field (partial, with continuation)
   %     3 yellow bits (15..13 = Block, all 0 here); 4 pink bits (12..9
@@ -507,7 +520,7 @@ Translation remains active.
         ($(bit2-0.south east) + (0, -0.05)$)
         node[midway, below=5pt, hdr] {Task};
   \node[hdr, anchor=south]
-        at ($(bit2-7.north)!0.5!(bit2-0.north) + (0, 0.675)$) {FF00 Task};
+        at ($(bit2-7.north)!0.5!(bit2-0.north) + (0, 0.675)$) {FFC0 Task};
 
   % --- 7-bit PC/Bus Address bit-field; yellow values 1 0 1 (bits 15..13)
   \coordinate (pbit2-origin) at ($(bit2-0.east) + (1.2, 0)$);
@@ -574,7 +587,7 @@ Translation remains active.
         ($(bit3-0.south east) + (0, -0.05)$)
         node[midway, below=5pt, hdr] {Task};
   \node[hdr, anchor=south]
-        at ($(bit3-7.north)!0.5!(bit3-0.north) + (0, 0.675)$) {FF00 Task};
+        at ($(bit3-7.north)!0.5!(bit3-0.north) + (0, 0.675)$) {FFC0 Task};
 
   \coordinate (pbit3-origin) at ($(bit3-0.east) + (1.2, 0)$);
   \foreach \b/\pos/\val in {15/0/1, 14/1/0, 13/2/0,
@@ -638,7 +651,7 @@ Translation remains active.
         ($(bit4-0.south east) + (0, -0.05)$)
         node[midway, below=5pt, hdr] {Task};
   \node[hdr, anchor=south]
-        at ($(bit4-7.north)!0.5!(bit4-0.north) + (0, 0.675)$) {FF00 Task};
+        at ($(bit4-7.north)!0.5!(bit4-0.north) + (0, 0.675)$) {FFC0 Task};
 
   \coordinate (pbit4-origin) at ($(bit4-0.east) + (1.2, 0)$);
   \foreach \b/\pos/\val in {15/0/1, 14/1/1, 13/2/1,
@@ -778,7 +791,7 @@ The DAT is in a random state until the OS sets it up.  On reset,
 the MC6809 fetches its reset vector from \texttt{FFFE-FFFF} ---
 which is provided by the Pico firmware.  The reset handler is
 therefore always the first code to run.  Its first job is to set
-the Task register to zero (\texttt{CLR \$FF00}) so that the DAT RAM
+the Task register to zero (\texttt{CLR \$FFC0}) so that the DAT RAM
 becomes readable and writable, then to populate Task~0's eight slots
 (\texttt{FE00}--\texttt{FE07}) with physical page numbers for the
 kernel's own logical blocks.  Block~7's DAT slot is written for
@@ -786,7 +799,7 @@ completeness but has no effect.  Every other task's page table is
 then set up in turn; tasks are cheap because a full page table is
 only 8 bytes long.
 
-A task switch is a single-instruction operation: \texttt{STA \$FF00}
+A task switch is a single-instruction operation: \texttt{STA \$FFC0}
 with the new task number in \texttt{A}.  The very next instruction
 fetch goes through the new mapping.  Because Block~7 is always the
 fixed kernel page, the kernel remains executable across a task
@@ -797,12 +810,141 @@ An access to an unassigned block asserts $\overline{\text{NMI}}$
 (vector at \texttt{FFFC-FFFD}).  The NMI service routine runs in
 the fixed page, so it is always executable; the register set
 (including \texttt{PC}) has already been pushed onto the current
-task's stack by the CPU, and the Task register still identifies the
-offending task, so the handler can determine both the faulting
-address and the (task, block) pair that caused it.  From there,
-handler policy is application-specific: page a new physical block
-in (write the DAT RAM slot and \texttt{RTI}), terminate the task,
-or signal the OS scheduler.
+task's stack by the CPU.  The handler does not have to reconstruct
+what happened from the pushed \texttt{PC}, however: the Pico records
+the fault in a pair of registers described next.
+
+\textbf{The faulting instruction cannot be retried.}  The MC6809E
+recognises $\overline{\text{NMI}}$ only at an instruction boundary and
+has no bus-error or abort mechanism, so by the time the handler runs,
+the offending access has already returned a floating bus (or written
+nowhere --- see \emph{Hardware implementation}), and the instruction
+has run to completion on that garbage.  There is nothing left to
+re-execute, and demand paging is therefore \emph{not} available: a
+fault is fatal to the process that caused it.  The registers described
+below are post-mortem evidence, not inputs to a repair.
+
+Handler policy is accordingly to identify the offending process,
+terminate it, and reclaim its pages.
+
+\subsection*{The fault registers}
+
+The same condition that raises $\overline{\text{NMI}}$ also drives a
+\texttt{Fault} line to the Pico, which latches what it sees into two
+registers in its own window.  A handler reads these rather than
+working backwards from the stacked machine state.
+
+\texttt{FFCC} --- fault status:
+
+\begin{itemize}
+\item \textbf{Bit 0}, \emph{Fault}.  Set when the Pico samples the
+  \texttt{Fault} line asserted.  Cleared by reading \texttt{FFCC};
+  writes to this bit are ignored.
+\item \textbf{Bit 1}, \emph{R/$\overline{\text{W}}$}.  The direction
+  of the faulting access, latched with the fault: 1 for a read, 0 for
+  a write.  Also cleared by reading \texttt{FFCC}; writes ignored.
+\item \textbf{Bit 7}, \emph{NMIBlock}.  Read/write, and unaffected by
+  the read-clear.  It drives the \texttt{NMIBlock} pin into the DAT
+  GAL, which suppresses the $\overline{\text{NMI}}$ for a fault.  The
+  guest may set it directly to mask faults, but it is also set
+  \emph{automatically} whenever a fault is latched --- see below.
+\end{itemize}
+
+\texttt{FFCD} --- fault location, latched at the same instant:
+
+\begin{itemize}
+\item \textbf{Bits 0-2}: A15-A13 of the faulting access, i.e., the
+  block within the task.  Always 0-6: Block~7 is the fixed page and
+  the DAT translates only \texttt{0000-DFFF}, so a Block~7 access
+  cannot raise a fault in the first place.  A value of~7 here is
+  impossible in correct operation, and would mean the fault flag and
+  the address pins had been read from different bus cycles.
+\item \textbf{Bits 3-7}: the task number, read back from the TASK pins
+  as the DAT hardware itself saw them.
+\end{itemize}
+
+The two fields are deliberately arranged so that the byte \emph{is}
+the DAT RAM index of the offending slot: \texttt{FFCD} added to
+\texttt{FE00} is the address of the entry that held \texttt{FF}.  It
+names both the process to terminate and the page table entry to
+account for while reclaiming.
+
+\subsubsection*{First fault wins}
+
+A single unmapped pointer can fault on every cycle of a long
+instruction, and the handler itself may fault before it has read
+anything.  Left alone, the registers would end up describing the last
+fault of such a storm rather than the one that started it, which is
+the only one that carries useful information.
+
+The Pico therefore treats the pair as a one-shot latch.  When it
+samples \texttt{Fault} asserted:
+
+\begin{itemize}
+\item if \emph{NMIBlock} is already set, it does nothing at all ---
+  neither register is touched;
+\item otherwise it fills in \texttt{FFCC} and \texttt{FFCD}, and
+  asserts \emph{NMIBlock} in the same breath.
+\end{itemize}
+
+Every fault after the first is therefore both masked in the hardware
+and invisible to the registers, until the guest re-arms.  The
+$\overline{\text{NMI}}$ for the \emph{first} fault is unaffected: the
+GAL captured it at the Q-rising edge of that cycle, before the Pico
+asserted \emph{NMIBlock} at Q-falling, so it still reaches the CPU.
+
+A handler therefore looks like: read \texttt{FFCC} and \texttt{FFCD}
+in either order, deal with the offending process, then write zero to
+\texttt{FFCC}.  That last write is what clears \emph{NMIBlock} and
+re-arms the mechanism; until it happens, no further fault will be
+reported.
+
+\texttt{FFCD} is not cleared by the read of \texttt{FFCC}.  It does
+not need to be --- it cannot change again until the guest re-arms.
+
+\subsubsection*{The handler runs in Task~0}
+
+Repairing a mapping means writing the DAT RAM, and the DAT RAM window
+at \texttt{FE00-FEFF} is only accessible while \texttt{Root} is
+asserted, i.e., in Task~0.  A fault handler that arrived in the
+faulting task's context could not do its job.
+
+The Pico therefore switches the guest to Task~0 as part of taking the
+fault, at the moment the NMI fetches its vector.  That timing is
+deliberate:
+
+\begin{itemize}
+\item the remainder of the faulting instruction, and the CPU's push of
+  the register set, both happen \emph{before} the switch, in the
+  faulting task's own mapping --- so the stack frame lands where the
+  task expects it;
+\item the faulting task number has by then been recorded on the Pico's
+  own task stack.
+\end{itemize}
+
+Only a fault NMI causes this.  The timer and vector-watchpoint NMIs
+are delivered in whatever task was running, as before.
+
+\subsubsection*{Getting back out again}
+
+For every other interrupt, the Pico's task bookkeeping is invisible:
+the task in force at the vector fetch is pushed, and \texttt{RTI}
+restores it, so an interrupt resumes exactly what it interrupted.
+
+A fault never resumes what it interrupted --- the process is dead.
+The bookkeeping does not know that.  Roughly fifteen E-cycles after it
+sees an \texttt{RTI}, the Pico restores the pushed task
+\emph{unconditionally}, so a handler that terminates the process and
+\texttt{RTI}s onward finds the task register forced back to the dead
+task shortly afterwards.  The delay is what makes this awkward: the
+write lands some cycles \emph{after} the \texttt{RTI} has executed, so
+setting the task register in the handler before the \texttt{RTI} does
+not help, and setting it immediately after is a race.
+
+The OS must therefore \texttt{RTI} back into itself, and sequence the
+cleanup and the eventual task switch around that restore rather than
+across it.  This is a real constraint on the handler's shape, not a
+detail --- plan the exit before writing the entry.
 
 \subsection*{Hardware implementation}
 
@@ -823,6 +965,43 @@ is likewise handled in the GALs: when the DAT RAM byte reads
 \texttt{FF} and the block is \emph{not}~7, $\overline{\text{NMI}}$
 is asserted.
 
+\texttt{U208} produces two registered outputs from that condition,
+both clocked on the rising edge of~\texttt{Q}:
+
+\begin{center}
+\begin{tabular}{ll}
+\texttt{Fault.D} & \texttt{= MMU\_dat \& Last\_Block} \\
+\texttt{NMI.D}   & \texttt{= MMU\_dat \& Last\_Block \& !NMIBlock} \\
+\end{tabular}
+\end{center}
+
+\texttt{Fault} goes to the Pico and is the source of \texttt{FFCC}
+bit~0.  \texttt{NMI} drives a transistor that pulls
+$\overline{\text{NMI}}$ low, wire-ORed with the Pico's own
+$\overline{\text{NMI}}$ output, which is open-drain for exactly this
+reason.  \texttt{NMIBlock} is an input, driven from \texttt{FFCC}
+bit~7.
+
+Because both are clocked on Q-rising, the Pico samples them at
+Q-\emph{falling}: the registered outputs have settled by then, and the
+6809 guarantees that \texttt{A0-A15}, R/$\overline{\text{W}}$,
+\texttt{BA} and \texttt{BS} are stable from before Q rises until
+roughly 20\,ns after E falls.  Q-falling therefore sits in the middle
+of a window in which the GAL's registered view and the live bus pins
+are both settled and both describe the same cycle.
+
+The two equations differ only in \texttt{NMIBlock}: every task,
+Task~0 included, is protected, and the only way to suppress the
+$\overline{\text{NMI}}$ is to ask for it.  Note what an unassigned
+access does to the memory system regardless of whether the NMI is
+delivered: \texttt{CS\_RAM3}'s first term requires
+\texttt{!Last\_Block} and so fails, \texttt{MMU\_fixed} is false, and
+the physical address lies above the ranges of
+\texttt{CS\_RAM0}--\texttt{CS\_RAM2}, so \emph{no RAM chip is selected
+at all}.  The read returns a floating bus and the write goes nowhere.
+A masked fault is therefore a silently lost access, not a harmless
+one; \texttt{FFCC} bit~0 remains the only record it happened.
+
 DAT RAM contents are indeterminate at power-up, so the kernel must
 populate Task~0 before doing anything that spans a block boundary.
 
@@ -840,7 +1019,12 @@ MC6809's memory-access window.
 \item The CUPL sources for \texttt{U208} and \texttt{U209} under
   \texttt{GAL/} --- the authoritative implementation of the DAT
   policy (fixed Block~7, unassigned-\texttt{FF} NMI, Task-0-only
-  DAT RAM access).
+  DAT RAM access, and the \texttt{Fault}/\texttt{NMIBlock} pair).
+\item The Pico firmware in \texttt{pico-thing-main} --- the
+  \texttt{SYSTEM\_DAT\_FAULT} definitions in
+  \texttt{include/pico\_thing.h}, and the Q-rising sampler and
+  read-clear in \texttt{src/pico\_thing.cpp}, which implement
+  \texttt{FFCC} and \texttt{FFCD}.
 \item The MC6809E datasheet, section on interrupt processing, for
   the exact register-push order that an NMI causes.
 \item The Motorola/Tandy Color Computer~3 GIME chip is a

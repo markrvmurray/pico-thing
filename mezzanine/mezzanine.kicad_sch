@@ -4936,7 +4936,7 @@
 		)
 		(uuid "016701f4-ab4a-4c21-a800-87a6bb108b6b")
 	)
-	(label "D[0..9]"
+	(label "D[0..7]"
 		(at 127 30.48 0)
 		(effects
 			(font
@@ -5096,7 +5096,7 @@
 		)
 		(uuid "1e0fb519-896a-4681-a031-dfe606f6181f")
 	)
-	(label "D[0..9]"
+	(label "D[0..7]"
 		(at 189.23 30.48 0)
 		(effects
 			(font
@@ -5486,7 +5486,7 @@
 		)
 		(uuid "837937fb-88fc-422e-91ac-34b20d553ec2")
 	)
-	(label "D[0..9]"
+	(label "D[0..7]"
 		(at 57.15 64.77 0)
 		(effects
 			(font
@@ -5796,7 +5796,7 @@
 		)
 		(uuid "d6569c73-119c-4e93-ab3c-179aeff61808")
 	)
-	(label "D[0..9]"
+	(label "D[0..7]"
 		(at 24.13 67.31 180)
 		(effects
 			(font
