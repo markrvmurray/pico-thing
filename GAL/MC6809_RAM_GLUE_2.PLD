@@ -1,6 +1,6 @@
 Name     MC6809_RAM_GLUE_2;
 PartNo   00;
-Date     01/08/2026;
+Date     08/08/2026;
 Revision 01;
 Designer MRVM;
 Company  GTA;
@@ -33,12 +33,12 @@ PIN 17 = Fault;
 
 FIELD PADDR = [PA20..13];
 
-Last_Block = PADDR:['h'1FE000..'h'1FFFFF];
+CS_RAM0 =  PADDR:['h'000000..'h'07FFFF] & MMU_dat;
+CS_RAM1 =  PADDR:['h'080000..'h'0FFFFF] & MMU_dat;
+CS_RAM2 =  PADDR:['h'100000..'h'17FFFF] & MMU_dat;
+CS_RAM3 = (PADDR:['h'180000..'h'1FDFFF] & MMU_dat) # MMU_fixed;
 
-CS_RAM0 =  PADDR:['h'000000..'h'07FFFF];
-CS_RAM1 =  PADDR:['h'080000..'h'0FFFFF];
-CS_RAM2 =  PADDR:['h'100000..'h'17FFFF];
-CS_RAM3 = (PADDR:['h'180000..'h'1FFFFF] & (MMU_dat & !Last_Block)) # MMU_fixed;
+Last_Block = PADDR:['h'1FE000..'h'1FFFFF];
 
 Fault.AR = 'b'0;
 Fault.SP = 'b'0;

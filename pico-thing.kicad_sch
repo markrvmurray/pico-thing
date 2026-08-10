@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-07-30")
+		(date "2026-08-10")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -22340,7 +22340,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 271.78 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -22351,7 +22351,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 271.78 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -22384,7 +22384,7 @@
 				)
 			)
 		)
-		(property "Farnell" "9469184"
+		(property "Farnell" "1469819"
 			(at 212.09 -107.95 0)
 			(hide yes)
 			(show_name no)
@@ -22395,7 +22395,7 @@
 				)
 			)
 		)
-		(property "MPN" "MRS25000C5101FCT00"
+		(property "MPN" "CRCW06035K10FKEA"
 			(at 212.09 -107.95 0)
 			(hide yes)
 			(show_name no)
@@ -32778,7 +32778,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 271.78 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -32789,7 +32789,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 271.78 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -32822,7 +32822,7 @@
 				)
 			)
 		)
-		(property "Farnell" "9469184"
+		(property "Farnell" "1469819"
 			(at 212.09 -107.95 0)
 			(hide yes)
 			(show_name no)
@@ -32833,7 +32833,7 @@
 				)
 			)
 		)
-		(property "MPN" "MRS25000C5101FCT00"
+		(property "MPN" "CRCW06035K10FKEA"
 			(at 212.09 -107.95 0)
 			(hide yes)
 			(show_name no)

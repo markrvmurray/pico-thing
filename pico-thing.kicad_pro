@@ -138,14 +138,6 @@
           ""
         ],
         [
-          "silk_edge_clearance|275280000|60760000|7c801c1b-f21f-47e7-a4e0-ee7e8dd1380a|ff938e4b-8fea-4a7e-89d0-f7ac81f62b88",
-          ""
-        ],
-        [
-          "silk_edge_clearance|288600000|60760000|7c801c1b-f21f-47e7-a4e0-ee7e8dd1380a|e4630dc0-fc91-4aa8-ac34-908fa0685b8f",
-          ""
-        ],
-        [
           "silk_edge_clearance|30480000|210200714|7c801c1b-f21f-47e7-a4e0-ee7e8dd1380a|a8af4bc1-4631-47ff-acb2-dc181985ee65",
           ""
         ],
@@ -429,6 +421,10 @@
       ],
       [
         "lib_symbol_mismatch|3263900|1181100|2264839e-08f4-42c8-ab83-4db4a3c9955c|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
+      [
+        "pin_to_pin|1485900|393700|f329beb2-13f5-4b7b-854d-2eb5a82105b9|32b53dc3-b59c-4c64-95bb-dbbe4daa7f77|/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69|/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69|/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69",
         ""
       ],
       [
@@ -968,7 +964,7 @@
         "uuid": "215409df-a257-4cc0-9f14-08549787a6bf"
       }
     ],
-    "used_designators": "RV101-102,R109",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [

@@ -5,11 +5,11 @@
 
 CUPL(WM)        5.0a Serial# 60008009
 Device          g22v10  Library DLIB-h-40-1
-Created         Sat Aug 01 12:10:23 2026
+Created         Sat Aug 08 13:47:09 2026
 Name            MC6809_RAM_GLUE_2
 Partno          00
 Revision        01
-Date            01/08/2026
+Date            08/08/2026
 Designer        MRVM
 Company         GTA
 Assembly        None
@@ -20,21 +20,21 @@ Location        U208
 ===============================================================================
 
 CS_RAM0 =>
-    !PA19 & !PA20
+    MMU_dat & !PA19 & !PA20
 
 CS_RAM1 =>
-    PA19 & !PA20
+    MMU_dat & PA19 & !PA20
 
 CS_RAM2 =>
-    !PA19 & PA20
+    MMU_dat & !PA19 & PA20
 
 CS_RAM3 =>
-    MMU_dat & !PA18 & PA19 & PA20
+    MMU_dat & !PA13 & PA14 & PA19 & PA20
+  # MMU_dat & !PA18 & PA19 & PA20
   # MMU_dat & !PA17 & PA19 & PA20
-  # MMU_dat & !PA16 & PA19 & PA20
+  # MMU_dat & !PA16 & PA17 & PA19 & PA20
+  # MMU_dat & !PA14 & PA15 & PA19 & PA20
   # MMU_dat & !PA15 & PA19 & PA20
-  # MMU_dat & !PA14 & PA19 & PA20
-  # MMU_dat & !PA13 & PA19 & PA20
   # MMU_fixed
 
 Fault.d  =>
@@ -148,7 +148,7 @@ AR
 
 Pin #23  05808 Mode  x- 
  00044 -------------------------------------------- 
- 00088 -----------------------------x---x---------- 
+ 00088 -----------------------------x---x-------x-- 
  00132 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00176 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00220 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -158,7 +158,7 @@ Pin #23  05808 Mode  x-
  00396 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #22  05810 Mode  x- 
  00440 -------------------------------------------- 
- 00484 ----------------------------x----x---------- 
+ 00484 ----------------------------x----x-------x-- 
  00528 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00572 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00616 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -170,7 +170,7 @@ Pin #22  05810 Mode  x-
  00880 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #21  05812 Mode  x- 
  00924 -------------------------------------------- 
- 00968 -----------------------------x--x----------- 
+ 00968 -----------------------------x--x--------x-- 
  01012 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01056 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01100 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -184,12 +184,12 @@ Pin #21  05812 Mode  x-
  01452 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #20  05814 Mode  x- 
  01496 -------------------------------------------- 
- 01540 -------------------------x--x---x--------x-- 
- 01584 ---------------------x------x---x--------x-- 
- 01628 -----------------x----------x---x--------x-- 
- 01672 -------------x--------------x---x--------x-- 
- 01716 ---------x------------------x---x--------x-- 
- 01760 -----x----------------------x---x--------x-- 
+ 01540 -----x--x-------------------x---x--------x-- 
+ 01584 -------------------------x--x---x--------x-- 
+ 01628 ---------------------x------x---x--------x-- 
+ 01672 -----------------x--x-------x---x--------x-- 
+ 01716 ---------x--x---------------x---x--------x-- 
+ 01760 -------------x--------------x---x--------x-- 
  01804 -------------------------------------x------ 
  01848 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01892 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
