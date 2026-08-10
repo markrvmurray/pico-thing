@@ -20272,7 +20272,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -20427,7 +20427,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -21414,7 +21414,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -21646,7 +21646,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -21952,7 +21952,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -21968,7 +21968,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "E"
+		(property "Value" "Trace WR"
 			(at 335.026 170.9421 0)
 			(hide yes)
 			(show_name no)
@@ -22031,7 +22031,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -22234,7 +22234,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -22656,7 +22656,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23016,7 +23016,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -23032,7 +23032,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "E"
+		(property "Value" "Trace RD"
 			(at 332.486 170.9421 0)
 			(hide yes)
 			(show_name no)
@@ -23365,7 +23365,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -26532,7 +26532,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.farnell.com/datasheets/1332072.pdf"
 			(at 85.3948 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -26545,6 +26545,39 @@
 		)
 		(property "Description" "Heatsink"
 			(at 85.09 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "FK 228 SA L1"
+			(at 85.3948 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "1892316"
+			(at 85.3948 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Fischer Elektronik"
+			(at 85.3948 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26685,7 +26718,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/j109-d.pdf"
 			(at 25.4 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -26707,7 +26740,7 @@
 				)
 			)
 		)
-		(property "Farnell" "1467947"
+		(property "Farnell" "3368703"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -26729,7 +26762,7 @@
 				)
 			)
 		)
-		(property "MPN" "J109"
+		(property "MPN" "J109-D26Z"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -27179,7 +27212,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Orange 3mm rare on Farnell — substitute L-934LYD (yellow) 1142515 if needed."
+		(property "BOM Comments" ""
 			(at -62.23 -10.16 0)
 			(hide yes)
 			(show_name no)
@@ -27190,7 +27223,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1142516"
 			(at -62.23 -10.16 0)
 			(hide yes)
 			(show_name no)
@@ -27212,7 +27245,7 @@
 				)
 			)
 		)
-		(property "MPN" "L-934EO"
+		(property "MPN" "L-934ND"
 			(at -62.23 -10.16 0)
 			(hide yes)
 			(show_name no)
@@ -27871,7 +27904,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.farnell.com/datasheets/2923221.pdf"
 			(at 165.1 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -27883,6 +27916,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 165.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "3619076"
+			(at 165.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 165.1 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "FG23X7R1C476MRT00"
 			(at 165.1 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -28527,7 +28593,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Orange 3mm rare on Farnell — substitute L-934LYD (yellow) 1142515 if needed."
+		(property "BOM Comments" ""
 			(at -201.93 -69.85 0)
 			(hide yes)
 			(show_name no)
@@ -28538,7 +28604,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1142516"
 			(at -201.93 -69.85 0)
 			(hide yes)
 			(show_name no)
@@ -28560,7 +28626,7 @@
 				)
 			)
 		)
-		(property "MPN" "L-934EO"
+		(property "MPN" "L-934ND"
 			(at -201.93 -69.85 0)
 			(hide yes)
 			(show_name no)
@@ -28944,7 +29010,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -29060,7 +29126,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://4donline.ihs.com/images/VipMasterIC/IC/ABRC/ABRCS03152/ABRCS03152-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
 			(at 289.56 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -29073,6 +29139,39 @@
 		)
 		(property "Description" "Three pin crystal, GND on pin 2, small symbol"
 			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "2101322"
+			(at 289.56 208.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Abracon"
+			(at 289.56 208.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AB26TRB-32.768KHZ-T"
+			(at 289.56 208.28 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31457,7 +31556,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.intersil.com/content/dam/Intersil/documents/icm7/icm7555-56.pdf"
+		(property "Datasheet" "https://www.renesas.com/en/document/dst/icm7555-icm7556-datasheet"
 			(at 137.16 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -31470,6 +31569,39 @@
 		)
 		(property "Description" "CMOS General Purpose Timer, 555 compatible, PDIP-8"
 			(at 137.16 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "9663762"
+			(at 137.16 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Renesas"
+			(at 137.16 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ICM7555IPAZ"
+			(at 137.16 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31748,7 +31880,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1018.pdf"
 			(at 154.94 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -31760,6 +31892,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
+			(at 154.94 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "1219472"
+			(at 154.94 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 154.94 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEUFM1E222L"
 			(at 154.94 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -32356,7 +32521,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -32979,7 +33144,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -33868,7 +34033,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -33884,7 +34049,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "E"
+		(property "Value" "Trace C"
 			(at 375.4121 119.634 0)
 			(hide yes)
 			(show_name no)
@@ -34265,7 +34430,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -34770,7 +34935,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -35154,7 +35319,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -35170,7 +35335,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "E"
+		(property "Value" "Trace D"
 			(at 375.4121 122.174 0)
 			(hide yes)
 			(show_name no)
@@ -36807,7 +36972,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1024.pdf"
 			(at 176.53 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -36819,6 +36984,39 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
+			(at 176.53 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "2079135"
+			(at 176.53 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 176.53 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEUEB1H470S"
 			(at 176.53 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -37513,6 +37711,39 @@
 				)
 			)
 		)
+		(property "Farnell" "1467768"
+			(at 181.61 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 181.61 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "L78L33ACZ"
+			(at 181.61 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "11cfe5c1-c7ab-4ef5-9f4b-db6e62d4d11b")
 		)
@@ -37728,7 +37959,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)

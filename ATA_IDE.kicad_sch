@@ -12276,7 +12276,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -12779,7 +12779,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -13625,7 +13625,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -15507,7 +15507,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/45228/krseries.pdf"
+		(property "Datasheet" "https://www.farnell.com/datasheets/2923221.pdf"
 			(at 210.82 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -15540,7 +15540,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "3619076"
 			(at -1.27 2.54 0)
 			(hide yes)
 			(show_name no)
@@ -15551,7 +15551,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Vishay"
+		(property "Manufacturer" "TDK"
 			(at -1.27 2.54 0)
 			(hide yes)
 			(show_name no)
@@ -15562,7 +15562,7 @@
 				)
 			)
 		)
-		(property "MPN" "K475K15X7RF5TL2"
+		(property "MPN" "FG18X5R1E475KRT06"
 			(at -1.27 2.54 0)
 			(hide yes)
 			(show_name no)
