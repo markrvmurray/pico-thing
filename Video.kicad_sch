@@ -5955,7 +5955,7 @@
 		(uuid "58376cb9-2cad-433b-9901-802021e8bca7")
 	)
 	(junction
-		(at 204.47 73.66)
+		(at 204.47 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "59ce2af4-ba92-4358-996a-96751d3bb4ec")
@@ -6109,10 +6109,6 @@
 		(uuid "02009984-f096-4c30-b3ae-0c5193c26161")
 	)
 	(no_connect
-		(at 189.23 71.12)
-		(uuid "0965f2a4-4aca-4e86-a1a0-5e407820b80d")
-	)
-	(no_connect
 		(at 173.99 26.67)
 		(uuid "097f6a07-d9aa-4d13-aa9f-78b750278a09")
 	)
@@ -6125,24 +6121,12 @@
 		(uuid "1f6aee85-7a61-4be6-a688-6ebd56b78539")
 	)
 	(no_connect
-		(at 189.23 63.5)
-		(uuid "33a7285c-e35b-4ecb-acb8-b6a5415bf579")
-	)
-	(no_connect
 		(at 50.8 167.64)
 		(uuid "53593730-cf49-4237-a900-3e1504c6c551")
 	)
 	(no_connect
 		(at 151.13 39.37)
 		(uuid "5910184c-b1f5-4489-ab09-40710e40b173")
-	)
-	(no_connect
-		(at 179.07 39.37)
-		(uuid "7aaf4dee-e589-4445-9386-e4e69487ccf9")
-	)
-	(no_connect
-		(at 189.23 60.96)
-		(uuid "83ef8133-d789-42d1-8d1b-93c4f4f8013c")
 	)
 	(no_connect
 		(at 118.11 58.42)
@@ -6153,16 +6137,8 @@
 		(uuid "8aede5cc-65f6-4335-b558-3fa8664fb633")
 	)
 	(no_connect
-		(at 189.23 68.58)
-		(uuid "9c01f752-f60b-4c50-9fea-288cd4b10b17")
-	)
-	(no_connect
 		(at 118.11 68.58)
 		(uuid "9c7904f8-89bf-4cb0-b94f-f384ef129d7b")
-	)
-	(no_connect
-		(at 189.23 66.04)
-		(uuid "a40ff6e5-616b-4675-a967-817da4ed175b")
 	)
 	(no_connect
 		(at 118.11 60.96)
@@ -6171,10 +6147,6 @@
 	(no_connect
 		(at 251.46 67.31)
 		(uuid "c43e4557-f1a1-464f-b57f-2adf71b1593b")
-	)
-	(no_connect
-		(at 189.23 58.42)
-		(uuid "d190d32a-7f5a-4659-ad86-58c749ea796a")
 	)
 	(no_connect
 		(at 50.8 165.1)
@@ -6539,6 +6511,16 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 63.5) (xy 191.77 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20e5ce37-6f59-4df3-87d7-95cd85f5953d")
+	)
+	(wire
+		(pts
 			(xy 138.43 36.83) (xy 138.43 39.37)
 		)
 		(stroke
@@ -6719,7 +6701,17 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 73.66) (xy 204.47 73.66)
+			(xy 179.07 35.56) (xy 179.07 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3639322c-7079-4859-b79d-47ac139a095d")
+	)
+	(wire
+		(pts
+			(xy 189.23 58.42) (xy 204.47 58.42)
 		)
 		(stroke
 			(width 0)
@@ -6786,6 +6778,16 @@
 			(type default)
 		)
 		(uuid "4077b1de-b43b-4699-bb9f-f0b4c06ed9b8")
+	)
+	(wire
+		(pts
+			(xy 189.23 68.58) (xy 191.77 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "435d9abc-1c11-42d5-8bc7-fe11f36afb75")
 	)
 	(wire
 		(pts
@@ -7159,7 +7161,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 81.28) (xy 204.47 83.82)
+			(xy 204.47 66.04) (xy 204.47 68.58)
 		)
 		(stroke
 			(width 0)
@@ -7339,6 +7341,16 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 71.12) (xy 191.77 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95aac06b-2382-4d40-bd54-aa0ac4dd9632")
+	)
+	(wire
+		(pts
 			(xy 144.78 144.78) (xy 144.78 154.94)
 		)
 		(stroke
@@ -7366,6 +7378,16 @@
 			(type default)
 		)
 		(uuid "99841ce1-7bb7-4af0-9be2-8993818203a3")
+	)
+	(wire
+		(pts
+			(xy 189.23 60.96) (xy 191.77 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c3c182e-79db-41f2-8c3b-c997ef1886af")
 	)
 	(wire
 		(pts
@@ -8099,6 +8121,16 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 73.66) (xy 191.77 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3272a6c-09c7-4693-abda-4a782607d401")
+	)
+	(wire
+		(pts
 			(xy 107.95 35.56) (xy 107.95 33.02)
 		)
 		(stroke
@@ -8229,7 +8261,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 71.12) (xy 204.47 73.66)
+			(xy 204.47 55.88) (xy 204.47 58.42)
 		)
 		(stroke
 			(width 0)
@@ -8246,6 +8278,16 @@
 			(type default)
 		)
 		(uuid "eead424f-871e-44d8-83d4-0d790fe20b0e")
+	)
+	(wire
+		(pts
+			(xy 189.23 66.04) (xy 191.77 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef89a27a-3a06-44d5-a525-5f75253eb161")
 	)
 	(wire
 		(pts
@@ -8389,7 +8431,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 73.66) (xy 204.47 76.2)
+			(xy 204.47 58.42) (xy 204.47 60.96)
 		)
 		(stroke
 			(width 0)
@@ -8459,7 +8501,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 63.5) (xy 204.47 66.04)
+			(xy 204.47 48.26) (xy 204.47 50.8)
 		)
 		(stroke
 			(width 0)
@@ -9402,7 +9444,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 204.47 83.82 0)
+		(at 204.47 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9412,7 +9454,7 @@
 		(dnp no)
 		(uuid "096737f7-3d16-4497-905a-7a714e212379")
 		(property "Reference" "#PWR0614"
-			(at 204.47 90.17 0)
+			(at 204.47 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9423,7 +9465,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 207.264 86.36 0)
+			(at 207.264 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9434,7 +9476,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 204.47 83.82 0)
+			(at 204.47 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9445,7 +9487,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 204.47 83.82 0)
+			(at 204.47 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9456,7 +9498,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 204.47 83.82 0)
+			(at 204.47 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10029,6 +10071,84 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
 					(reference "J606")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 191.77 71.12 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ccbdacd-6491-4b50-8e26-1e3461959bd5")
+		(property "Reference" "TP612"
+			(at 190.5 70.358 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC1"
+			(at 196.088 71.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 191.77 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 191.77 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP612")
 					(unit 1)
 				)
 			)
@@ -10837,6 +10957,84 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
 					(reference "TP606")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 191.77 66.04 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "36cac995-2f7b-426f-84f7-3e93543c0a66")
+		(property "Reference" "TP610"
+			(at 190.5 65.278 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC3"
+			(at 196.088 66.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 191.77 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 191.77 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP610")
 					(unit 1)
 				)
 			)
@@ -11901,7 +12099,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 204.47 63.5 0)
+		(at 204.47 48.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11911,7 +12109,7 @@
 		(dnp no)
 		(uuid "5cf2463e-cc22-4e90-9a84-d45bacfa6718")
 		(property "Reference" "#PWR0613"
-			(at 204.47 67.31 0)
+			(at 204.47 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11922,7 +12120,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 206.756 60.706 0)
+			(at 206.756 45.466 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11932,7 +12130,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 204.47 63.5 0)
+			(at 204.47 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11943,7 +12141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 204.47 63.5 0)
+			(at 204.47 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11954,7 +12152,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 204.47 63.5 0)
+			(at 204.47 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12658,6 +12856,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 179.07 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7c5a0a13-25a2-45f5-8bb8-ea7d456287f1")
+		(property "Reference" "TP607"
+			(at 181.61 30.9879 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC_VRef"
+			(at 181.61 33.5279 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 184.15 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 179.07 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP607")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 64.77 121.92 0)
 		(mirror y)
@@ -13200,6 +13477,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 191.77 73.66 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9d14c4a2-6365-41c7-89bc-6c5c57a2dc87")
+		(property "Reference" "TP613"
+			(at 190.5 72.898 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC0"
+			(at 196.088 73.66 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 191.77 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 191.77 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP613")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Polarized_Small")
 		(at 215.9 137.16 0)
 		(unit 1)
@@ -13469,8 +13824,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 191.77 63.5 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a5bbdeb9-2603-4f95-9122-9f63716cf75e")
+		(property "Reference" "TP609"
+			(at 190.5 62.738 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC4"
+			(at 196.088 63.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP609")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
-		(at 204.47 68.58 0)
+		(at 204.47 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13480,7 +13913,7 @@
 		(dnp no)
 		(uuid "a8eb2fa0-3093-4554-93a1-c6a1ae93f8b3")
 		(property "Reference" "R604"
-			(at 205.486 67.5639 0)
+			(at 205.486 52.3239 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13491,7 +13924,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 205.486 69.8499 0)
+			(at 205.486 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13502,7 +13935,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 204.47 68.58 0)
+			(at 204.47 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13513,7 +13946,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 204.47 68.58 0)
+			(at 204.47 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13524,7 +13957,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 204.47 68.58 0)
+			(at 204.47 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13535,7 +13968,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -7.62 -34.29 0)
+			(at -7.62 -49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13546,7 +13979,7 @@
 			)
 		)
 		(property "Farnell" "9463976"
-			(at -7.62 -34.29 0)
+			(at -7.62 -49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13557,7 +13990,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C1002FCT00"
-			(at -7.62 -34.29 0)
+			(at -7.62 -49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14061,6 +14494,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 191.77 68.58 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bb62f766-a68c-428b-9544-84ba960f91c7")
+		(property "Reference" "TP611"
+			(at 190.5 67.818 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC2"
+			(at 196.088 68.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 191.77 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP611")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 148.59 27.94 0)
 		(unit 1)
@@ -14139,7 +14650,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 204.47 78.74 0)
+		(at 204.47 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14149,7 +14660,7 @@
 		(dnp no)
 		(uuid "caf931f9-d0f1-4c1d-b4a0-d55b0ab88d79")
 		(property "Reference" "R605"
-			(at 205.486 77.7239 0)
+			(at 205.486 62.4839 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14160,7 +14671,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 205.486 80.0099 0)
+			(at 205.486 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14171,7 +14682,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 204.47 78.74 0)
+			(at 204.47 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14182,7 +14693,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 204.47 78.74 0)
+			(at 204.47 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14193,7 +14704,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 204.47 78.74 0)
+			(at 204.47 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14204,7 +14715,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -7.62 -34.29 0)
+			(at -7.62 -49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14215,7 +14726,7 @@
 			)
 		)
 		(property "Farnell" "9463976"
-			(at -7.62 -34.29 0)
+			(at -7.62 -49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14226,7 +14737,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C1002FCT00"
-			(at -7.62 -34.29 0)
+			(at -7.62 -49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14401,6 +14912,84 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
 					(reference "#PWR0612")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 191.77 60.96 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3e5fee8-1209-4e7a-9050-a8b6d6c857b1")
+		(property "Reference" "TP608"
+			(at 190.5 60.198 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ADC5"
+			(at 196.088 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+			(at 191.77 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 191.77 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26e91785-c5ca-45c1-9ec3-8c1ee857ad61")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
+					(reference "TP608")
 					(unit 1)
 				)
 			)

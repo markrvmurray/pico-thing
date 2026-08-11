@@ -19931,7 +19931,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.harwin.com/pdfs/M52.pdf"
+		(property "Datasheet" "https://www.te.com/en/product-1-826632-6.html"
 			(at 361.95 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -19964,7 +19964,7 @@
 				)
 			)
 		)
-		(property "Farnell" ""
+		(property "Farnell" "1248128"
 			(at 1.27 -16.51 0)
 			(hide yes)
 			(show_name no)
@@ -19975,7 +19975,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Harwin"
+		(property "Manufacturer" "TE Connectivity"
 			(at 1.27 -16.51 0)
 			(hide yes)
 			(show_name no)
@@ -19986,7 +19986,7 @@
 				)
 			)
 		)
-		(property "MPN" "M52-5071645"
+		(property "MPN" "1-826632-6"
 			(at 1.27 -16.51 0)
 			(hide yes)
 			(show_name no)

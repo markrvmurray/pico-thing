@@ -11958,7 +11958,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.metz-connect.com/en/products/rt034"
+		(property "Datasheet" "https://www.metz-connect.com/en/products/31086102"
 			(at 105.41 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -11980,18 +11980,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Metz Connect Type 086 not directly stocked at Farnell; Phoenix Contact 1827127 (Farnell 3704993) is a pin-compatible 3.81mm 2-way substitute."
-			(at -29.21 -66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Farnell" ""
+		(property "Farnell" "2774343"
 			(at -29.21 -66.04 0)
 			(hide yes)
 			(show_name no)
@@ -12013,7 +12002,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT03402HBLC"
+		(property "MPN" "31086102"
 			(at -29.21 -66.04 0)
 			(hide yes)
 			(show_name no)
