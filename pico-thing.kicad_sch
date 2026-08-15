@@ -10898,7 +10898,7 @@
 	)
 	(text "Blinkenlights!\n"
 		(exclude_from_sim no)
-		(at 144.78 91.44 0)
+		(at 142.24 91.186 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11019,12 +11019,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "03478f06-7a70-46ad-af37-c2d50eaf2e8a")
-	)
-	(junction
-		(at 156.21 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "055467d0-1c89-4fea-b398-6c6430c5ba42")
 	)
 	(junction
 		(at 267.97 266.7)
@@ -11207,6 +11201,12 @@
 		(uuid "6c3cc39c-7798-423c-8040-0c995a6ff00a")
 	)
 	(junction
+		(at 147.32 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7398bc78-0223-4479-a1bd-b6d7e857f341")
+	)
+	(junction
 		(at 250.19 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11301,12 +11301,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a120ae2d-6f7e-44a9-be41-31cd49fc0fad")
-	)
-	(junction
-		(at 133.35 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a45bd713-2444-44a0-90f9-122ae48941ae")
 	)
 	(junction
 		(at 50.8 215.9)
@@ -11421,6 +11415,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d5b0b7e5-2f58-4660-af80-837a84b5b3ee")
+	)
+	(junction
+		(at 137.16 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "db22b946-22f7-4ac1-af5f-d926331ec2d9")
 	)
 	(junction
 		(at 214.63 256.54)
@@ -12833,7 +12833,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 111.76) (xy 133.35 118.11)
+			(xy 137.16 111.76) (xy 137.16 118.11)
 		)
 		(stroke
 			(width 0)
@@ -13133,23 +13133,13 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 125.73) (xy 156.21 125.73)
+			(xy 123.19 125.73) (xy 147.32 125.73)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "269b2fb3-2634-48e4-84e5-5751be90210a")
-	)
-	(wire
-		(pts
-			(xy 156.21 93.98) (xy 167.64 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26ad4fef-9bb1-46be-b000-e66d5335ffc6")
 	)
 	(wire
 		(pts
@@ -13163,7 +13153,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 93.98) (xy 167.64 96.52)
+			(xy 157.48 93.98) (xy 157.48 95.25)
 		)
 		(stroke
 			(width 0)
@@ -14183,7 +14173,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 111.76) (xy 156.21 125.73)
+			(xy 147.32 111.76) (xy 147.32 125.73)
 		)
 		(stroke
 			(width 0)
@@ -14193,7 +14183,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 118.11) (xy 133.35 118.11)
+			(xy 123.19 118.11) (xy 137.16 118.11)
 		)
 		(stroke
 			(width 0)
@@ -14723,6 +14713,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 88.9) (xy 137.16 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6da27f49-8ccc-406e-90a9-ca71b2d5ec12")
+	)
+	(wire
+		(pts
 			(xy 281.94 119.38) (xy 290.83 119.38)
 		)
 		(stroke
@@ -15133,7 +15133,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 101.6) (xy 156.21 104.14)
+			(xy 147.32 100.33) (xy 147.32 104.14)
 		)
 		(stroke
 			(width 0)
@@ -15520,16 +15520,6 @@
 			(type default)
 		)
 		(uuid "92e97939-6a45-4ea5-97d6-742ea8385699")
-	)
-	(wire
-		(pts
-			(xy 133.35 88.9) (xy 133.35 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92f8e844-986b-4e57-8609-7739a731fa9b")
 	)
 	(wire
 		(pts
@@ -16203,16 +16193,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 93.98) (xy 156.21 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1a5e029-ff63-4dc8-ab73-f979914ae82d")
-	)
-	(wire
-		(pts
 			(xy 55.88 95.25) (xy 73.66 95.25)
 		)
 		(stroke
@@ -16220,6 +16200,16 @@
 			(type default)
 		)
 		(uuid "b3b345ab-ff26-41b2-aac6-972f70dce65d")
+	)
+	(wire
+		(pts
+			(xy 137.16 93.98) (xy 147.32 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3e21cd0-d5d6-4ea0-8b00-b3beea66f70f")
 	)
 	(wire
 		(pts
@@ -16273,6 +16263,16 @@
 	)
 	(wire
 		(pts
+			(xy 147.32 93.98) (xy 157.48 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6458ebf-8f6c-4424-ae8c-faa8bd039218")
+	)
+	(wire
+		(pts
 			(xy 74.93 255.27) (xy 72.39 255.27)
 		)
 		(stroke
@@ -16323,7 +16323,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 101.6) (xy 167.64 104.14)
+			(xy 157.48 100.33) (xy 157.48 104.14)
 		)
 		(stroke
 			(width 0)
@@ -16953,7 +16953,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 128.27) (xy 167.64 128.27)
+			(xy 123.19 128.27) (xy 157.48 128.27)
 		)
 		(stroke
 			(width 0)
@@ -17173,7 +17173,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 93.98) (xy 133.35 96.52)
+			(xy 137.16 93.98) (xy 137.16 95.25)
 		)
 		(stroke
 			(width 0)
@@ -17200,16 +17200,6 @@
 			(type default)
 		)
 		(uuid "dd595941-4dd9-4515-8812-374152750a1d")
-	)
-	(wire
-		(pts
-			(xy 133.35 101.6) (xy 133.35 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd9b81fb-86e0-4e96-b11e-f398dcc413b2")
 	)
 	(wire
 		(pts
@@ -17333,6 +17323,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 100.33) (xy 137.16 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4c020b4-1e56-45e0-9ce4-f4eaf1fb60e3")
+	)
+	(wire
+		(pts
 			(xy 229.87 95.25) (xy 232.41 95.25)
 		)
 		(stroke
@@ -17413,7 +17413,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 93.98) (xy 156.21 96.52)
+			(xy 147.32 93.98) (xy 147.32 95.25)
 		)
 		(stroke
 			(width 0)
@@ -17883,7 +17883,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 111.76) (xy 167.64 128.27)
+			(xy 157.48 111.76) (xy 157.48 128.27)
 		)
 		(stroke
 			(width 0)
@@ -20501,7 +20501,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 133.35 99.06 0)
+		(at 137.16 97.79 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -20512,7 +20512,7 @@
 		(dnp no)
 		(uuid "09dfe64c-8ebd-4054-8ab4-5d68bb269edc")
 		(property "Reference" "R113"
-			(at 138.43 97.7899 0)
+			(at 142.24 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20523,7 +20523,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 138.176 100.5839 0)
+			(at 141.986 99.3139 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20534,7 +20534,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 133.35 99.06 0)
+			(at 137.16 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20545,7 +20545,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 133.35 99.06 0)
+			(at 137.16 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20556,7 +20556,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 133.35 99.06 0)
+			(at 137.16 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20567,7 +20567,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -201.93 -69.85 0)
+			(at -198.12 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20578,7 +20578,7 @@
 			)
 		)
 		(property "Farnell" "9467327"
-			(at -201.93 -69.85 0)
+			(at -198.12 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20589,7 +20589,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C3300FCT00"
-			(at -201.93 -69.85 0)
+			(at -198.12 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22105,7 +22105,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 133.35 107.95 90)
+		(at 137.16 107.95 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22115,7 +22115,7 @@
 		(dnp no)
 		(uuid "19143f59-1a4d-421e-9e19-2e459aa9d3ff")
 		(property "Reference" "D113"
-			(at 135.128 106.7434 90)
+			(at 138.938 106.7434 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22126,7 +22126,7 @@
 			)
 		)
 		(property "Value" "Green"
-			(at 135.128 108.7754 90)
+			(at 138.938 108.7754 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22137,7 +22137,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 133.35 107.95 0)
+			(at 137.16 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22148,7 +22148,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbright.com/attachments/file/psearch/000/00/00/L-934GD(Ver.13A).pdf"
-			(at 133.35 107.95 0)
+			(at 137.16 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22159,7 +22159,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 133.35 107.95 0)
+			(at 137.16 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22170,7 +22170,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 133.35 107.95 0)
+			(at 137.16 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22181,7 +22181,7 @@
 			)
 		)
 		(property "Farnell" "1142502"
-			(at -201.93 -69.85 0)
+			(at -198.12 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22192,7 +22192,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at -201.93 -69.85 0)
+			(at -198.12 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22203,7 +22203,7 @@
 			)
 		)
 		(property "MPN" "L-934GD"
-			(at -201.93 -69.85 0)
+			(at -198.12 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24705,7 +24705,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 156.21 99.06 0)
+		(at 147.32 97.79 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -24716,7 +24716,7 @@
 		(dnp no)
 		(uuid "3643cb00-61c3-43e4-8e94-e365110c95d0")
 		(property "Reference" "R115"
-			(at 161.29 97.7899 0)
+			(at 152.4 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24727,7 +24727,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 161.036 100.5839 0)
+			(at 152.146 99.3139 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24738,7 +24738,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 156.21 99.06 0)
+			(at 147.32 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24749,7 +24749,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 156.21 99.06 0)
+			(at 147.32 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24760,7 +24760,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 156.21 99.06 0)
+			(at 147.32 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24771,7 +24771,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -201.93 -69.85 0)
+			(at -210.82 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24782,7 +24782,7 @@
 			)
 		)
 		(property "Farnell" "9467327"
-			(at -201.93 -69.85 0)
+			(at -210.82 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24793,7 +24793,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C3300FCT00"
-			(at -201.93 -69.85 0)
+			(at -210.82 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28518,7 +28518,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 156.21 107.95 90)
+		(at 147.32 107.95 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28528,7 +28528,7 @@
 		(dnp no)
 		(uuid "6abac0ed-fb41-4935-aa6c-a331a3ff65c1")
 		(property "Reference" "D115"
-			(at 157.988 106.7434 90)
+			(at 149.098 106.7434 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28539,7 +28539,7 @@
 			)
 		)
 		(property "Value" "Orange"
-			(at 157.988 108.7754 90)
+			(at 149.098 108.7754 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28550,7 +28550,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 156.21 107.95 0)
+			(at 147.32 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28561,7 +28561,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbright.com/attachments/file/psearch/000/00/00/L-934EO.pdf"
-			(at 156.21 107.95 0)
+			(at 147.32 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28572,7 +28572,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 156.21 107.95 0)
+			(at 147.32 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28583,7 +28583,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 156.21 107.95 0)
+			(at 147.32 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28594,7 +28594,7 @@
 			)
 		)
 		(property "BOM Comments" ""
-			(at -201.93 -69.85 0)
+			(at -210.82 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28605,7 +28605,7 @@
 			)
 		)
 		(property "Farnell" "1142516"
-			(at -201.93 -69.85 0)
+			(at -210.82 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28616,7 +28616,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at -201.93 -69.85 0)
+			(at -210.82 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28627,7 +28627,7 @@
 			)
 		)
 		(property "MPN" "L-934ND"
-			(at -201.93 -69.85 0)
+			(at -210.82 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34097,7 +34097,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 167.64 99.06 0)
+		(at 157.48 97.79 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -34108,7 +34108,7 @@
 		(dnp no)
 		(uuid "b55cd269-906e-45ef-9910-a84a0e32ccb7")
 		(property "Reference" "R116"
-			(at 172.72 97.7899 0)
+			(at 162.56 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34119,7 +34119,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 172.466 100.5839 0)
+			(at 162.306 99.3139 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34130,7 +34130,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 167.64 99.06 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34141,7 +34141,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 167.64 99.06 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34152,7 +34152,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 167.64 99.06 0)
+			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34163,7 +34163,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -201.93 -69.85 0)
+			(at -212.09 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34174,7 +34174,7 @@
 			)
 		)
 		(property "Farnell" "9467327"
-			(at -201.93 -69.85 0)
+			(at -212.09 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34185,7 +34185,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C3300FCT00"
-			(at -201.93 -69.85 0)
+			(at -212.09 -71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37033,7 +37033,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 167.64 107.95 90)
+		(at 157.48 107.95 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -37043,7 +37043,7 @@
 		(dnp no)
 		(uuid "da7db34d-27ff-43f4-981d-4256f9008391")
 		(property "Reference" "D116"
-			(at 169.418 106.7434 90)
+			(at 159.258 106.7434 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -37054,7 +37054,7 @@
 			)
 		)
 		(property "Value" "Red"
-			(at 169.418 108.7754 90)
+			(at 159.258 108.7754 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -37065,7 +37065,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 167.64 107.95 0)
+			(at 157.48 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37076,7 +37076,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbright.com/attachments/file/psearch/000/00/00/L-934SRC-G(Ver.10B).pdf"
-			(at 167.64 107.95 0)
+			(at 157.48 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37087,7 +37087,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 167.64 107.95 0)
+			(at 157.48 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37098,7 +37098,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 167.64 107.95 0)
+			(at 157.48 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37109,7 +37109,7 @@
 			)
 		)
 		(property "Farnell" "1142526"
-			(at -201.93 -69.85 0)
+			(at -212.09 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37120,7 +37120,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at -201.93 -69.85 0)
+			(at -212.09 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37131,7 +37131,7 @@
 			)
 		)
 		(property "MPN" "L-934SRC-G"
-			(at -201.93 -69.85 0)
+			(at -212.09 -69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38099,7 +38099,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 133.35 88.9 0)
+		(at 137.16 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38109,7 +38109,7 @@
 		(dnp no)
 		(uuid "f0fcfe20-df37-45f9-abb9-76262b7f8edf")
 		(property "Reference" "#PWR0172"
-			(at 133.35 92.71 0)
+			(at 137.16 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38120,7 +38120,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 135.636 86.106 0)
+			(at 139.446 86.106 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38130,7 +38130,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 133.35 88.9 0)
+			(at 137.16 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38141,7 +38141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 88.9 0)
+			(at 137.16 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38152,7 +38152,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 133.35 88.9 0)
+			(at 137.16 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

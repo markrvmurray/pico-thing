@@ -19124,7 +19124,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-32_W15.24mm"
+		(property "Footprint" "Package_DIP:DIP-32_W15.24mm_Socket"
 			(at 278.13 72.39 0)
 			(hide yes)
 			(show_name no)
