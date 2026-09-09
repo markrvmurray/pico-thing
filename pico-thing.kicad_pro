@@ -906,6 +906,18 @@
           "label": "Description",
           "name": "Description",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Schematic",
+          "name": "Schematic",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -964,7 +976,7 @@
         "uuid": "215409df-a257-4cc0-9f14-08549787a6bf"
       }
     ],
-    "used_designators": "J107,J112,J301,TP607-614,U110-111,U301,U603-604",
+    "used_designators": "R117,J608-609,D101-103",
     "variants": []
   },
   "sheets": [
@@ -986,7 +998,7 @@
     ]
   ],
   "text_variables": {
-    "VERSION": "2.0"
+    "VERSION": "3.0"
   },
   "tuning_profiles": {
     "meta": {

@@ -5019,9 +5019,9 @@
 		)
 		(uuid "a30fec52-15ea-4b5f-909a-5b9ae491e6a5")
 	)
-	(text "When ~{MMU_{fixed}} is active, the DAT RAM\nis not selected, so we must float PA[13..20] high."
+	(text "When ~{MMU_{fixed}} is active, the DAT RAM\nis not selected, so we must float PA[13..20]\nhigh.\n\nThis part was not necessary when proving the\ndesign on a modified V1 board. There is a\nspot for it on the V2 board anyway."
 		(exclude_from_sim no)
-		(at 341.122 149.86 0)
+		(at 342.9 146.558 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18976,7 +18976,7 @@
 				)
 			)
 		)
-		(property "Farnell" "9467327"
+		(property "Farnell" "9468692"
 			(at -45.72 19.05 0)
 			(hide yes)
 			(show_name no)
@@ -18987,7 +18987,7 @@
 				)
 			)
 		)
-		(property "MPN" "MRS25000C3300FCT00"
+		(property "MPN" "MRS25000C4701FCT00"
 			(at -45.72 19.05 0)
 			(hide yes)
 			(show_name no)

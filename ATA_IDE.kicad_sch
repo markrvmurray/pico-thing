@@ -1936,171 +1936,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:FerriteBead"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "FB"
-				(at -3.81 0.635 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "FerriteBead"
-				(at 3.81 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Ferrite bead"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "L ferrite bead inductor filter"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "FerriteBead_0_1"
-				(polyline
-					(pts
-						(xy -2.7686 0.4064) (xy -1.7018 2.2606) (xy 2.7686 -0.3048) (xy 1.6764 -2.159) (xy -2.7686 0.4064)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 1.2954)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 -1.2192)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "FerriteBead_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -2285,6 +2120,328 @@
 					(at 3.81 0 180)
 					(length 2.54)
 					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:L_Ferrite"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "L"
+				(at -1.27 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "L_Ferrite"
+				(at 2.794 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Inductor with ferrite core"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "inductor choke coil reactor magnetic"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "L_Ferrite_0_1"
+				(arc
+					(start 0 2.54)
+					(mid 0.6323 1.905)
+					(end 0 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 1.27)
+					(mid 0.6323 0.635)
+					(end 0 0)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 0)
+					(mid 0.6323 -0.635)
+					(end 0 -1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.27)
+					(mid 0.6323 -1.905)
+					(end 0 -2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 2.286) (xy 1.016 2.794)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.27) (xy 1.016 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0.254) (xy 1.016 0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -0.762) (xy 1.016 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -1.778) (xy 1.016 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -2.794) (xy 1.016 -2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 2.794) (xy 1.524 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 1.778) (xy 1.524 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 0.762) (xy 1.524 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -0.254) (xy 1.524 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -1.27) (xy 1.524 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -2.286) (xy 1.524 -2.794)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "L_Ferrite_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5108,11 +5265,25 @@
 		)
 		(uuid "c2c6f659-1782-43ce-99ed-7e500a924124")
 	)
-	(junction
-		(at 246.38 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0edb02cc-c5ce-4c7b-9a38-bae4abf6c25e")
+	(text_box "The v2 board specifies a generic inductor, with no capacitors. The below needs to be built in the footprint available."
+		(exclude_from_sim no)
+		(at 82.55 157.0624 0)
+		(size 44.45 8.0376)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "30b9050e-192d-4d59-910c-1a5578362ee5")
 	)
 	(junction
 		(at 41.91 38.1)
@@ -5127,10 +5298,22 @@
 		(uuid "2210d321-daa0-4d5c-9e30-b7f7bac7ea46")
 	)
 	(junction
+		(at 241.3 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2595f12a-0ffc-44ae-b672-c376c282d606")
+	)
+	(junction
 		(at 229.87 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "305721cb-02fc-4b50-b1c3-d48ee4d1ee4b")
+	)
+	(junction
+		(at 95.25 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "447ef16f-7df6-43d1-bf76-0285a9b6fca2")
 	)
 	(junction
 		(at 229.87 109.22)
@@ -5149,6 +5332,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "68069a72-27fa-4cc7-a459-5681372f9caa")
+	)
+	(junction
+		(at 105.41 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6bfe3556-c90f-4171-9622-df4dacccd25f")
 	)
 	(junction
 		(at 229.87 129.54)
@@ -5203,6 +5392,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c4de89d1-f2ca-48fe-9485-07b40296066f")
+	)
+	(junction
+		(at 105.41 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc228a1d-4907-49a4-acf1-e39e61d865fa")
+	)
+	(junction
+		(at 95.25 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d418013a-4498-40b9-b997-3db08e3e02ee")
 	)
 	(junction
 		(at 118.11 39.37)
@@ -5934,6 +6135,16 @@
 		)
 		(uuid "1091185d-6a57-4cd2-8e9d-f231fb260179")
 	)
+	(wire
+		(pts
+			(xy 105.41 184.15) (xy 119.38 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10e4521c-df57-4732-9957-8e97bc15d305")
+	)
 	(bus
 		(pts
 			(xy 116.84 115.57) (xy 116.84 118.11)
@@ -5943,6 +6154,16 @@
 			(type default)
 		)
 		(uuid "11021f61-0bf1-46e3-9b3f-486ac7e9278a")
+	)
+	(wire
+		(pts
+			(xy 95.25 181.61) (xy 95.25 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11bde09e-8f96-4a42-bf6b-da8db3b3b093")
 	)
 	(wire
 		(pts
@@ -6046,7 +6267,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 166.37) (xy 146.05 168.91)
+			(xy 154.94 157.48) (xy 154.94 160.02)
 		)
 		(stroke
 			(width 0)
@@ -6066,7 +6287,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 176.53) (xy 99.06 181.61)
+			(xy 119.38 176.53) (xy 119.38 184.15)
 		)
 		(stroke
 			(width 0)
@@ -6123,6 +6344,16 @@
 			(type default)
 		)
 		(uuid "1cafdabd-0344-44df-8566-25943f9dacdb")
+	)
+	(wire
+		(pts
+			(xy 105.41 173.99) (xy 95.25 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1db294ab-bcb6-423c-9ed0-a1516fa8e813")
 	)
 	(wire
 		(pts
@@ -6183,6 +6414,16 @@
 			(type default)
 		)
 		(uuid "240378c7-da32-4e38-8256-7bc5f2cb4172")
+	)
+	(wire
+		(pts
+			(xy 95.25 184.15) (xy 95.25 186.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24286c10-3b10-479f-8481-75b3f4de0f16")
 	)
 	(wire
 		(pts
@@ -6353,6 +6594,16 @@
 			(type default)
 		)
 		(uuid "2fb35b5d-bf28-4b4c-b743-39dc3352fb62")
+	)
+	(wire
+		(pts
+			(xy 105.41 184.15) (xy 95.25 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30831429-f505-40bb-839e-0aebeb6747f8")
 	)
 	(wire
 		(pts
@@ -6546,7 +6797,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 184.15) (xy 146.05 187.96)
+			(xy 154.94 175.26) (xy 154.94 179.07)
 		)
 		(stroke
 			(width 0)
@@ -6726,7 +6977,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 173.99) (xy 146.05 176.53)
+			(xy 154.94 165.1) (xy 154.94 167.64)
 		)
 		(stroke
 			(width 0)
@@ -6926,7 +7177,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 173.99) (xy 90.17 173.99)
+			(xy 80.01 173.99) (xy 85.09 173.99)
 		)
 		(stroke
 			(width 0)
@@ -6976,7 +7227,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 176.53) (xy 99.06 176.53)
+			(xy 120.65 176.53) (xy 119.38 176.53)
 		)
 		(stroke
 			(width 0)
@@ -7076,7 +7327,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 118.11) (xy 256.54 121.92)
+			(xy 250.19 118.11) (xy 250.19 121.92)
 		)
 		(stroke
 			(width 0)
@@ -7386,7 +7637,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 36.83) (xy 246.38 40.64)
+			(xy 241.3 36.83) (xy 241.3 40.64)
 		)
 		(stroke
 			(width 0)
@@ -7423,6 +7674,26 @@
 			(type default)
 		)
 		(uuid "942d3cb3-1710-4526-8791-24b9b1a60b01")
+	)
+	(wire
+		(pts
+			(xy 105.41 173.99) (xy 120.65 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94628105-565d-4a7c-959f-f0621ade0cc8")
+	)
+	(wire
+		(pts
+			(xy 241.3 40.64) (xy 238.76 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9547493e-dad7-4298-96cd-123b8b2af4b3")
 	)
 	(wire
 		(pts
@@ -7664,16 +7935,6 @@
 		)
 		(uuid "b5708b53-592b-4704-8e38-9058df39e220")
 	)
-	(wire
-		(pts
-			(xy 246.38 40.64) (xy 252.73 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5b5602c-61c0-4e00-8400-e11594711595")
-	)
 	(bus
 		(pts
 			(xy 76.2 128.27) (xy 76.2 130.81)
@@ -7736,7 +7997,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 31.75) (xy 246.38 29.21)
+			(xy 241.3 29.21) (xy 241.3 31.75)
 		)
 		(stroke
 			(width 0)
@@ -7836,7 +8097,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 187.96) (xy 146.05 187.96)
+			(xy 162.56 179.07) (xy 154.94 179.07)
 		)
 		(stroke
 			(width 0)
@@ -7856,7 +8117,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 121.92) (xy 227.33 121.92)
+			(xy 250.19 121.92) (xy 227.33 121.92)
 		)
 		(stroke
 			(width 0)
@@ -8066,6 +8327,16 @@
 	)
 	(wire
 		(pts
+			(xy 105.41 181.61) (xy 105.41 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d29108f4-1ba5-44a5-8042-222ce09925b0")
+	)
+	(wire
+		(pts
 			(xy 48.26 173.99) (xy 57.15 173.99)
 		)
 		(stroke
@@ -8136,6 +8407,16 @@
 	)
 	(wire
 		(pts
+			(xy 105.41 176.53) (xy 105.41 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7a0cc98-f594-4a4b-94c8-d29912b1984d")
+	)
+	(wire
+		(pts
 			(xy 67.31 38.1) (xy 64.77 38.1)
 		)
 		(stroke
@@ -8196,6 +8477,16 @@
 	)
 	(wire
 		(pts
+			(xy 95.25 173.99) (xy 95.25 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcdccbf5-04fc-41c5-a0a9-801d19c1d953")
+	)
+	(wire
+		(pts
 			(xy 152.4 125.73) (xy 144.78 125.73)
 		)
 		(stroke
@@ -8226,7 +8517,7 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 173.99) (xy 100.33 173.99)
+			(xy 92.71 173.99) (xy 95.25 173.99)
 		)
 		(stroke
 			(width 0)
@@ -8436,7 +8727,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 171.45) (xy 85.09 173.99)
+			(xy 80.01 171.45) (xy 80.01 173.99)
 		)
 		(stroke
 			(width 0)
@@ -8446,7 +8737,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 40.64) (xy 238.76 40.64)
+			(xy 241.3 40.64) (xy 246.38 40.64)
 		)
 		(stroke
 			(width 0)
@@ -8466,7 +8757,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 113.03) (xy 256.54 109.22)
+			(xy 250.19 113.03) (xy 250.19 109.22)
 		)
 		(stroke
 			(width 0)
@@ -9025,7 +9316,7 @@
 		(uuid "921ff0ea-e1ba-466d-b89a-a5382df9cd1c")
 	)
 	(label "~{DASP}"
-		(at 153.67 187.96 0)
+		(at 162.56 179.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9565,7 +9856,7 @@
 	)
 	(hierarchical_label "~{Reset_{HD}}"
 		(shape output)
-		(at 252.73 40.64 0)
+		(at 246.38 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10208,6 +10499,121 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 105.41 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0e9e6067-3e9a-44e5-8d78-88f9acd8b93f")
+		(property "Reference" "C410"
+			(at 107.95 177.8062 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1µ0"
+			(at 107.95 180.3462 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
+			(at 105.41 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/45228/krseries.pdf"
+			(at 105.41 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 105.41 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "3288102"
+			(at 41.91 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 41.91 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "FG18X7R1E105KRT00"
+			(at 41.91 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6b515d60-3bbe-4c3f-a935-669da5bc1720")
+		)
+		(pin "1"
+			(uuid "7f67daf3-eb78-451d-80d1-bef341bbb0a5")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "C410")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 104.14 110.49 0)
 		(unit 1)
@@ -10279,83 +10685,6 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
 					(reference "#PWR0414")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 99.06 181.61 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "10a5a40b-516f-480a-87f5-aac89b454400")
-		(property "Reference" "#PWR0433"
-			(at 99.06 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 101.854 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 99.06 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c57e522a-a640-4dbd-9049-22c954218649")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
-					(reference "#PWR0433")
 					(unit 1)
 				)
 			)
@@ -10720,7 +11049,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 246.38 34.29 0)
+		(at 241.3 34.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10730,7 +11059,7 @@
 		(dnp no)
 		(uuid "208f374f-4895-474a-ab85-43303c424f68")
 		(property "Reference" "R408"
-			(at 247.396 33.2739 0)
+			(at 242.316 33.2739 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10741,7 +11070,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 247.396 35.5599 0)
+			(at 242.316 35.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10752,7 +11081,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 246.38 34.29 0)
+			(at 241.3 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10763,7 +11092,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 246.38 34.29 0)
+			(at 241.3 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10774,7 +11103,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 246.38 34.29 0)
+			(at 241.3 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10785,7 +11114,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -1.27 2.54 0)
+			(at -6.35 2.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10796,7 +11125,7 @@
 			)
 		)
 		(property "Farnell" "9463976"
-			(at -1.27 2.54 0)
+			(at -6.35 2.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10807,7 +11136,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C1002FCT00"
-			(at -1.27 2.54 0)
+			(at -6.35 2.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11916,7 +12245,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 105.41 173.99 0)
+		(at 125.73 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11926,7 +12255,7 @@
 		(dnp no)
 		(uuid "4504d3fb-0feb-445c-9c7d-bf2467348314")
 		(property "Reference" "J402"
-			(at 107.95 173.9899 0)
+			(at 128.27 173.9899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11937,7 +12266,7 @@
 			)
 		)
 		(property "Value" "Hard Drive Power"
-			(at 99.568 179.5779 0)
+			(at 119.888 179.5779 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11948,7 +12277,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type086_RT03402HBLC_1x02_P3.81mm_Horizontal"
-			(at 105.41 173.99 0)
+			(at 125.73 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11959,7 +12288,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.metz-connect.com/en/products/31086102"
-			(at 105.41 173.99 0)
+			(at 125.73 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11970,7 +12299,7 @@
 			)
 		)
 		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 105.41 173.99 0)
+			(at 125.73 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11981,7 +12310,7 @@
 			)
 		)
 		(property "Farnell" "2774343"
-			(at -29.21 -66.04 0)
+			(at -8.89 -66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11992,7 +12321,7 @@
 			)
 		)
 		(property "Manufacturer" "Metz Connect"
-			(at -29.21 -66.04 0)
+			(at -8.89 -66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12003,7 +12332,7 @@
 			)
 		)
 		(property "MPN" "31086102"
-			(at -29.21 -66.04 0)
+			(at -8.89 -66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12260,88 +12589,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
-		(at 93.98 173.99 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4d0e2353-9356-4053-b428-1ee437801c2d")
-		(property "Reference" "FB401"
-			(at 93.9292 166.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Ferrite"
-			(at 93.9292 168.91 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Inductor_THT:L_Axial_L16.0mm_D7.5mm_P25.40mm_Horizontal_Fastron_XHBCC"
-			(at 93.98 175.768 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Ferrite bead"
-			(at 93.98 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1655855c-b8f8-4c7b-a8cb-2c9e0d5b91cd")
-		)
-		(pin "2"
-			(uuid "c63541a4-48c9-4dd4-842d-6ac7591cfbb1")
-		)
-		(instances
-			(project "pico-thing"
-				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
-					(reference "FB401")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
-		(at 85.09 171.45 0)
+		(at 80.01 171.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12351,7 +12600,7 @@
 		(dnp no)
 		(uuid "53935051-a954-4b17-8b6b-76caf10c24a1")
 		(property "Reference" "#PWR0432"
-			(at 85.09 175.26 0)
+			(at 80.01 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12362,7 +12611,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 87.376 168.656 0)
+			(at 82.296 168.656 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12372,7 +12621,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 85.09 171.45 0)
+			(at 80.01 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12383,7 +12632,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 171.45 0)
+			(at 80.01 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12394,7 +12643,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 85.09 171.45 0)
+			(at 80.01 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12495,7 +12744,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 146.05 171.45 0)
+		(at 154.94 162.56 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -12506,7 +12755,7 @@
 		(dnp no)
 		(uuid "5694cf4a-7ea6-4de0-a6bc-e9f8d040df2f")
 		(property "Reference" "R406"
-			(at 151.13 170.1799 0)
+			(at 160.02 161.2899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12517,7 +12766,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 151.13 172.7199 0)
+			(at 160.02 163.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12528,7 +12777,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 146.05 171.45 0)
+			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12539,7 +12788,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 146.05 171.45 0)
+			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12550,7 +12799,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 146.05 171.45 0)
+			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12561,7 +12810,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at 38.1 -3.81 0)
+			(at 46.99 -12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12572,7 +12821,7 @@
 			)
 		)
 		(property "Farnell" "9467327"
-			(at 38.1 -3.81 0)
+			(at 46.99 -12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12583,7 +12832,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C3300FCT00"
-			(at 38.1 -3.81 0)
+			(at 46.99 -12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12603,6 +12852,132 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
 					(reference "R406")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized_Small")
+		(at 95.25 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5938249c-34a7-4f32-ad89-a27baa18f6b4")
+		(property "Reference" "C409"
+			(at 97.79 177.2538 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220µ"
+			(at 97.79 179.7938 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P2.50mm"
+			(at 95.25 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1216.pdf"
+			(at 95.25 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor, small symbol"
+			(at 95.25 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Verify lead pitch — footprint is D8/P2.50, M series stocked is D8/P3.50."
+			(at 20.32 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "9693599"
+			(at 20.32 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 20.32 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ECA1CM221"
+			(at 20.32 -1.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "84c94b84-1cf8-48a6-8432-6fb235048979")
+		)
+		(pin "2"
+			(uuid "db9c17f3-19dd-46de-a8f2-c023f8f9e529")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "C409")
 					(unit 1)
 				)
 			)
@@ -13033,7 +13408,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 256.54 109.22 0)
+		(at 250.19 109.22 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -13044,7 +13419,7 @@
 		(dnp no)
 		(uuid "70800112-964c-4810-821a-ce3352279fc3")
 		(property "Reference" "#PWR0404"
-			(at 256.54 113.03 0)
+			(at 250.19 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13055,7 +13430,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 254.254 106.426 0)
+			(at 247.904 106.426 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13065,7 +13440,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 256.54 109.22 0)
+			(at 250.19 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13076,7 +13451,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 256.54 109.22 0)
+			(at 250.19 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13087,7 +13462,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 256.54 109.22 0)
+			(at 250.19 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13919,6 +14294,83 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 95.25 186.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9deb5a03-26bf-4a88-b254-38722099012a")
+		(property "Reference" "#PWR0434"
+			(at 95.25 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 98.044 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 95.25 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 95.25 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8964a531-cc76-47e1-8c83-4f5fc8f9aa3c")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "#PWR0434")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 21.59 189.23 0)
 		(unit 1)
 		(body_style 1)
@@ -13996,7 +14448,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 146.05 166.37 0)
+		(at 154.94 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14006,7 +14458,7 @@
 		(dnp no)
 		(uuid "a304a355-75fb-4912-a71c-3244d1dd03b0")
 		(property "Reference" "#PWR0416"
-			(at 146.05 170.18 0)
+			(at 154.94 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14017,7 +14469,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 148.336 163.576 0)
+			(at 157.226 154.686 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14027,7 +14479,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 146.05 166.37 0)
+			(at 154.94 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14038,7 +14490,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 166.37 0)
+			(at 154.94 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14049,7 +14501,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 146.05 166.37 0)
+			(at 154.94 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14073,7 +14525,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 146.05 180.34 90)
+		(at 154.94 171.45 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14084,7 +14536,7 @@
 		(fields_autoplaced yes)
 		(uuid "a36b10de-6092-4ef7-b18d-8e04410bc4fb")
 		(property "Reference" "D401"
-			(at 149.86 180.6574 90)
+			(at 158.75 171.7674 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14095,7 +14547,7 @@
 			)
 		)
 		(property "Value" "Red"
-			(at 149.86 183.1974 90)
+			(at 158.75 174.3074 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14106,7 +14558,7 @@
 			)
 		)
 		(property "Footprint" "LED_THT:LED_D3.0mm"
-			(at 146.05 180.34 0)
+			(at 154.94 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14117,7 +14569,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbright.com/attachments/file/psearch/000/00/00/L-934SRC-G(Ver.10B).pdf"
-			(at 146.05 180.34 0)
+			(at 154.94 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14128,7 +14580,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 146.05 180.34 0)
+			(at 154.94 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14139,7 +14591,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 146.05 180.34 0)
+			(at 154.94 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14150,7 +14602,7 @@
 			)
 		)
 		(property "Farnell" "1142526"
-			(at 38.1 -3.81 0)
+			(at 46.99 -12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14161,7 +14613,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at 38.1 -3.81 0)
+			(at 46.99 -12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14172,7 +14624,7 @@
 			)
 		)
 		(property "MPN" "L-934SRC-G"
-			(at 38.1 -3.81 0)
+			(at 46.99 -12.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14613,7 +15065,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 256.54 115.57 0)
+		(at 250.19 115.57 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -14624,7 +15076,7 @@
 		(dnp no)
 		(uuid "b3a92a23-5d84-4ca8-8d38-668cd4ecb3dd")
 		(property "Reference" "R402"
-			(at 261.62 114.2999 0)
+			(at 255.27 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14635,7 +15087,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 261.112 116.8399 0)
+			(at 254.762 116.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14646,7 +15098,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 256.54 115.57 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14657,7 +15109,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28705/mrs25.pdf"
-			(at 256.54 115.57 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14668,7 +15120,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 256.54 115.57 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14679,7 +15131,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at -3.81 -17.78 0)
+			(at -10.16 -17.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14690,7 +15142,7 @@
 			)
 		)
 		(property "Farnell" "9463976"
-			(at -3.81 -17.78 0)
+			(at -10.16 -17.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14701,7 +15153,7 @@
 			)
 		)
 		(property "MPN" "MRS25000C1002FCT00"
-			(at -3.81 -17.78 0)
+			(at -10.16 -17.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14950,6 +15402,119 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
 					(reference "R407")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:L_Ferrite")
+		(at 88.9 173.99 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cdeda517-bb89-4ca3-af5a-053c7f19742d")
+		(property "Reference" "L401"
+			(at 88.9 167.64 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47µ"
+			(at 88.9 170.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_THT:L_Toroid_Vertical_L22.4mm_W10.2mm_P7.90mm_Vishay_TJ4"
+			(at 88.9 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.farnell.com/datasheets/2907663.pdf"
+			(at 88.9 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Toroidal inductor"
+			(at 88.9 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Farnell" "1929750"
+			(at 88.9 173.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "2109-V-RC"
+			(at 88.9 173.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 88.9 173.99 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32b88de1-1fa4-4c0f-ab29-e83201797568")
+		)
+		(pin "2"
+			(uuid "2ca63fd3-95c3-47ec-83f1-4700bcf6c42c")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/49c7c052-6822-4880-8537-e7ba444e2933"
+					(reference "L401")
 					(unit 1)
 				)
 			)
@@ -15485,7 +16050,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D3.4mm_W2.1mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
 			(at 210.82 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -15529,7 +16094,7 @@
 				)
 			)
 		)
-		(property "Farnell" "3619076"
+		(property "Farnell" "3619044"
 			(at -1.27 2.54 0)
 			(hide yes)
 			(show_name no)
@@ -15579,7 +16144,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 246.38 29.21 0)
+		(at 241.3 29.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15589,7 +16154,7 @@
 		(dnp no)
 		(uuid "e76f1f98-5809-47a0-8e83-3d4cf3546023")
 		(property "Reference" "#PWR0424"
-			(at 246.38 33.02 0)
+			(at 241.3 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15600,7 +16165,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 248.666 26.416 0)
+			(at 243.586 26.416 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15610,7 +16175,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 246.38 29.21 0)
+			(at 241.3 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15621,7 +16186,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 246.38 29.21 0)
+			(at 241.3 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15632,7 +16197,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 246.38 29.21 0)
+			(at 241.3 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -14,6 +14,12 @@
 #                            marks appear via --drill-shape-opt default)
 #   <name>-bom.csv           Flat CSV BOM, grouped by Value+Footprint,
 #                            DNPs marked (not excluded)
+#   <name>-bom-jlcpcb.csv    JLCPCB assembly BOM: SMD parts only (mount
+#                            type read from the board), DNPs and solder
+#                            jumpers excluded.  Omitted for a board with
+#                            no SMD parts.
+#   <name>-cpl-jlcpcb.csv    Matching JLCPCB placement (CPL) file, same
+#                            designators as the BOM above
 #   <name>-gerbers.zip       Gerbers + Excellon drill files (+ drill map)
 #
 # for both the main pico-thing project and the mezzanine sub-project.
@@ -24,14 +30,22 @@
 # Usage: run from anywhere.
 #   ./docs/build.sh
 #
-# Assumes KiCad 10 installed at the default macOS path.  Override with
-# KICAD_CLI=/path/to/kicad-cli ./docs/build.sh
+# Assumes KiCad 10 installed at the default macOS path, and python3 on
+# PATH.  Override with KICAD_CLI=/path/to/kicad-cli PYTHON=/path/to/python3
+# ./docs/build.sh
 #
 
 set -euo pipefail
 
 KICAD_CLI="${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}"
 PDFLATEX="${PDFLATEX:-pdflatex}"
+PYTHON="${PYTHON:-python3}"
+
+command -v "$PYTHON" >/dev/null 2>&1 || {
+    echo "error: $PYTHON not found - needed to build the JLCPCB SMT BOM." >&2
+    echo "       Override with PYTHON=/path/to/python3 ./docs/build.sh" >&2
+    exit 1
+}
 
 DOCS=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$DOCS/.." && pwd)
@@ -43,6 +57,158 @@ LAYERS="F.Cu,In1.Cu,In2.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,F.Paste,
 LAYERS_FRONT="Edge.Cuts,Margin,In1.Cu,F.Cu,F.Mask,F.Paste,F.Silkscreen,F.Adhesive"
 LAYERS_BACK="Edge.Cuts,Margin,In2.Cu,B.Cu,B.Mask,B.Paste,B.Silkscreen,B.Adhesive"
 LAYERS_FAB="Edge.Cuts,F.Silkscreen,F.Courtyard,F.Fab"
+
+# export_jlcpcb_bom <sch_file> <pcb_file> <output_basename>
+#
+# Writes <base>-bom-jlcpcb.csv and <base>-cpl-jlcpcb.csv: a JLCPCB
+# assembly BOM and matching placement file covering only the parts the
+# pick-and-place can actually fit.  Both are generated from one filtered
+# list, so their designators cannot drift apart.
+#
+# The SMD set comes from the *board*, not the schematic -- kicad-cli's
+# "pcb export pos --smd-only" reads each footprint's SMD attribute, which
+# is the only authoritative record of mount type.  Solder jumpers are
+# copper features rather than parts, so they carry no SMD attribute and
+# fall out here; the explicit jumper filter below keeps that intentional
+# rather than incidental.
+#
+# Columns follow JLCPCB's documented format (Comment, Designator,
+# Footprint, LCSC Part #).  Quantity/MPN/Manufacturer trail them as
+# ignored extras -- this project sources by MPN, so they are what makes
+# the part matching step reviewable by hand.  Nothing carries an LCSC
+# field yet, so that column exports blank: fill it in per part to get an
+# exact match instead of JLCPCB guessing from the description.
+export_jlcpcb_bom() {
+    local sch="$1" pcb="$2" base="$3"
+
+    echo "==> $base: JLCPCB SMT BOM + CPL"
+    local tmp
+    tmp=$(mktemp -d "$DOCS/.${base}-jlcpcb.XXXXXX")
+
+    # Authoritative SMD list, straight off the board.
+    "$KICAD_CLI" pcb export pos \
+        --output "$tmp/pos.csv" \
+        --format csv \
+        --units mm \
+        --side both \
+        --smd-only \
+        --exclude-dnp \
+        "$pcb"
+
+    # One row per symbol, ungrouped, so the join below is by reference.
+    "$KICAD_CLI" sch export bom \
+        --output "$tmp/flat.csv" \
+        --fields "Reference,Value,Footprint,MPN,Manufacturer,LCSC" \
+        --labels "Reference,Value,Footprint,MPN,Manufacturer,LCSC" \
+        --group-by "" \
+        --ref-range-delimiter "" \
+        --exclude-dnp \
+        "$sch"
+
+    local rc=0
+    set +e
+    "$PYTHON" - "$tmp/pos.csv" "$tmp/flat.csv" \
+        "$DOCS/${base}-bom-jlcpcb.csv" "$DOCS/${base}-cpl-jlcpcb.csv" <<'PY'
+import csv, re, sys, collections
+
+pos_path, bom_path, out_bom, out_cpl = sys.argv[1:5]
+
+# Footprints that are board features, not placeable parts.
+NOT_A_PART = re.compile(r'jumper|testpoint|fiducial|mounting|heatsink', re.I)
+
+# Packages where JLCPCB's pick-and-place convention differs from KiCad's.
+# Not corrected automatically -- a wrong auto-rotation is worse than a
+# prompt to eyeball it, and the right offset depends on the footprint's
+# own pin-1 orientation.  See docs in the jlcpcb notes.
+ROT_SUSPECT = re.compile(r'SOT-23|SOT-223|SOIC|QFN|DFN|SMA|SMB|SMC', re.I)
+
+placements = []
+with open(pos_path, newline='') as f:
+    for row in csv.DictReader(f):
+        if NOT_A_PART.search(row['Package']):
+            continue
+        placements.append(row)
+
+parts = {}
+with open(bom_path, newline='') as f:
+    for row in csv.DictReader(f):
+        parts[row['Reference']] = row
+
+def natural(ref):
+    m = re.match(r'([^\d]*)(\d*)', ref)
+    return (m.group(1), int(m.group(2) or 0))
+
+placements.sort(key=lambda r: natural(r['Ref']))
+
+groups, missing = collections.OrderedDict(), []
+for row in placements:
+    p = parts.get(row['Ref'])
+    if p is None:                       # symbol is excluded from the BOM
+        missing.append(row['Ref'])
+        continue
+    key = (p['Value'], p['Footprint'], p['MPN'], p['Manufacturer'], p['LCSC'])
+    groups.setdefault(key, []).append(row['Ref'])
+
+if missing:
+    print('    warning: SMD footprints with no BOM entry: ' + ', '.join(missing),
+          file=sys.stderr)
+
+if not groups:
+    print('    no SMD components - not writing a JLCPCB BOM/CPL')
+    sys.exit(2)
+
+placed = {r for refs in groups.values() for r in refs}
+
+with open(out_bom, 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #',
+                'Quantity', 'MPN', 'Manufacturer'])
+    for (value, footprint, mpn, mfr, lcsc), refs in groups.items():
+        w.writerow([value,
+                    ','.join(refs),
+                    footprint.split(':', 1)[-1],   # JLCPCB wants the bare package name
+                    lcsc,
+                    len(refs),
+                    mpn,
+                    mfr])
+
+# The CPL is written from the same filtered set as the BOM, so the two
+# files always list exactly the same designators -- a mismatch is the
+# most common reason JLCPCB kicks an assembly order back.
+suspect = []
+with open(out_cpl, 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
+    for row in placements:
+        if row['Ref'] not in placed:
+            continue
+        w.writerow([row['Ref'],
+                    '%.4fmm' % float(row['PosX']),
+                    '%.4fmm' % float(row['PosY']),
+                    row['Side'].capitalize(),
+                    '%g' % float(row['Rot'])])
+        if ROT_SUSPECT.search(row['Package']):
+            suspect.append('%s (%s)' % (row['Ref'], row['Package']))
+
+print('    %d unique parts, %d placements' % (len(groups), len(placed)))
+if suspect:
+    print('    check rotation before ordering: ' + ', '.join(suspect))
+
+PY
+
+    rc=$?
+    set -e
+
+    # Exit 2 means "nothing to place" - drop any stale artefact and carry on.
+    if [ "$rc" -eq 2 ]; then
+        rm -f "$DOCS/${base}-bom-jlcpcb.csv" "$DOCS/${base}-cpl-jlcpcb.csv"
+    elif [ "$rc" -ne 0 ]; then
+        rm -rf "$tmp"
+        return "$rc"
+    fi
+
+    rm -rf "$tmp"
+}
 
 # export_project <sch_file> <pcb_file> <output_basename>
 export_project() {
@@ -92,6 +258,8 @@ export_project() {
         --output "$DOCS/${base}-bom.csv" \
         --group-by "Value,Footprint" \
         "$sch"
+
+    export_jlcpcb_bom "$sch" "$pcb" "$base"
 
     echo "==> $base: Gerbers + drill"
     local tmp
