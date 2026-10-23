@@ -5,7 +5,7 @@
 
 CUPL(WM)        5.0a Serial# 60008009
 Device          g22v10  Library DLIB-h-40-1
-Created         Sat Aug 08 13:47:09 2026
+Created         Sun Oct 11 18:18:45 2026
 Name            MC6809_RAM_GLUE_2
 Partno          00
 Revision        01
@@ -20,47 +20,48 @@ Location        U208
 ===============================================================================
 
 CS_RAM0 =>
-    MMU_dat & !PA19 & !PA20
+    MMU_dat & !PA19 & !PA20 & R_nW
+  # MMU_dat & !PA19 & !PA20 & !Q
 
 CS_RAM1 =>
-    MMU_dat & PA19 & !PA20
+    MMU_dat & PA19 & !PA20 & R_nW
+  # MMU_dat & PA19 & !PA20 & !Q
 
 CS_RAM2 =>
-    MMU_dat & !PA19 & PA20
+    MMU_dat & !PA19 & PA20 & R_nW
+  # MMU_dat & !PA19 & PA20 & !Q
 
 CS_RAM3 =>
-    MMU_dat & !PA13 & PA14 & PA19 & PA20
-  # MMU_dat & !PA18 & PA19 & PA20
-  # MMU_dat & !PA17 & PA19 & PA20
-  # MMU_dat & !PA16 & PA17 & PA19 & PA20
-  # MMU_dat & !PA14 & PA15 & PA19 & PA20
-  # MMU_dat & !PA15 & PA19 & PA20
-  # MMU_fixed
+    MMU_dat & !PA13 & PA14 & PA19 & PA20 & R_nW
+  # MMU_dat & !PA13 & PA14 & PA19 & PA20 & !Q
+  # MMU_dat & !PA18 & PA19 & PA20 & R_nW
+  # MMU_dat & !PA18 & PA19 & PA20 & !Q
+  # MMU_dat & !PA17 & PA19 & PA20 & R_nW
+  # MMU_dat & !PA17 & PA19 & PA20 & !Q
+  # MMU_dat & !PA16 & PA17 & PA19 & PA20 & R_nW
+  # MMU_dat & !PA14 & PA15 & PA19 & PA20 & R_nW
+  # MMU_dat & !PA16 & PA17 & PA19 & PA20 & !Q
+  # MMU_dat & !PA14 & PA15 & PA19 & PA20 & !Q
+  # MMU_dat & !PA15 & PA19 & PA20 & R_nW
+  # MMU_dat & !PA15 & PA19 & PA20 & !Q
+  # MMU_fixed & R_nW
+  # MMU_fixed & !Q
 
-Fault.d  =>
+Fault =>
     MMU_dat & PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & PA20
-
-Fault.ar  =>
-    0 
-
-Fault.sp  =>
-    0 
 
 Last_Block =>
     PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & PA20
 
-NMI.d  =>
-    MMU_dat & !NMIBlock & PA13 & PA14 & PA15 & PA16 & PA17 & PA18 & PA19 & 
-      PA20
-
-NMI.ar  =>
-    0 
-
-NMI.sp  =>
+NMI =>
     0 
 
 PADDR =>
     PA20 , PA19 , PA18 , PA17 , PA16 , PA15 , PA14 , PA13
+
+Write_Window =>
+    R_nW
+  # !Q
 
 CS_RAM0.oe  =>
     1 
@@ -80,7 +81,7 @@ Fault.oe  =>
 NMI.oe  =>
     1 
 
-NMIBlock.oe  =>
+R_nW.oe  =>
     0 
 
 
@@ -92,22 +93,16 @@ Pin Variable                                    Pterms   Max     Min
 Pol   Name              Ext     Pin     Type     Used   Pterms  Level   
 --- --------            ---     ---     ----    ------  ------  -----   
 
- !  CS_RAM0                     23       V        1       8       4     
- !  CS_RAM1                     22       V        1       10      4     
- !  CS_RAM2                     21       V        1       12      4     
- !  CS_RAM3                     20       V        7       14      4     
+ !  CS_RAM0                     23       V        2       8       4     
+ !  CS_RAM1                     22       V        2       10      4     
+ !  CS_RAM2                     21       V        2       12      4     
+ !  CS_RAM3                     20       V        14      14      4     
     E                           13       V        -       -       -     
-    Fault                       17       V        -       -       -     
-    Fault               d       17       X        1       14      4     
-    Fault               ar      17       X        1       1       1     
-    Fault               sp      17       X        1       1       1     
+    Fault                       17       V        1       14      4     
     Last_Block                  0        I        1       -       -     
  !  MMU_dat                     11       V        -       -       -     
  !  MMU_fixed                   10       V        -       -       -     
-    NMI                         18       V        -       -       -     
-    NMI                 d       18       X        1       16      4     
-    NMI                 ar      18       X        1       1       1     
-    NMI                 sp      18       X        1       1       1     
+    NMI                         18       V        1       16      4     
     NMIBlock                    16       V        -       -       -     
     PA13                        2        V        -       -       -     
     PA14                        3        V        -       -       -     
@@ -121,13 +116,14 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
     Q                           1        V        -       -       -     
     R_nW                        14       V        -       -       -     
     Root                        15       V        -       -       -     
+    Write_Window                0        I        2       -       -     
     CS_RAM0             oe      23       D        1       1       0     
     CS_RAM1             oe      22       D        1       1       0     
     CS_RAM2             oe      21       D        1       1       0     
     CS_RAM3             oe      20       D        1       1       0     
     Fault               oe      17       D        1       1       0     
     NMI                 oe      18       D        1       1       0     
-    NMIBlock            oe      16       D        1       1       0     
+    R_nW                oe      14       D        1       1       0     
 
 
 LEGEND    D : default variable         F : field      G : group
@@ -148,8 +144,8 @@ AR
 
 Pin #23  05808 Mode  x- 
  00044 -------------------------------------------- 
- 00088 -----------------------------x---x-------x-- 
- 00132 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00088 -----------------------------x---x----x--x-- 
+ 00132 -x---------------------------x---x-------x-- 
  00176 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00220 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00264 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -158,8 +154,8 @@ Pin #23  05808 Mode  x-
  00396 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #22  05810 Mode  x- 
  00440 -------------------------------------------- 
- 00484 ----------------------------x----x-------x-- 
- 00528 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00484 ----------------------------x----x----x--x-- 
+ 00528 -x--------------------------x----x-------x-- 
  00572 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00616 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00660 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -170,8 +166,8 @@ Pin #22  05810 Mode  x-
  00880 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #21  05812 Mode  x- 
  00924 -------------------------------------------- 
- 00968 -----------------------------x--x--------x-- 
- 01012 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00968 -----------------------------x--x-----x--x-- 
+ 01012 -x---------------------------x--x--------x-- 
  01056 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01100 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01144 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -184,20 +180,20 @@ Pin #21  05812 Mode  x-
  01452 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #20  05814 Mode  x- 
  01496 -------------------------------------------- 
- 01540 -----x--x-------------------x---x--------x-- 
- 01584 -------------------------x--x---x--------x-- 
- 01628 ---------------------x------x---x--------x-- 
- 01672 -----------------x--x-------x---x--------x-- 
- 01716 ---------x--x---------------x---x--------x-- 
- 01760 -------------x--------------x---x--------x-- 
- 01804 -------------------------------------x------ 
- 01848 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 01892 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 01936 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 01980 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 02024 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 02068 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
- 02112 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01540 -----x--x-------------------x---x-----x--x-- 
+ 01584 -x---x--x-------------------x---x--------x-- 
+ 01628 -------------------------x--x---x-----x--x-- 
+ 01672 -x-----------------------x--x---x--------x-- 
+ 01716 ---------------------x------x---x-----x--x-- 
+ 01760 -x-------------------x------x---x--------x-- 
+ 01804 -----------------x--x-------x---x-----x--x-- 
+ 01848 ---------x--x---------------x---x-----x--x-- 
+ 01892 -x---------------x--x-------x---x--------x-- 
+ 01936 -x-------x--x---------------x---x--------x-- 
+ 01980 -------------x--------------x---x-----x--x-- 
+ 02024 -x-----------x--------------x---x--------x-- 
+ 02068 -------------------------------------xx----- 
+ 02112 -x-----------------------------------x------ 
 Pin #19  05816 Mode  xx 
  02156 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02200 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -216,9 +212,9 @@ Pin #19  05816 Mode  xx
  02772 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02816 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02860 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #18  05818 Mode  -x 
+Pin #18  05818 Mode  -- 
  02904 -------------------------------------------- 
- 02948 ----x---x---x---x---x---x---x--xx--------x-- 
+ 02948 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02992 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03036 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03080 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -234,7 +230,7 @@ Pin #18  05818 Mode  -x
  03520 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03564 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03608 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #17  05820 Mode  -x 
+Pin #17  05820 Mode  -- 
  03652 -------------------------------------------- 
  03696 ----x---x---x---x---x---x---x---x--------x-- 
  03740 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -250,7 +246,7 @@ Pin #17  05820 Mode  -x
  04180 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04224 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04268 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #16  05822 Mode  x- 
+Pin #16  05822 Mode  xx 
  04312 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04356 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04400 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -276,7 +272,7 @@ Pin #15  05824 Mode  xx
  05236 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  05280 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  05324 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
-Pin #14  05826 Mode  xx 
+Pin #14  05826 Mode  x- 
  05368 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  05412 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  05456 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 

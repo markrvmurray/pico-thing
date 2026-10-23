@@ -4,7 +4,6 @@
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
-\usepackage{lipsum}   % placeholder text
 \usepackage{float}    % [H] placement for figures
 \usepackage{parskip}  % no first-line indent; vertical space between paragraphs
 \usepackage{newtxtext}   % modern Times-clone for serif body text
@@ -829,10 +828,11 @@ terminate it, and reclaim its pages.
 
 \subsection*{The fault registers}
 
-The same condition that raises $\overline{\text{NMI}}$ also drives a
-\texttt{Fault} line to the Pico, which latches what it sees into two
-registers in its own window.  A handler reads these rather than
-working backwards from the stacked machine state.
+The DAT hardware signals an unassigned access on a \texttt{Fault}
+line to the Pico.  The Pico latches what it sees into two registers
+in its own window and raises the $\overline{\text{NMI}}$ itself.  A
+handler reads these registers rather than working backwards from the
+stacked machine state.
 
 \texttt{FFCC} --- fault status:
 
@@ -844,10 +844,10 @@ working backwards from the stacked machine state.
   of the faulting access, latched with the fault: 1 for a read, 0 for
   a write.  Also cleared by reading \texttt{FFCC}; writes ignored.
 \item \textbf{Bit 7}, \emph{NMIBlock}.  Read/write, and unaffected by
-  the read-clear.  It drives the \texttt{NMIBlock} pin into the DAT
-  GAL, which suppresses the $\overline{\text{NMI}}$ for a fault.  The
-  guest may set it directly to mask faults, but it is also set
-  \emph{automatically} whenever a fault is latched --- see below.
+  the read-clear.  While it is set, the Pico neither latches nor
+  raises the $\overline{\text{NMI}}$ for a fault.  The guest may set
+  it directly to mask faults, but it is also set \emph{automatically}
+  whenever a fault is latched --- see below.
 \end{itemize}
 
 \texttt{FFCD} --- fault location, latched at the same instant:
@@ -883,15 +883,17 @@ samples \texttt{Fault} asserted:
 \begin{itemize}
 \item if \emph{NMIBlock} is already set, it does nothing at all ---
   neither register is touched;
-\item otherwise it fills in \texttt{FFCC} and \texttt{FFCD}, and
-  asserts \emph{NMIBlock} in the same breath.
+\item otherwise it fills in \texttt{FFCC} and \texttt{FFCD}, raises
+  $\overline{\text{NMI}}$, and stops latching; it sets \emph{NMIBlock}
+  a few cycles later (32 Q-risings by default), and ignores any fault
+  in between.
 \end{itemize}
 
-Every fault after the first is therefore both masked in the hardware
-and invisible to the registers, until the guest re-arms.  The
-$\overline{\text{NMI}}$ for the \emph{first} fault is unaffected: the
-GAL captured it at the Q-rising edge of that cycle, before the Pico
-asserted \emph{NMIBlock} at Q-falling, so it still reaches the CPU.
+Every fault after the first is therefore both unannounced and
+invisible to the registers, until the guest re-arms.  The
+$\overline{\text{NMI}}$ for the \emph{first} fault always reaches the
+CPU: the Pico raises it as part of latching that fault, before
+\emph{NMIBlock} can take effect.
 
 A handler therefore looks like: read \texttt{FFCC} and \texttt{FFCD}
 in either order, deal with the offending process, then write zero to
@@ -918,83 +920,94 @@ deliberate:
   the register set, both happen \emph{before} the switch, in the
   faulting task's own mapping --- so the stack frame lands where the
   task expects it;
-\item the faulting task number has by then been recorded on the Pico's
-  own task stack.
+\item the faulting task number is preserved in \texttt{FFCD}
+  bits~3-7, so the switch loses nothing the handler needs.
 \end{itemize}
 
-Only a fault NMI causes this.  The timer and vector-watchpoint NMIs
-are delivered in whatever task was running, as before.
+Only a fault NMI causes this.  The timer and vector-watchpoint NMIs,
+and every IRQ, FIRQ and SWI, are delivered in whatever task was
+running; the Pico does not touch the Task register for them.
 
 \subsubsection*{Getting back out again}
 
-For every other interrupt, the Pico's task bookkeeping is invisible:
-the task in force at the vector fetch is pushed, and \texttt{RTI}
-restores it, so an interrupt resumes exactly what it interrupted.
+Nothing switches the task back after the handler's \texttt{RTI}: the
+guest owns \texttt{FFC0}.  A fault never resumes what it interrupted
+--- the process is dead --- so the handler terminates it, and the OS
+selects the next task to run by writing \texttt{FFC0} itself, exactly
+as it would on any other return to a user task.
 
-A fault never resumes what it interrupted --- the process is dead.
-The bookkeeping does not know that.  Roughly fifteen E-cycles after it
-sees an \texttt{RTI}, the Pico restores the pushed task
-\emph{unconditionally}, so a handler that terminates the process and
-\texttt{RTI}s onward finds the task register forced back to the dead
-task shortly afterwards.  The delay is what makes this awkward: the
-write lands some cycles \emph{after} the \texttt{RTI} has executed, so
-setting the task register in the handler before the \texttt{RTI} does
-not help, and setting it immediately after is a race.
-
-The OS must therefore \texttt{RTI} back into itself, and sequence the
-cleanup and the eventual task switch around that restore rather than
-across it.  This is a real constraint on the handler's shape, not a
-detail --- plan the exit before writing the entry.
+Having the Pico restore the interrupted task automatically after an
+\texttt{RTI} was tried and rejected.  The Pico can only see the
+\texttt{RTI} after it has executed, so the restore lands some cycles
+later; a handler that had terminated the process would find the Task
+register forced back to the dead task, with no clean way to sequence
+around it.
 
 \subsection*{Hardware implementation}
 
 The DAT hardware lives on the \emph{RAM and DAT} sheet of the
-schematic.  A pair of ATF22V10 GALs (\texttt{U208} and \texttt{U209})
-decode the CPU's address, drive the DAT RAM's chip-enable, and
-produce the physical page number that feeds the SRAM bank.  A pair
+schematic.  A pair of ATF22V10 GALs (\texttt{U209} and \texttt{U208})
+decode the CPU's address, drive the DAT RAM's chip-enable, and turn
+the physical page number into the SRAM bank's chip selects.  A pair
 of 256$\,\times\,$4-bit SRAM chips (wired side-by-side to give
 256$\,\times\,$8 bits, i.e., 256 bytes) stores the DAT RAM at
 \texttt{FE00-FEFF}.  Three octal tri-state buffers provide the
-gating of the data bus and address bus to the DAT RAM.
+gating of the data bus and address bus to the DAT RAM, and a fourth,
+\texttt{U210}, supplies the fixed page described next.
 
-The fixed-page rule for Block~7 is baked into the GAL equations:
-when the top three CPU address bits are \texttt{111}, the physical-page
-output is forced to \texttt{FF} irrespective of what the DAT RAM
-byte at that slot happens to hold.  The unassigned-block detection
-is likewise handled in the GALs: when the DAT RAM byte reads
-\texttt{FF} and the block is \emph{not}~7, $\overline{\text{NMI}}$
-is asserted.
+\texttt{U209} splits the logical address space into regions:
+\texttt{MMU\_dat} for \texttt{0000-DFFF}, where the DAT RAM supplies
+the page; \texttt{MMU\_fixed} for \texttt{E000-FDFF}; the DAT RAM
+window \texttt{FE00-FEFF} (only while \texttt{Root} is asserted); and
+the I/O and Pico windows above it.
 
-\texttt{U208} produces two registered outputs from that condition,
-both clocked on the rising edge of~\texttt{Q}:
+The fixed-page rule for Block~7 is implemented by \texttt{U210}, a
+74HCT541 with every input tied high.  \texttt{MMU\_fixed} enables it,
+so for any access to \texttt{E000-FDFF} it drives physical-address
+lines \texttt{PA13-PA20} to \texttt{FF}, irrespective of what the DAT
+RAM byte at that slot holds; the DAT RAM itself is deselected in that
+range, so nothing contends with it.  \texttt{MMU\_fixed} also selects
+\texttt{CS\_RAM3} directly.
+
+The unassigned-block detection is in \texttt{U208}, as one
+combinational equation:
 
 \begin{center}
 \begin{tabular}{ll}
-\texttt{Fault.D} & \texttt{= MMU\_dat \& Last\_Block} \\
-\texttt{NMI.D}   & \texttt{= MMU\_dat \& Last\_Block \& !NMIBlock} \\
+\texttt{Fault} & \texttt{= MMU\_dat \& Last\_Block} \\
 \end{tabular}
 \end{center}
 
-\texttt{Fault} goes to the Pico and is the source of \texttt{FFCC}
-bit~0.  \texttt{NMI} drives a transistor that pulls
-$\overline{\text{NMI}}$ low, wire-ORed with the Pico's own
-$\overline{\text{NMI}}$ output, which is open-drain for exactly this
-reason.  \texttt{NMIBlock} is an input, driven from \texttt{FFCC}
-bit~7.
+where \texttt{Last\_Block} is true when the page number on
+\texttt{PA13-PA20} is \texttt{FF}.  \texttt{Fault} goes to the Pico.
+A PIO state machine samples it at Q-\emph{falling}, and its single
+\texttt{in pins} instruction captures \texttt{Fault}, the five TASK
+pins and \texttt{A13-A15} in the same instant, so the flag and the
+location always describe the same bus cycle.  Q-falling is late
+enough for the address to have propagated through \texttt{U209}, the
+DAT RAM and \texttt{U208}, and the 6809 holds \texttt{A0-A15} and
+R/$\overline{\text{W}}$ stable until roughly 20\,ns after E falls.
+The Pico then fills in \texttt{FFCC} and \texttt{FFCD} and raises
+$\overline{\text{NMI}}$ itself, unless \texttt{NMIBlock} is set.
 
-Because both are clocked on Q-rising, the Pico samples them at
-Q-\emph{falling}: the registered outputs have settled by then, and the
-6809 guarantees that \texttt{A0-A15}, R/$\overline{\text{W}}$,
-\texttt{BA} and \texttt{BS} are stable from before Q rises until
-roughly 20\,ns after E falls.  Q-falling therefore sits in the middle
-of a window in which the GAL's registered view and the live bus pins
-are both settled and both describe the same cycle.
+\texttt{NMIBlock} is enforced only by the Pico.  The
+\texttt{NMIBlock} pin is wired to \texttt{U208}, but no equation reads
+it, and \texttt{U208}'s \texttt{NMI} output is tied inactive
+(\texttt{NMI = 'b'0}).  \texttt{Q201} and \texttt{R201}, which would
+let \texttt{U208} pull $\overline{\text{NMI}}$ low directly, are not
+fitted.
 
-The two equations differ only in \texttt{NMIBlock}: every task,
-Task~0 included, is protected, and the only way to suppress the
-$\overline{\text{NMI}}$ is to ask for it.  Note what an unassigned
-access does to the memory system regardless of whether the NMI is
-delivered: \texttt{CS\_RAM3}'s first term requires
+Generating the fault NMI in \texttt{U208} itself, with \texttt{Fault}
+and \texttt{NMI} registered on Q-rising, was tried and rejected.  At
+2.5\,MHz and above, Q-rising comes before the DAT RAM has driven the
+page lines, and a just-deselected DAT RAM reads as page \texttt{FF},
+so the board raised false faults.  Sampling at Q-falling in the Pico
+avoids that.
+
+Every task, Task~0 included, is protected, and the only way to
+suppress the $\overline{\text{NMI}}$ is to ask for it.  Note what an
+unassigned access does to the memory system regardless of whether the
+NMI is delivered: \texttt{CS\_RAM3}'s first term requires
 \texttt{!Last\_Block} and so fails, \texttt{MMU\_fixed} is false, and
 the physical address lies above the ranges of
 \texttt{CS\_RAM0}--\texttt{CS\_RAM2}, so \emph{no RAM chip is selected
@@ -1002,13 +1015,24 @@ at all}.  The read returns a floating bus and the write goes nowhere.
 A masked fault is therefore a silently lost access, not a harmless
 one; \texttt{FFCC} bit~0 remains the only record it happened.
 
+All four RAM chip selects are also gated by a write window,
+\texttt{Write\_Window = R\_nW \# !Q}: a read selects its chip for the
+whole cycle, but a write selects it only once Q has fallen, in the
+last quarter of the cycle.  Relying on the write strobe alone
+(\texttt{WR = !R\_nW \& E}) was tried and rejected: it opens at E
+rising, but the translated address passes through \texttt{U209}, the
+DAT RAM and \texttt{U208} --- about 105\,ns worst case --- and at
+2.5\,MHz and above it has not settled by then, so writes could land
+at the wrong address.
+
 DAT RAM contents are indeterminate at power-up, so the kernel must
 populate Task~0 before doing anything that spans a block boundary.
 
 The DAT lookup itself completes within a single MC6809 bus cycle
-(0.33\,$\mu$s at 3\,MHz) and inserts no wait states: the address
-propagates through the GALs and the DAT RAM in less than the
-MC6809's memory-access window.
+(0.33\,$\mu$s at 3\,MHz) and inserts no wait states.  At the higher
+clock rates this depends on the two timing measures above: the fault
+sampled at Q-falling, and the write confined to the last quarter of
+the cycle.
 
 \subsection*{Further reading}
 
@@ -1017,14 +1041,18 @@ MC6809's memory-access window.
   \texttt{docs/pico-thing-schematic.pdf} --- the ``RAM and DAT''
   sheet contains the actual GAL and SRAM wiring described above.
 \item The CUPL sources for \texttt{U208} and \texttt{U209} under
-  \texttt{GAL/} --- the authoritative implementation of the DAT
-  policy (fixed Block~7, unassigned-\texttt{FF} NMI, Task-0-only
-  DAT RAM access, and the \texttt{Fault}/\texttt{NMIBlock} pair).
+  \texttt{GAL/} --- the authoritative implementation of the address
+  decode, the Task-0-only DAT RAM access, the \texttt{Fault}
+  detection and the RAM write window.
 \item The Pico firmware in \texttt{pico-thing-main} --- the
   \texttt{SYSTEM\_DAT\_FAULT} definitions in
-  \texttt{include/pico\_thing.h}, and the Q-rising sampler and
-  read-clear in \texttt{src/pico\_thing.cpp}, which implement
-  \texttt{FFCC} and \texttt{FFCD}.
+  \texttt{include/pico\_thing.h}, the \texttt{bus\_fault} PIO program
+  that samples \texttt{Fault} at Q-falling, and the read-clear and
+  NMI in \texttt{src/pico\_thing.cpp}, which implement \texttt{FFCC},
+  \texttt{FFCD} and \texttt{NMIBlock}.
+\item \texttt{DAT-FAULT-REVIEW.md} in \texttt{pico-thing-main} --- a
+  review of the fault path, firmware against hardware, and the
+  reasoning behind the current design.
 \item The MC6809E datasheet, section on interrupt processing, for
   the exact register-push order that an NMI causes.
 \item The Motorola/Tandy Color Computer~3 GIME chip is a
