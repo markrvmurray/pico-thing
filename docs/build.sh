@@ -12,8 +12,9 @@
 #   <name>-pcb-fab.pdf       Front-side fabrication view: Edge.Cuts,
 #                            F.Silkscreen, F.Courtyard, F.Fab (drill
 #                            marks appear via --drill-shape-opt default)
-#   <name>-bom.csv           Flat CSV BOM, grouped by Value+Footprint,
-#                            DNPs marked (not excluded)
+#   <name>-bom.csv           Flat CSV BOM with sourcing columns, grouped
+#                            by Value+Footprint+MPN, DNPs marked (not
+#                            excluded)
 #   <name>-bom-jlcpcb.csv    JLCPCB assembly BOM: SMD parts only (mount
 #                            type read from the board), DNPs and solder
 #                            jumpers excluded.  Omitted for a board with
@@ -50,6 +51,28 @@ command -v "$PYTHON" >/dev/null 2>&1 || {
 DOCS=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$DOCS/.." && pwd)
 
+# KiCad's bundled fontconfig has Homebrew's /opt/homebrew/etc/fonts baked
+# in as its config directory.  When the installed Homebrew fontconfig is
+# newer than KiCad's, its conf.d files use syntax KiCad's copy rejects,
+# and every kicad-cli call prints dozens of "Fontconfig warning" lines.
+# Give kicad-cli a private config holding just the macOS font directories
+# instead.  An FONTCONFIG_FILE already set in the environment wins.
+if [ -z "${FONTCONFIG_FILE:-}" ]; then
+    FONTCONFIG_FILE=$(mktemp "${TMPDIR:-/tmp}/kicad-fonts.XXXXXX")
+    trap 'rm -f "$FONTCONFIG_FILE"' EXIT
+    cat > "$FONTCONFIG_FILE" <<EOF
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <dir>/System/Library/Fonts</dir>
+  <dir>/Library/Fonts</dir>
+  <dir>$HOME/Library/Fonts</dir>
+  <cachedir>$HOME/Library/Caches/kicad-cli-fontconfig</cachedir>
+</fontconfig>
+EOF
+    export FONTCONFIG_FILE
+fi
+
 # Both boards are 4-layer with the same stack.
 LAYERS="F.Cu,In1.Cu,In2.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,F.Paste,B.Paste,Edge.Cuts"
 
@@ -75,9 +98,13 @@ LAYERS_FAB="Edge.Cuts,F.Silkscreen,F.Courtyard,F.Fab"
 # Columns follow JLCPCB's documented format (Comment, Designator,
 # Footprint, LCSC Part #).  Quantity/MPN/Manufacturer trail them as
 # ignored extras -- this project sources by MPN, so they are what makes
-# the part matching step reviewable by hand.  Nothing carries an LCSC
-# field yet, so that column exports blank: fill it in per part to get an
-# exact match instead of JLCPCB guessing from the description.
+# the part matching step reviewable by hand.  The LCSC column comes from
+# each symbol's LCSC field; a blank one leaves JLCPCB guessing from the
+# description.
+#
+# A symbol whose Assembly field is "Hand" is an SMD part JLCPCB cannot
+# source (U106: LCSC stocks no SOIC DS12885), so it is left off both
+# files and fitted by hand with the through-hole parts.
 export_jlcpcb_bom() {
     local sch="$1" pcb="$2" base="$3"
 
@@ -98,8 +125,8 @@ export_jlcpcb_bom() {
     # One row per symbol, ungrouped, so the join below is by reference.
     "$KICAD_CLI" sch export bom \
         --output "$tmp/flat.csv" \
-        --fields "Reference,Value,Footprint,MPN,Manufacturer,LCSC" \
-        --labels "Reference,Value,Footprint,MPN,Manufacturer,LCSC" \
+        --fields "Reference,Value,Footprint,MPN,Manufacturer,LCSC,Assembly" \
+        --labels "Reference,Value,Footprint,MPN,Manufacturer,LCSC,Assembly" \
         --group-by "" \
         --ref-range-delimiter "" \
         --exclude-dnp \
@@ -120,7 +147,7 @@ NOT_A_PART = re.compile(r'jumper|testpoint|fiducial|mounting|heatsink', re.I)
 # Not corrected automatically -- a wrong auto-rotation is worse than a
 # prompt to eyeball it, and the right offset depends on the footprint's
 # own pin-1 orientation.  See docs in the jlcpcb notes.
-ROT_SUSPECT = re.compile(r'SOT-23|SOT-223|SOIC|QFN|DFN|SMA|SMB|SMC', re.I)
+ROT_SUSPECT = re.compile(r'SOT-23|SOT-223|SOIC|SSOP|MSOP|QFN|DFN|SMA|SMB|SMC', re.I)
 
 placements = []
 with open(pos_path, newline='') as f:
@@ -140,11 +167,14 @@ def natural(ref):
 
 placements.sort(key=lambda r: natural(r['Ref']))
 
-groups, missing = collections.OrderedDict(), []
+groups, missing, by_hand = collections.OrderedDict(), [], []
 for row in placements:
     p = parts.get(row['Ref'])
     if p is None:                       # symbol is excluded from the BOM
         missing.append(row['Ref'])
+        continue
+    if p['Assembly'].strip().lower() == 'hand':
+        by_hand.append(row['Ref'])
         continue
     key = (p['Value'], p['Footprint'], p['MPN'], p['Manufacturer'], p['LCSC'])
     groups.setdefault(key, []).append(row['Ref'])
@@ -152,6 +182,8 @@ for row in placements:
 if missing:
     print('    warning: SMD footprints with no BOM entry: ' + ', '.join(missing),
           file=sys.stderr)
+if by_hand:
+    print('    hand-fitted SMD parts left off: ' + ', '.join(by_hand))
 
 if not groups:
     print('    no SMD components - not writing a JLCPCB BOM/CPL')
@@ -186,7 +218,7 @@ with open(out_cpl, 'w', newline='') as f:
                     '%.4fmm' % float(row['PosX']),
                     '%.4fmm' % float(row['PosY']),
                     row['Side'].capitalize(),
-                    '%g' % float(row['Rot'])])
+                    '%g' % (float(row['Rot']) % 360)])   # -90 -> 270
         if ROT_SUSPECT.search(row['Package']):
             suspect.append('%s (%s)' % (row['Ref'], row['Package']))
 
@@ -253,10 +285,14 @@ export_project() {
         --mode-single \
         "$pcb"
 
+    # MPN is part of the grouping so that a part with a blank MPN gets a
+    # row of its own instead of hiding inside a populated neighbour's.
     echo "==> $base: BOM CSV"
     "$KICAD_CLI" sch export bom \
         --output "$DOCS/${base}-bom.csv" \
-        --group-by "Value,Footprint" \
+        --fields 'Reference,Value,Footprint,${QUANTITY},MPN,Manufacturer,Farnell,CPC,RS,LCSC,${DNP}' \
+        --labels 'Refs,Value,Footprint,Qty,MPN,Manufacturer,Farnell,CPC,RS,LCSC,DNP' \
+        --group-by "Value,Footprint,MPN" \
         "$sch"
 
     export_jlcpcb_bom "$sch" "$pcb" "$base"
