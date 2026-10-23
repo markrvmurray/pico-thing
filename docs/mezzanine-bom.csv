@@ -1,4 +1,4 @@
-"Refs","Value","Footprint","Qty","DNP"
-"C101,C102","0µ1","Capacitor_THT:C_Disc_D3.4mm_W2.1mm_P2.50mm","2",""
-"J101","Conn_02x16_Counter_Clockwise","MarkM:PinHeader_2x16_P2.54mm_Vertical_AntiClockwise","1",""
-"U101,U102","AS6C4008-55PCN","Package_DIP:DIP-32_W15.24mm","2",""
+"Refs","Value","Footprint","Qty","MPN","Manufacturer","Farnell","CPC","RS","LCSC","DNP"
+"C101,C102","0µ1","Capacitor_THT:C_Disc_D3.4mm_W2.1mm_P2.50mm","2","K104K15X7RF5TL2","Vishay","2860097","","","",""
+"J101","Conn_02x16_Counter_Clockwise","MarkM:PinHeader_2x16_P2.54mm_Vertical_AntiClockwise","1","M52-5071645","Harwin","","","","",""
+"U101,U102","AS6C4008-55PCN","Package_DIP:DIP-32_W15.24mm","2","AS6C4008-55PCN","Alliance Memory","1562900","","","",""
