@@ -1,10 +1,13 @@
-# WinCUPL round-trips its sources and reports as CRLF.  Pin the line
-# endings so a checkout on any platform gets what CUPL expects and
-# `git diff` doesn't show noise on the first re-save.
+# CUPL sources and outputs are text.  The repository stores them with LF,
+# and a checkout gets the platform's native ending (LF on macOS, CRLF on
+# Windows for WinCUPL).  Whichever ending a CUPL run writes back, git
+# compares the normalised text, so a recompile with identical equations
+# shows no diff.  Forcing eol=crlf instead made every LF file on macOS
+# look modified.
 
-GAL/*.PLD text eol=crlf
-GAL/*.doc text eol=crlf
-GAL/*.jed text eol=crlf
+GAL/*.PLD text
+GAL/*.doc text
+GAL/*.jed text
 
 # CUPL's absolute-format simulation file is binary — never touch it.
 GAL/*.abs binary
