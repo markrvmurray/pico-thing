@@ -306,10 +306,14 @@ export_project() {
         --layers "$LAYERS" \
         "$pcb"
 
+    # Plated and non-plated holes go in separate files, so a fab that
+    # ignores KiCad's per-tool plating attributes cannot plate the
+    # mounting holes.
     "$KICAD_CLI" pcb export drill \
         --output "$tmp/" \
         --format excellon \
         --excellon-units mm \
+        --excellon-separate-th \
         --generate-map \
         "$pcb"
 
