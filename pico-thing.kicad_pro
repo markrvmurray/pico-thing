@@ -996,7 +996,7 @@
         "uuid": "215409df-a257-4cc0-9f14-08549787a6bf"
       }
     ],
-    "used_designators": "",
+    "used_designators": "C301-306,R301,J301-303,#PWR301-307,U301-302",
     "variants": []
   },
   "sheets": [
@@ -1007,6 +1007,10 @@
     [
       "28c6c8d2-0580-4eab-892c-2d505be9db04",
       "DAT RAM and System RAM"
+    ],
+    [
+      "c1ba4234-b1f0-41c5-b5ea-f86b3aaa909e",
+      "I-O Ports"
     ],
     [
       "49c7c052-6822-4880-8537-e7ba444e2933",

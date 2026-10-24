@@ -10705,6 +10705,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23206"
+			(at 105.41 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8f2aa7e9-b4dd-4c56-8db5-7b77211885ce")
 		)
@@ -10719,16 +10730,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C23206"
-			(at 105.41 147.32 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 220.98 90.17 0)
@@ -11129,7 +11131,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "14247bee-aa66-47c2-8cfd-662695acf751")
-		(property "Reference" "C604"
+		(property "Reference" "C601"
 			(at 203.708 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11226,7 +11228,7 @@
 		(instances
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "C604")
+					(reference "C601")
 					(unit 1)
 				)
 			)
@@ -11419,6 +11421,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C160389"
+			(at 107.95 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e795813a-32ba-44ff-83d7-c9bafc52311d")
 		)
@@ -11439,16 +11452,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C160389"
-			(at 107.95 49.53 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 191.77 92.71 270)
@@ -12206,6 +12210,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C24593"
+			(at 34.29 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "85141a42-dc08-49e1-b148-c94f47a2678d")
 		)
@@ -12229,16 +12244,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C24593"
-			(at 34.29 123.19 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "4xxx:4053")
 		(at 86.36 160.02 0)
@@ -12339,6 +12345,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C131090"
+			(at 86.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "2f7dcafd-97fc-459f-805c-cad0044e702e")
 		)
@@ -12395,16 +12412,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C131090"
-			(at 86.36 160.02 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 161.29 43.18 0)
@@ -12955,6 +12963,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1731141"
+			(at 266.7 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "7"
 			(uuid "4b751b84-eb3d-4198-86c1-c2718884c331")
 		)
@@ -12987,16 +13006,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C1731141"
-			(at 266.7 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Device:R_Small")
 		(at 105.41 144.78 90)
@@ -13097,6 +13107,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 105.41 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bc462cea-0306-4c6b-aa30-7d05d60c6fd9")
 		)
@@ -13111,16 +13132,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C23186"
-			(at 105.41 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "MarkM:Pimoroni_PGA2350")
 		(at 153.67 96.52 0)
@@ -14439,7 +14451,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6fc865ea-9b73-4ffa-9e7a-627a552031e8")
-		(property "Reference" "C605"
+		(property "Reference" "C602"
 			(at 211.328 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14536,7 +14548,7 @@
 		(instances
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "C605")
+					(reference "C602")
 					(unit 1)
 				)
 			)
@@ -14650,6 +14662,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1731141"
+			(at 266.7 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "55a9b033-bde2-42e5-8f36-8436a9be8b99")
 		)
@@ -14682,16 +14705,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C1731141"
-			(at 266.7 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Device:R_Small")
 		(at 105.41 152.4 90)
@@ -14792,6 +14806,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 105.41 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4c6a219a-d68a-4098-af51-94a5dfdc1e3f")
 		)
@@ -14806,16 +14831,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C23186"
-			(at 105.41 152.4 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 179.07 57.15 0)
@@ -15422,6 +15438,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23206"
+			(at 105.41 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eca8f89d-c318-42c8-a2bc-9bfb4d82b269")
 		)
@@ -15436,16 +15463,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C23206"
-			(at 105.41 154.94 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
 		(at 92.71 77.47 0)
@@ -15728,7 +15746,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9f21ea07-f3a7-4d63-8f80-7d7c6d7222eb")
-		(property "Reference" "C602"
+		(property "Reference" "C605"
 			(at 235.712 144.018 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15825,7 +15843,7 @@
 		(instances
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "C602")
+					(reference "C605")
 					(unit 1)
 				)
 			)
@@ -16556,6 +16574,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C160389"
+			(at 173.99 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cb76ff14-df10-4b83-b34e-bc05dbbed9a0")
 		)
@@ -16576,16 +16605,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C160389"
-			(at 173.99 40.64 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 30.48 92.71 0)
@@ -17584,6 +17604,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 48.26 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f1ee5e3f-26f4-45dd-93b3-0b152dc34122")
 		)
@@ -17598,16 +17629,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C25804"
-			(at 48.26 113.03 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 229.87 90.17 0)
@@ -18056,7 +18078,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ea4c752a-67c0-4f26-8085-20715123a97d")
-		(property "Reference" "C601"
+		(property "Reference" "C604"
 			(at 224.028 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18153,7 +18175,7 @@
 		(instances
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/c4ca67c6-76e5-421a-bbcd-f847c7b14e69"
-					(reference "C601")
+					(reference "C604")
 					(unit 1)
 				)
 			)
