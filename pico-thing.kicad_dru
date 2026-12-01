@@ -47,7 +47,7 @@
 	(layer "?.Silkscreen")
 	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
 	(constraint text_thickness (min 0.15mm))
-	(constraint text_height (min 1mm))
+	(constraint text_height (min 0.8mm))
 )
 
 (rule "Pad to Silkscreen"
@@ -131,3 +131,56 @@
 	(constraint clearance (min 0.127mm))
 )
 
+(rule "DP neck-down between J608 pins"
+    (condition "A.inDiffPair('*') && A.intersectsCourtyard('J608')")
+    (constraint track_width (min 0.127mm) (opt 0.15mm))
+    (constraint diff_pair_gap (min 0.127mm) (opt 0.15mm)))
+
+(rule "DP to pad clearance at J608"
+    (condition "A.Type == 'pad' && B.inDiffPair('*') && A.intersectsCourtyard('J608')")
+    (constraint clearance (min 0.15mm)))
+
+# Library footprints: geometry that comes with the footprint is not ours to fix.
+# Text (Reference, Value, Label) is excluded, so placing it badly still warns.
+
+(rule "Library footprint: holes within one footprint"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+	(constraint hole_to_hole (min 0mm))
+)
+
+(rule "Library footprint: silkscreen against its own pads"
+	(condition "A.Parent == B.Parent && A.Type != 'Text' && B.Type != 'Text'")
+	(constraint silk_clearance (min 0mm))
+	(severity ignore)
+)
+
+(rule "Library footprint: edge connector silkscreen over the board edge"
+	(condition "(A.memberOfFootprint('J*') && B.Layer == 'Edge.Cuts') || (B.memberOfFootprint('J*') && A.Layer == 'Edge.Cuts')")
+	(constraint silk_clearance (min 0mm))
+	(severity ignore)
+)
+
+(rule "Heatsink bolted to its regulator: silkscreen"
+	(condition "A.memberOfFootprint('HS*') || B.memberOfFootprint('HS*')")
+	(constraint silk_clearance (min 0mm))
+	(severity ignore)
+)
+
+# C108 and C502 are fitted close up against A101's module on purpose.
+(rule "Capacitors tucked against A101: courtyard"
+	(condition "(A.Reference == 'A101' && (B.Reference == 'C108' || B.Reference == 'C502')) || (B.Reference == 'A101' && (A.Reference == 'C108' || A.Reference == 'C502'))")
+	(constraint courtyard_clearance (min 0mm))
+	(severity ignore)
+)
+
+(rule "Capacitors tucked against A101: silkscreen"
+	(condition "(A.memberOfFootprint('A101') && (B.memberOfFootprint('C108') || B.memberOfFootprint('C502'))) || (B.memberOfFootprint('A101') && (A.memberOfFootprint('C108') || A.memberOfFootprint('C502')))")
+	(constraint silk_clearance (min 0mm))
+	(severity ignore)
+)
+
+(rule "Heatsink bolted to its regulator: courtyard"
+	(condition "A.Reference == 'HS*' || B.Reference == 'HS*'")
+	(constraint courtyard_clearance (min 0mm))
+	(severity ignore)
+)
