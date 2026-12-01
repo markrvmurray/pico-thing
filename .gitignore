@@ -27,6 +27,10 @@ _autosave*
 *.lck
 *.zip
 
+# Freerouting exchange files (Specctra DSN export, session import)
+*.dsn
+*.ses
+
 # Exceptions: keep the rendered / generated artefacts under docs/
 # alongside their sources so the design is reviewable straight from
 # the repo without any toolchain installed.  Matches at any depth.
