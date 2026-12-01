@@ -943,6 +943,108 @@ later; a handler that had terminated the process would find the Task
 register forced back to the dead task, with no clean way to sequence
 around it.
 
+\subsection*{Operating-system handling}
+
+The registers above settle what the hardware can tell a handler.  This
+section is about the policy an OS builds on them.  The NitrOS-9 port
+to the Pico-Thing is the worked example; nothing here is NitrOS-9
+specific except where it says so.
+
+\subsubsection*{The handler}
+
+\begin{enumerate}
+\item Read \texttt{FFCC}.  If \emph{Fault} (bit~0) is clear, the NMI
+  came from the timer or the vector watchpoint, so pass it on.  There
+  is no matching ``fired'' bit for those two, so they can only be told
+  apart by elimination.  The read clears \emph{Fault} and
+  R/$\overline{\text{W}}$, so keep the byte.
+\item Read \texttt{FFCD}.  Bits~3-7 name the faulting task as the DAT
+  hardware saw it.  That is normally the current process's task, but
+  check: the record is the evidence, not the OS's idea of who was
+  running.
+\item Condemn the process that owns that task, and do \emph{not}
+  \texttt{RTI} back into it.  Its instruction has already run on
+  garbage.
+\item Write zero to \texttt{FFCC} to re-arm, once the record has been
+  used.
+\item Return through the scheduler, which writes \texttt{FFC0} for
+  whichever task runs next.
+\end{enumerate}
+
+A reset leaves \emph{NMIBlock} clear and both registers zero, so
+faults are live from the first instruction.  An OS must therefore have
+its NMI vector pointing at a working handler before it runs anything
+that could touch an unassigned block.
+
+On NitrOS-9 the teardown already exists, because \verb|^C| uses it: set
+the process's pending signal to \texttt{S\$Kill} (which cannot be
+intercepted) and mark it \texttt{Condem}; the reaper then forces it
+through \texttt{F\$Exit}, which frees its pages, closes its paths,
+unlinks its modules and wakes its parent.  The handler only identifies,
+condemns and re-arms.  Today NitrOS-9 does none of this: its NMI
+vector (\texttt{D.XNMI}) still points at the crash handler, so any
+fault stops the system.
+
+\subsubsection*{The mask}
+
+A kernel legitimately reaches into blocks that are unassigned in the
+task that happens to be mapped.  NitrOS-9's \texttt{F\$Move}, for
+instance, maps another task's pages into two of the current task's
+slots, and \texttt{F\$LDABX} borrows slot~0.  Those accesses must not
+kill anything, so the kernel sets \emph{NMIBlock} around them and
+clears it only when real user code runs.
+
+\begin{itemize}
+\item \textbf{Masking costs evidence.}  A masked fault is not recorded
+  at all, so a kernel bug inside a masked region turns into a silent
+  bad read or lost write.  Keep the masked regions small.
+\item \textbf{Unmasking re-arms.}  Writing zero to \texttt{FFCC} both
+  lowers the mask and discards any latched fault.  That is safe only if
+  no fault can be waiting at that moment, which holds because the
+  fault NMI is taken at once, but a handler should check it.
+\item \textbf{Task~0 is not a substitute.}  Task~0 is the system's
+  \emph{map}, but the kernel runs in system \emph{state} with a user
+  task mapped during exactly those cross-map operations, and the
+  hardware protects Task~0 too.  Keying the mask on the task number
+  misses the cases that matter.  For the same reason NitrOS-9 cannot
+  use \texttt{D.TINIT}: on the Pico-Thing it holds the process's task
+  number even in system state.
+\item \textbf{Gate the mask on CPU state.}  Set it on at every
+  exception entry (SWI, SWI2, SWI3, IRQ, FIRQ and NMI), clear it only
+  on the return to user state, and leave it on for a return to system
+  state.  NitrOS-9's return path already forks this way.
+\item \textbf{A nesting counter does not work.}  OS-9's control flow is
+  not a balanced stack of entries and returns: the scheduler switches
+  to another process's stack and returns into it, processes block in
+  the middle of a system call and resume much later, and signal
+  delivery and \texttt{F\$Exit} add and remove frames unevenly.  A
+  global depth count drifts across context switches, and resuming a
+  process that was blocked in the kernel would drop the mask while
+  system code is running.
+\item \textbf{Keep the state per process.}  Whether a process is in
+  system state is a property of that process.  Keep it in the process
+  descriptor and load it on every context switch, so a resumed process
+  always gets its own correct mask.
+\end{itemize}
+
+Until the mask is proven on hardware, NitrOS-9 keeps its per-site
+guards in \texttt{fmove.asm}, \texttt{fld.asm} and \texttt{fldabx.asm},
+which refuse to map the kernel's own page into a remappable slot.
+Removing them belongs in a separate change, so that a mask bug cannot
+pass for a mapping bug.
+
+\subsubsection*{Still to do}
+
+\begin{itemize}
+\item The handler and the per-process mask in NitrOS-9.
+\item A ``fired'' bit for the vector watchpoint, so that every NMI
+  source can be identified directly rather than by elimination
+  (firmware).
+\item A model of \texttt{FFCC}, \texttt{FFCD}, \emph{NMIBlock} and the
+  switch to Task~0 in the \texttt{usim09pt} emulator, so the handler
+  can be developed without the board.
+\end{itemize}
+
 \subsection*{Hardware implementation}
 
 The DAT hardware lives on the \emph{RAM and DAT} sheet of the
@@ -1013,7 +1115,8 @@ the physical address lies above the ranges of
 \texttt{CS\_RAM0}--\texttt{CS\_RAM2}, so \emph{no RAM chip is selected
 at all}.  The read returns a floating bus and the write goes nowhere.
 A masked fault is therefore a silently lost access, not a harmless
-one; \texttt{FFCC} bit~0 remains the only record it happened.
+one, and it leaves no record: while \emph{NMIBlock} is set the Pico
+touches neither \texttt{FFCC} nor \texttt{FFCD}.
 
 All four RAM chip selects are also gated by a write window,
 \texttt{Write\_Window = R\_nW \# !Q}: a read selects its chip for the
