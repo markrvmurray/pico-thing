@@ -8,30 +8,26 @@ intelligent bus peripherals, a 1–2 MB banked-RAM DAT/MMU, a
 The board is entirely through-hole where it matters — old-school
 sockets, hand-solderable, KiCad 10 project.
 
-> **Pre-release — v2.0 work-in-progress.** This snapshot has not been
-> fabricated end-to-end. Individual blocks are at different maturity
-> levels, and several are *known to be untested on real hardware*:
-> the real-time clock, the LCD interface, the revised v2.0 power
-> arrangement (external +VDC input + MIC29501 5 V rail switched by
-> A101), the external USB-A input, the EMC ferrites, and the
-> top-level sheet reorganisation are all fresh since the last spun
-> board. Look for `(untested)` markers on the sections below.
+> **Pre-release — v3 work-in-progress.** This snapshot has not been
+> fabricated. Individual blocks are at different maturity levels;
+> look for `(untested)` markers on the sections below.
 >
-> The last hardware that was actually fabricated and *partially*
-> tested lives on the [`RELEASE_1.0`](#branches) branch — read its
-> notes before assuming any v2.0 change is known-good. Bring-up and
-> OS-port work is being done against the [`usim`](#simulator)
-> simulator in parallel.
+> Earlier board lines live on the [`RELEASE_1` and `RELEASE_2`](#branches)
+> branches — read their notes before assuming any v3 change is
+> known-good. Bring-up and OS-port work is being done against the
+> [`usim`](#simulator) simulator in parallel.
 
 ## Repository layout
 
 | Path                         | What's in it                                     |
 | ---------------------------- | ------------------------------------------------ |
 | `pico-thing.kicad_pro`       | KiCad project (schematic, PCB, netlists)         |
-| `pico-thing.kicad_sch`       | Top-level sheet — CPU, glue, power               |
+| `pico-thing.kicad_sch`       | Top-level sheet — CPU, A101, glue                |
+| `Primary_Power.kicad_sch`    | +VDC input, the 5 V regulators, power switching  |
 | `RAM_and_DAT.kicad_sch`      | Main RAM bank + DAT/MMU logic (two 22V10s)       |
+| `IOPorts.kicad_sch`          | 65C22 VIA, real-time clock, LCD socket           |
 | `ATA_IDE.kicad_sch`          | PATA hard-disk interface                         |
-| `Video.kicad_sch`            | HDMI connector + companion PGA2350               |
+| `Video.kicad_sch`            | HDMI connector, companion PGA2350, USB hub       |
 | `mezzanine/`                 | Sub-project: 1 MB RAM daughterboard              |
 | `GAL/`                       | `.PLD` sources, `.jed` fuse maps and `.doc` compile reports for the five GALs (four 22V10 + one 16V8)       |
 | `docs/`                      | PDFs, Gerbers, assembly drawings (see below)     |
@@ -39,18 +35,17 @@ sockets, hand-solderable, KiCad 10 project.
 
 ## Branches
 
-- **`main`** — work-in-progress **v2.0**. Substantial rework:
-  video subsystem redesigned around the PGA2350 (firmware moved
-  to [`../pico-thing-video`](../pico-thing-video)), power section
-  redone with an external +VDC input and a MIC29501 5 V linear rail,
-  ATA/HD terminal block moved onto the ATA sheet, ferrite beads
-  added to the peripheral supplies, DAT/MMU control split across
-  two GALs on the RAM_and_DAT sheet, and generous new test points
-  wired up for bring-up and scope work.
-- **`RELEASE_1.0`** — the last hardware that has actually been
-  spun and *partially* tested. Contains my working notes on what
-  needs to be fixed, what needs to be re-tested, and the migration
-  path to v2.0. Read this branch before touching a v1.0 board.
+- **`main`** — work-in-progress **v3**.
+- **`RELEASE_2`** — the v2.0 board line (tag `RELEASE_2.0`). Items
+  that look incomplete or wrong there may be deliberate: they
+  record repair bodges on the built boards.
+- **`RELEASE_1`** — the v1.0 board line (tags `RELEASE_1.0`,
+  `RELEASE_1.0_PCB`), spun and *partially* tested. Contains working
+  notes on what needed fixing and re-testing. Read it before
+  touching a v1.0 board.
+
+The release branches are parallel board lines and are never merged
+back into `main`; fixes are carried across selectively.
 
 ## Design highlights
 
@@ -77,6 +72,34 @@ sockets, hand-solderable, KiCad 10 project.
   presents a `$FF10`-page register window so the 6809 can
   eventually drive text/graphics from software. Firmware lives in
   the sibling repo [`../pico-thing-video`](../pico-thing-video).
+
+### Video USB: client or host
+
+A601's USB port plays one of two roles, chosen by firmware through
+its `Role` output (GPIO8):
+
+- **Client** (`Role` low) — the USB-C receptacle **J601** is the
+  way in for programming and debugging the video Pico from a host
+  computer. The analogue switch **U603** puts 5.1 kΩ pull-downs on
+  J601's CC pins, so the far end sees a USB device and supplies
+  VBUS. The hub and its ports are unpowered.
+- **Host** (`Role` high, partially tested) — A601 is the host for a keyboard and
+  mouse, which plug into the stacked USB-A receptacles **J608**
+  through the **CH334F** hub (**U604**). `Role` turns on the
+  current-limited power switches **U601** and **U602** in series,
+  which feed +5V through to the hub and both USB-A ports as
+  `+Vbus`. U603 swaps J601's CC pins to 56 kΩ pull-ups instead.
+
+A601's D+/D− go to both J601 and the hub's upstream port, with no
+switch between them; in client mode the hub is simply left
+unpowered. Either power switch pulls `~PowerFault` (GPIO7) low on an
+over-current. `+5Video` is taken from J601's VBUS or the board's
++5V, whichever is higher, through the dual Schottky **D601**.
+
+Client mode through J601 is tested on real hardware. Host mode is
+partially tested: A601 has driven an external hub built on the same
+CH334F to the same circuit as U604. The on-board hub, the power
+switches and J608 are untested.
 
 ### DAT RAM architecture
 
@@ -124,11 +147,18 @@ canonical ATA, with the DEV bit selecting master/slave inside the
 firmware). An absent drive slot reads status = `$00`.
 
 Hard-drive power is a Metz-Connect terminal block (J402) on the
-ATA sheet, filtered through an axial ferrite bead (FB401) from the
-main +5 V rail, with a hardware `~Reset_HD` line driven by the
-board's power-on-reset supervisor.
+ATA sheet, fed from the main +5 V rail through a 47 µH inductor
+(L401), with a hardware `~Reset_HD` line driven by the board's
+power-on-reset supervisor (U405, TL7705B).
 
-### Real-time clock (untested)
+### I/O ports (untested)
+
+**U301** is a 65C22 VIA clocked from E. Port A with CA1/CA2 comes
+out on the 2×12 header **J301**, and port B with CB1/CB2 on
+**J302**; every signal pin has a ground beside it, and each header
+also carries +5 V. **Untested on real hardware.**
+
+### Real-time clock
 
 **U302** is a Maxim/Dallas **DS12885** — an ISA-era RTC + CMOS RAM
 part with an external battery-backup pin. **J304** is a 2-pin
@@ -136,63 +166,69 @@ header for the backup battery (a CR2032 holder off-board is the
 expected fit); the RTC keeps time and preserves its scratchpad
 RAM across full board power-down. The `~Reset_HD` line from the
 power-on-reset supervisor makes sure the RTC comes up cleanly
-after each cold start. **This block has not been tested on real
-hardware yet.**
+after each cold start. Shorting **J303** (`RAM_ERASE`) pulls the
+RTC's `~RCLR` low, which clears its battery-backed RAM.
 
 ### LCD interface (untested)
 
-**J110** is a 1×16 pin socket carrying the classic HD44780-style
-parallel LCD signal set (DB0..DB7, RS, R/W, E, backlight and
-contrast, ground and +5 V). Any 16-pin HD44780-compatible module
-— 16×2, 20×4 and friends — should drop straight in. **RV101** is
-a small vertical trim pot for the contrast pin (marked DNP in
-the BOM; solder one on only if your chosen module needs it).
-**Untested on real hardware.**
+**J305** is a 1×16 pin socket carrying the classic HD44780-style
+parallel LCD signal set, wired straight onto the 6809 bus: D0..D7,
+A0 as RS, R/W̄, `CS_LCD` as E, backlight and contrast, ground and
++5 V. Any 16-pin HD44780-compatible module — 16×2, 20×4 and
+friends — should drop straight in. **RV301** is a small vertical
+trim pot for the contrast pin; it is left out of the BOM, so solder
+one on only if your chosen module needs it. **Untested on real
+hardware.**
 
-### Power (v2.0)
+### Power
 
-- **+VDC** — external DC input via a barrel jack; nominally 7.5–12 V.
-- **+5V (main)** — the big logic rail, is generated by a heatsunk
-  **MIC29501-5.0** low-dropout linear regulator (**U104**). This rail is
-  **switched under A101's control** — A101 owns the enable pin, so
-  firmware on the CPU-side Pico decides when to bring the 6809
-  side of the board up (or drop it, e.g. for a controlled reset or
-  a fault response). This also powers all of the non-A101 peripherals.
-- **+5VP** — auxiliary/peripheral 5 V rail from a
-  **MIC29150WT** (U104) in a heatsunk TO-220-5 package.
-  A101 itself runs off this rail so it stays alive across
-  a switch-off.
-- **+3.3V** — local rail on each PGA2350, generated by the Pico
-  modules themselves.
-- Downstream peripheral supplies (Video +5V, ATA +5V) are
-  individually ferrite-bead filtered from the +5V rails.
-- A 5V-sense divider into an ADC on A101 lets the firmware notice
-  when a rail is sagging and take defensive action.
+- **+VDC** — external DC input via a barrel jack (J501) or a
+  terminal block (J502); nominally 7.5–12 V.
+- **+5V (main)** — the big logic rail, generated by a heatsunk
+  **MIC29501-5.0** low-dropout linear regulator (**U502**, TO-220-5).
+  This rail is **switched under A101's control**: A101's `POWER`
+  line drives the regulator's enable through Q502/Q503, so firmware
+  on the CPU-side Pico decides when to bring the 6809 side of the
+  board up (or drop it, e.g. for a controlled reset or a fault
+  response). It also powers all of the non-A101 peripherals.
+- **+5VP** — auxiliary 5 V rail from a **MIC29150-5.0** (**U501**,
+  TO-220-3). A101 itself runs off this rail so it stays alive
+  across a switch-off.
+- **+3.3V** — generated by A101's own regulator, which can source
+  a little current for the rest of the board. That is passed
+  through a ferrite bead (**FB501**) and decoupled on the far side
+  to give **+3.3VP**, so the long board-wide 3.3 V tracks neither
+  radiate nor feed noise back into A101's RP2350B.
+- The hard-drive supply is filtered from +5V by an inductor (see
+  [PATA IDE interface](#pata-ide-interface)).
 
 ### Test points
 
-v2.0 adds a generous set of test points across the board:
-`TP603`/`TP604` (video RD/WR), `TP605`/`TP606` (video GND
-returns), `TP116` (+3.3 V local), `TP117` (E clock), and the usual
-GND loops. If you have a scope, you can reach anything interesting
+There is a generous set of test points across the board, for
+example `TP603`/`TP604` (video RD/WR), `TP605`/`TP606` (video GND
+returns), `TP116` (+3.3 V local), and the usual GND loops such as
+`TP117`. If you have a scope, you can reach anything interesting
 without prodding a DIP leg.
 
 ### Assembly notes
 
-The board is deliberately through-hole and hand-solderable
-*almost* everywhere — sockets, DIPs, axial resistors, radial
-capacitors, IDC headers. The two SMD pockets to be aware of are
-both in the video area, and both are **on the top of the board**.
+The logic is through-hole and socketed — DIPs, TO-92s, TO-220
+regulators, IDC headers, and the HDMI receptacle (J605, TE
+2007435-3). The SMD parts, all on the top of the board, are the
+ones that only come that way:
 
-- The **HDMI receptacle** (J605, Molex 208658-1001) has a fine
-  pin pitch and shielded body — you want a fine tip, flux, and
-  patience. Solder-paste + hot air is easier than iron work here.
-- The **CAT16-271J4LF** HDMI data-line series-terminator arrays
-  (RN601, RN602) are 4×1206 SMD parts. These are the "data
-  resistors" for the differential pairs; the footprint is the
-  hand-solder variant, but they're still small.
+- the USB hub (U604, CH334F, QFN-24) and its 12 MHz crystal
+  (Y601), the USB power switches (U601, U602) and the video-side
+  analogue switch (U603);
+- the 74LVC1G139 decoder (U101) and the DS12885 RTC (U302, SOIC);
+- the HDMI series-terminator arrays (RN601, RN602, CAT16-271J4LF);
+- the JST-SH debug/UART connectors (J101, J105, J603, J606);
+- the passives that sit around those parts.
 
-Everything else can be built with a plain iron.
+The SMD set is meant for JLCPCB assembly (see
+[`docs/build.sh`](docs/build.sh)), apart from U302, which LCSC
+does not stock and which is fitted by hand with the through-hole
+parts.
 
 ## Documentation
 
@@ -216,7 +252,8 @@ Main board:
 - [`docs/pico-thing-pcb-front.pdf`](docs/pico-thing-pcb-front.pdf) — composite front view (copper + silk + mask + paste + adhesive, drill markers)
 - [`docs/pico-thing-pcb-back.pdf`](docs/pico-thing-pcb-back.pdf) — composite back view, mirrored so `B.Silkscreen` reads right way round
 - [`docs/pico-thing-pcb-fab.pdf`](docs/pico-thing-pcb-fab.pdf) — front fabrication view (Edge.Cuts, F.Silkscreen, F.Courtyard, F.Fab)
-- [`docs/pico-thing-bom.csv`](docs/pico-thing-bom.csv) — flat CSV BOM, grouped by Value+Footprint, DNPs marked
+- [`docs/pico-thing-bom.csv`](docs/pico-thing-bom.csv) — flat CSV BOM with sourcing columns, grouped by Value+Footprint+MPN, DNPs marked
+- [`docs/pico-thing-bom-jlcpcb.csv`](docs/pico-thing-bom-jlcpcb.csv) and [`docs/pico-thing-cpl-jlcpcb.csv`](docs/pico-thing-cpl-jlcpcb.csv) — JLCPCB assembly BOM and placement file: SMD parts only, without DNPs, solder jumpers, or parts whose Assembly field is "Hand"
 - [`docs/pico-thing-gerbers.zip`](docs/pico-thing-gerbers.zip) — Gerbers + Excellon drill files + drill map — hand this to your fab
 
 [Mezzanine daughterboard](mezzanine/) — same set with the
