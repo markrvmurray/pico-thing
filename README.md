@@ -130,11 +130,11 @@ board's power-on-reset supervisor.
 
 ### Real-time clock (untested)
 
-**U106** is a Maxim/Dallas **DS12885** — an ISA-era RTC + CMOS RAM
-part with an external battery-backup pin. **J108** is a 2-pin
+**U302** is a Maxim/Dallas **DS12885** — an ISA-era RTC + CMOS RAM
+part with an external battery-backup pin. **J304** is a 2-pin
 header for the backup battery (a CR2032 holder off-board is the
 expected fit); the RTC keeps time and preserves its scratchpad
-RAM across full board power-down. A `~Reset_RTC` from the
+RAM across full board power-down. The `~Reset_HD` line from the
 power-on-reset supervisor makes sure the RTC comes up cleanly
 after each cold start. **This block has not been tested on real
 hardware yet.**

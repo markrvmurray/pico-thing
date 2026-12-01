@@ -103,7 +103,7 @@ LAYERS_FAB="Edge.Cuts,F.Silkscreen,F.Courtyard,F.Fab"
 # description.
 #
 # A symbol whose Assembly field is "Hand" is an SMD part JLCPCB cannot
-# source (U106: LCSC stocks no SOIC DS12885), so it is left off both
+# source (U302: LCSC stocks no SOIC DS12885), so it is left off both
 # files and fitted by hand with the through-hole parts.
 export_jlcpcb_bom() {
     local sch="$1" pcb="$2" base="$3"
