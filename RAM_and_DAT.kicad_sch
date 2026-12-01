@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-08-10")
+		(date "2026-11-20")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -1907,7 +1907,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1957,7 +1957,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -15581,7 +15581,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D3.80mm_Drill2.0mm"
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
 			(at 152.4 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -15604,6 +15604,17 @@
 			)
 		)
 		(property "Description" "test point"
+			(at 147.32 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Label" "GND"
 			(at 147.32 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -19684,7 +19695,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D3.80mm_Drill2.0mm"
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
 			(at 144.78 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -19707,6 +19718,17 @@
 			)
 		)
 		(property "Description" "test point"
+			(at 139.7 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Label" "GND"
 			(at 139.7 229.87 0)
 			(hide yes)
 			(show_name no)

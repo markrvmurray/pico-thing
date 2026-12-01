@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-08-10")
+		(date "2026-11-20")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -1838,7 +1838,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1888,7 +1888,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -5257,33 +5257,13 @@
 	)
 	(text "Hard disk activity"
 		(exclude_from_sim no)
-		(at 104.648 145.796 0)
+		(at 156.21 181.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 		(uuid "c2c6f659-1782-43ce-99ed-7e500a924124")
-	)
-	(text_box "The v2 board specifies a generic inductor, with no capacitors. The below needs to be built in the footprint available."
-		(exclude_from_sim no)
-		(at 82.55 157.0624 0)
-		(size 44.45 8.0376)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "30b9050e-192d-4d59-910c-1a5578362ee5")
 	)
 	(junction
 		(at 41.91 38.1)
@@ -13214,7 +13194,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D3.80mm_Drill2.0mm"
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
 			(at 166.37 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -13237,6 +13217,17 @@
 			)
 		)
 		(property "Description" "test point"
+			(at 161.29 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Label" "GND"
 			(at 161.29 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -14060,7 +14051,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D3.80mm_Drill2.0mm"
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
 			(at 158.75 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -14083,6 +14074,17 @@
 			)
 		)
 		(property "Description" "test point"
+			(at 153.67 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Label" "GND"
 			(at 153.67 85.09 0)
 			(hide yes)
 			(show_name no)
