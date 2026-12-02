@@ -10442,7 +10442,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/45228/krseries.pdf"
+		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V"
 			(at 41.91 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10464,7 +10464,7 @@
 				)
 			)
 		)
-		(property "Farnell" "2860097"
+		(property "Farnell" "3019949"
 			(at 5.08 -7.62 0)
 			(hide yes)
 			(show_name no)
@@ -10475,7 +10475,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Vishay"
+		(property "Manufacturer" "Yageo"
 			(at 5.08 -7.62 0)
 			(hide yes)
 			(show_name no)
@@ -10486,7 +10486,7 @@
 				)
 			)
 		)
-		(property "MPN" "K104K15X7RF5TL2"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 5.08 -7.62 0)
 			(hide yes)
 			(show_name no)
@@ -10511,5 +10511,14 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C49678"
+			(at 41.91 172.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 )
