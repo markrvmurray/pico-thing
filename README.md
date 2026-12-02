@@ -76,23 +76,24 @@ back into `main`; fixes are carried across selectively.
 ### Video USB: client or host
 
 A601's USB port plays one of two roles, chosen by firmware through
-its `Role` output (GPIO8):
+its `Role` output (GPIO8). A601's D+/D− go through **U603**, an
+MSUSB30 high-speed USB 2.0 DPDT analogue switch, to one port or the
+other; `Role` drives its select input, and its output enable is tied
+active.
 
-- **Client** (`Role` low) — the USB-C receptacle **J601** is the
-  way in for programming and debugging the video Pico from a host
-  computer. The analogue switch **U603** puts 5.1 kΩ pull-downs on
-  J601's CC pins, so the far end sees a USB device and supplies
-  VBUS. The hub and its ports are unpowered.
-- **Host** (`Role` high, partially tested) — A601 is the host for a keyboard and
-  mouse, which plug into the stacked USB-A receptacles **J608**
-  through the **CH334F** hub (**U604**). `Role` turns on the
-  current-limited power switches **U601** and **U602** in series,
-  which feed +5V through to the hub and both USB-A ports as
-  `+Vbus`. U603 swaps J601's CC pins to 56 kΩ pull-ups instead.
+- **Client** (`Role` low) — U603 connects A601 to the USB-C
+  receptacle **J601**, the way in for programming and debugging the
+  video Pico from a host computer. J601's CC pins have fixed 5.1 kΩ
+  pull-downs, so the far end sees a USB device and supplies VBUS.
+  The hub and its ports are unpowered and switched off the bus.
+- **Host** (`Role` high, partially tested) — U603 connects A601 to
+  the upstream port of the **CH334F** hub (**U604**), which serves
+  a keyboard and mouse on the stacked USB-A receptacles **J608**.
+  `Role` turns on the current-limited power switches **U601** and
+  **U602** in series, which feed +5V through to the hub and both
+  USB-A ports as `+Vbus`. J601 is disconnected from the data lines.
 
-A601's D+/D− go to both J601 and the hub's upstream port, with no
-switch between them; in client mode the hub is simply left
-unpowered. Either power switch pulls `~PowerFault` (GPIO7) low on an
+Either power switch pulls `~PowerFault` (GPIO7) low on an
 over-current. `+5Video` is taken from J601's VBUS or the board's
 +5V, whichever is higher, through the dual Schottky **D601**.
 
@@ -218,8 +219,8 @@ regulators, IDC headers, and the HDMI receptacle (J605, TE
 ones that only come that way:
 
 - the USB hub (U604, CH334F, QFN-24) and its 12 MHz crystal
-  (Y601), the USB power switches (U601, U602) and the video-side
-  analogue switch (U603);
+  (Y601), the USB power switches (U601, U602) and the USB data
+  switch (U603, MSUSB30, MSOP-10);
 - the 74LVC1G139 decoder (U101) and the DS12885 RTC (U302, SOIC);
 - the HDMI series-terminator arrays (RN601, RN602, CAT16-271J4LF);
 - the JST-SH debug/UART connectors (J101, J105, J603, J606);
