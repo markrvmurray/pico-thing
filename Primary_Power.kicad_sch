@@ -4987,6 +4987,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 49.53) (xy 252.73 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "217f22c0-510e-448a-8da5-d6d5f87713ae")
+	)
+	(wire
+		(pts
 			(xy 80.01 39.37) (xy 82.55 39.37)
 		)
 		(stroke
@@ -5924,6 +5934,16 @@
 			(type default)
 		)
 		(uuid "e0fcdd32-3bd3-4c30-ada7-1f41453aeff1")
+	)
+	(wire
+		(pts
+			(xy 261.62 39.37) (xy 261.62 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea56b8bc-e9f1-4c2d-b687-a64de047e937")
 	)
 	(wire
 		(pts
@@ -9343,6 +9363,84 @@
 			(project "pico-thing"
 				(path "/215409df-a257-4cc0-9f14-08549787a6bf/1b84135c-8b00-4f40-aa4b-261d2a38bde2"
 					(reference "U501")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 261.62 39.37 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8a0c2d4c-d53b-416f-a8a0-1c27508fca71")
+		(property "Reference" "#FLG0504"
+			(at 261.62 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 265.176 35.814 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 261.62 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "08fbff90-6afa-44c7-9950-f2bb0202f7df")
+		)
+		(instances
+			(project "pico-thing"
+				(path "/215409df-a257-4cc0-9f14-08549787a6bf/1b84135c-8b00-4f40-aa4b-261d2a38bde2"
+					(reference "#FLG0504")
 					(unit 1)
 				)
 			)
