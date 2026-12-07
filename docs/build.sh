@@ -109,6 +109,15 @@ export_jlcpcb_bom() {
     local sch="$1" pcb="$2" base="$3"
 
     echo "==> $base: JLCPCB SMT BOM + CPL"
+
+    # Placement coordinates and the Gerbers must share an origin, or the
+    # assembler puts every part in the wrong place.  Both are written
+    # relative to the board's drill/place file origin, which must sit on
+    # the board's lower-left corner (Place > Drill/Place File Origin).
+    # KiCad leaves it out of the file until it is set; without it the
+    # coordinates are page-relative, so a board with parts to place
+    # stops here rather than get a CPL that looks plausible and places
+    # nothing correctly.
     local tmp
     tmp=$(mktemp -d "$DOCS/.${base}-jlcpcb.XXXXXX")
 
@@ -120,7 +129,15 @@ export_jlcpcb_bom() {
         --side both \
         --smd-only \
         --exclude-dnp \
+        --use-drill-file-origin \
         "$pcb"
+
+    if [ "$(wc -l < "$tmp/pos.csv")" -gt 1 ] && ! grep -q '(aux_axis_origin ' "$pcb"; then
+        echo "    error: $pcb has no drill/place file origin; set it on the" >&2
+        echo "           board's lower-left corner before building JLCPCB files" >&2
+        rm -rf "$tmp"
+        return 1
+    fi
 
     # One row per symbol, ungrouped, so the join below is by reference.
     "$KICAD_CLI" sch export bom \
@@ -161,6 +178,49 @@ with open(bom_path, newline='') as f:
     for row in csv.DictReader(f):
         parts[row['Reference']] = row
 
+# The schematic writes values in BS 1852 form, where the unit letter is
+# also the decimal point (m15 = 150 uF, 4k7 = 4.7 kOhm).  JLCPCB's part
+# matcher does not read that, so the Comment column restates capacitor
+# and resistor values in plain engineering notation, in ASCII: u for
+# micro, and resistors as a bare number with k or M (4.7k, 270), the
+# way JLCPCB's own catalogue writes them.  Anything that is not a
+# recognisable R or C value passes through unchanged.
+from decimal import Decimal
+import unicodedata
+
+BS1852 = re.compile(r'^(\d*)([pnuµmkMR]?)(\d*)$')
+CAP = {'p': Decimal('1e-12'), 'n': Decimal('1e-9'), 'u': Decimal('1e-6'),
+       'µ': Decimal('1e-6'), 'm': Decimal('1e-3')}
+RES = {'': Decimal(1), 'R': Decimal(1), 'k': Decimal('1e3'), 'M': Decimal('1e6')}
+CAP_UNITS = [(Decimal('1e-6'), 'uF'), (Decimal('1e-9'), 'nF'), (Decimal('1e-12'), 'pF')]
+RES_UNITS = [(Decimal('1e6'), 'M'), (Decimal('1e3'), 'k'), (Decimal(1), '')]
+
+# JLCPCB's BOM upload mangles anything outside ASCII, so every BOM cell
+# goes through this (the CPL holds only designators and numbers): the unit symbols get ASCII spellings,
+# and accented letters lose their accents (Würth -> Wurth).
+ASCII_SPELLING = {'µ': 'u', 'μ': 'u', 'Ω': 'ohm', '°': 'deg', '±': '+/-'}
+
+def ascii_only(cell):
+    text = ''.join(ASCII_SPELLING.get(ch, ch) for ch in str(cell))
+    return unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode()
+
+def plain_value(value, refs):
+    m = BS1852.match(value.strip())
+    if not m or not (m.group(1) or m.group(3)):
+        return value
+    kind = re.match(r'[A-Z]+', refs[0]).group(0)
+    table, units = {'C': (CAP, CAP_UNITS),
+                    'R': (RES, RES_UNITS), 'RN': (RES, RES_UNITS)}.get(kind, (None, None))
+    if table is None or m.group(2) not in table:
+        return value
+    number = Decimal((m.group(1) or '0') + '.' + (m.group(3) or '0'))
+    amount = number * table[m.group(2)]
+    for scale, unit in units:
+        if amount >= scale:
+            break
+    text = format((amount / scale).normalize(), 'f')
+    return text + unit
+
 def natural(ref):
     m = re.match(r'([^\d]*)(\d*)', ref)
     return (m.group(1), int(m.group(2) or 0))
@@ -196,13 +256,14 @@ with open(out_bom, 'w', newline='') as f:
     w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #',
                 'Quantity', 'MPN', 'Manufacturer'])
     for (value, footprint, mpn, mfr, lcsc), refs in groups.items():
-        w.writerow([value,
+        w.writerow([ascii_only(c) for c in (
+                    plain_value(value, refs),
                     ','.join(refs),
                     footprint.split(':', 1)[-1],   # JLCPCB wants the bare package name
                     lcsc,
                     len(refs),
                     mpn,
-                    mfr])
+                    mfr)])
 
 # The CPL is written from the same filtered set as the BOM, so the two
 # files always list exactly the same designators -- a mismatch is the
@@ -301,9 +362,13 @@ export_project() {
     local tmp
     tmp=$(mktemp -d "$DOCS/.${base}-gerbers.XXXXXX")
 
+    # Gerbers and drill files use the drill/place file origin too, so
+    # they line up with the JLCPCB placement file.  On a board with no
+    # origin set it defaults to the page origin, as before.
     "$KICAD_CLI" pcb export gerbers \
         --output "$tmp/" \
         --layers "$LAYERS" \
+        --use-drill-file-origin \
         "$pcb"
 
     # Plated and non-plated holes go in separate files, so a fab that
@@ -311,6 +376,7 @@ export_project() {
     # mounting holes.
     "$KICAD_CLI" pcb export drill \
         --output "$tmp/" \
+        --drill-origin plot \
         --format excellon \
         --excellon-units mm \
         --excellon-separate-th \
