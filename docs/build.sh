@@ -28,16 +28,16 @@
 # Also rebuilds hand-authored LaTeX documents (dat-mmu.pdf) via three
 # pdflatex passes so table-of-contents / cross-references settle.
 #
-# First of all, runs the test vectors in GAL/*.si against each GAL, and
-# stops if any vector fails.  Nothing in GAL/ is written.
+# First of all, runs the GAL test vectors (make -C GAL test) and stops
+# if any vector fails.
 #
 # Usage: run from anywhere.
 #   ./docs/build.sh
 #
-# Assumes KiCad 10 installed at the default macOS path, python3 on PATH,
+# Assumes KiCad 10 installed at the default macOS path, and python3, make
 # and LinCUPL's cupl and csim on PATH.  Override with
-# KICAD_CLI=/path/to/kicad-cli PYTHON=/path/to/python3 CUPL=/path/to/cupl
-# CSIM=/path/to/csim ./docs/build.sh
+# KICAD_CLI=/path/to/kicad-cli PYTHON=/path/to/python3 MAKE=/path/to/make
+# CUPL=/path/to/cupl CSIM=/path/to/csim ./docs/build.sh
 #
 
 set -euo pipefail
@@ -47,6 +47,7 @@ PDFLATEX="${PDFLATEX:-pdflatex}"
 PYTHON="${PYTHON:-python3}"
 CUPL="${CUPL:-cupl}"
 CSIM="${CSIM:-csim}"
+MAKE="${MAKE:-make}"
 
 command -v "$PYTHON" >/dev/null 2>&1 || {
     echo "error: $PYTHON not found - needed to build the JLCPCB SMT BOM." >&2
@@ -54,11 +55,11 @@ command -v "$PYTHON" >/dev/null 2>&1 || {
     exit 1
 }
 
-for tool in "$CUPL" "$CSIM"; do
+for tool in "$MAKE" "$CUPL" "$CSIM"; do
     command -v "$tool" >/dev/null 2>&1 || {
-        echo "error: $tool not found - LinCUPL's cupl and csim run the GAL" >&2
-        echo "       test vectors.  Override with CUPL=/path/to/cupl" >&2
-        echo "       CSIM=/path/to/csim ./docs/build.sh" >&2
+        echo "error: $tool not found - make and LinCUPL's cupl and csim run" >&2
+        echo "       the GAL test vectors.  Override with MAKE=/path/to/make" >&2
+        echo "       CUPL=/path/to/cupl CSIM=/path/to/csim ./docs/build.sh" >&2
         exit 1
     }
 done
@@ -66,60 +67,12 @@ done
 DOCS=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$DOCS/.." && pwd)
 
-# test_gals
-#
-# Runs each GAL/<name>.si twice: against the design compiled from
-# <name>.PLD, and with csim -f against the fuse map in <name>.jed, which
-# is what gets programmed into the part.  The first catches a source
-# change that breaks the vectors; the second a .jed that was not rebuilt
-# after one.  Everything runs in a scratch directory, so the committed
-# .jed and .doc files (built with WinCUPL) are never overwritten.
-test_gals() {
-    local gal="$ROOT/GAL" tmp si name failed=0
-    tmp=$(mktemp -d "${TMPDIR:-/tmp}/gal-test.XXXXXX")
-
-    for si in "$gal"/*.si; do
-        name=$(basename "$si" .si)
-        echo "==> $name: test vectors"
-        mkdir "$tmp/$name" "$tmp/$name/jed"
-        cp "$gal/$name.PLD" "$si" "$tmp/$name/"
-        cp "$gal/$name.PLD" "$si" "$gal/$name.jed" "$tmp/$name/jed/"
-
-        if ! (cd "$tmp/$name" && "$CUPL" -ja "$name.PLD" >cupl.log 2>&1); then
-            echo "    error: $name.PLD does not compile:" >&2
-            sed 's/^/    /' "$tmp/$name/cupl.log" >&2
-            failed=1
-            continue
-        fi
-
-        # csim exits 1 when a vector fails; its listing marks each
-        # failing output with ^ and a "user expected" line beneath it.
-        # csim -f takes the signal names from the .PLD beside the .jed.
-        local ok=1 dir file flag
-        for file in PLD jed; do
-            if [ "$file" = PLD ]; then dir="$tmp/$name"; flag=""
-            else dir="$tmp/$name/jed"; flag="-f"; fi
-            (cd "$dir" && "$CSIM" $flag "$name" >csim.log 2>&1) && continue
-            echo "    error: vectors fail against $name.$file:" >&2
-            grep -B2 -A2 'user expected\|\[00[0-9][0-9]sa\]' "$dir/csim.log" \
-                | sed 's/^/    /' >&2
-            ok=0
-            failed=1
-        done
-        if [ "$ok" -eq 1 ]; then
-            echo "    $(grep -c '^[0-9][0-9]*:' "$tmp/$name/csim.log")" \
-                "vectors pass against the .PLD and the .jed"
-        fi
-    done
-
-    rm -rf "$tmp"
-    if [ "$failed" -ne 0 ]; then
-        echo "error: GAL test vectors failed" >&2
-        return 1
-    fi
-}
-
-test_gals
+# The GAL test vectors: GAL/Makefile runs each .si against the design
+# compiled from its .PLD and, with csim -f, against the committed .jed
+# as it stands.  It writes only the simulator's input files, which git
+# ignores; it never rebuilds a .jed or .doc.
+echo "==> GAL: test vectors"
+"$MAKE" -C "$ROOT/GAL" --no-print-directory test CUPL="$CUPL" CSIM="$CSIM"
 
 # KiCad's bundled fontconfig has Homebrew's /opt/homebrew/etc/fonts baked
 # in as its config directory.  When the installed Homebrew fontconfig is
