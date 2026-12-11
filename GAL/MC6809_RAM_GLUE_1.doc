@@ -3,9 +3,9 @@
                                MC6809_RAM_GLUE_1
 *******************************************************************************
 
-CUPL(WM)        5.0a Serial# 60008009
-Device          g22v10  Library DLIB-h-40-1
-Created         Sat Aug 01 12:09:00 2026
+LinCUPL         2.0.0
+Device          g22v10  Library v1.0-40-1
+Created         Fri Dec 11 13:17:52 2026
 Name            MC6809_RAM_GLUE_1
 Partno          00
 Revision        01
@@ -26,22 +26,22 @@ CS_PICO =>
     A6 & A7 & A8 & A9 & A10 & A11 & A12 & A13 & A14 & A15
 
 IOS =>
-    !A6 & A7 & A8 & A9 & A10 & A11 & A12 & A13 & A14 & A15
-  # !A7 & A8 & A9 & A10 & A11 & A12 & A13 & A14 & A15
+    !A7 & A8 & A9 & A10 & A11 & A12 & A13 & A14 & A15
+  # !A6 & A7 & A8 & A9 & A10 & A11 & A12 & A13 & A14 & A15
 
 MMU_cs =>
     !A8 & A9 & A10 & A11 & A12 & A13 & A14 & A15 & Root
 
 MMU_dat =>
-    !A15
-  # !A14
-  # !A13
+    !A13 & A14 & A15
+  # !A15
+  # !A14 & A15
 
 MMU_fixed =>
-    !A11 & A12 & A13 & A14 & A15
-  # !A9 & A10 & A13 & A14 & A15
+    !A9 & A10 & A11 & A12 & A13 & A14 & A15
   # !A12 & A13 & A14 & A15
-  # !A10 & A13 & A14 & A15
+  # A10 & !A11 & A12 & A13 & A14 & A15
+  # !A10 & A12 & A13 & A14 & A15
 
 MMU_rd =>
     MMU_cs & R_nW
@@ -109,19 +109,19 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
     A14                         4        V        -       -       -     
     A15                         3        V        -       -       -     
     ADDR                        0        F        -       -       -     
- !  CS_PICO                     23       V        1       8       4     
+ !  CS_PICO                     23       V        1       8       1     
     E                           1        V        -       -       -     
- !  IOS                         22       V        2       10      4     
- !  MMU_cs                      16       V        1       12      4     
- !  MMU_dat                     19       V        3       16      4     
- !  MMU_fixed                   21       V        4       12      4     
- !  MMU_rd                      17       V        1       14      4     
- !  MMU_sel                     20       V        2       14      4     
- !  MMU_wr                      18       V        1       16      4     
+ !  IOS                         22       V        2       10      1     
+ !  MMU_cs                      16       V        1       12      1     
+ !  MMU_dat                     19       V        3       16      1     
+ !  MMU_fixed                   21       V        4       12      1     
+ !  MMU_rd                      17       V        1       14      1     
+ !  MMU_sel                     20       V        2       14      1     
+ !  MMU_wr                      18       V        1       16      1     
     RD                          0        I        1       -       -     
     R_nW                        2        V        -       -       -     
     Root                        14       V        -       -       -     
- !  WR                          15       V        1       10      4     
+ !  WR                          15       V        1       10      1     
     CS_PICO             oe      23       D        1       1       0     
     IOS                 oe      22       D        1       1       0     
     MMU_cs              oe      16       D        1       1       0     
@@ -162,8 +162,8 @@ Pin #23  05808 Mode  x-
  00396 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #22  05810 Mode  x- 
  00440 -------------------------------------------- 
- 00484 --------x---x---x---x---x---x---x---x---x--x 
- 00528 --------x---x---x---x---x---x---x---x----x-- 
+ 00484 --------x---x---x---x---x---x---x---x----x-- 
+ 00528 --------x---x---x---x---x---x---x---x---x--x 
  00572 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00616 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00660 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -174,10 +174,10 @@ Pin #22  05810 Mode  x-
  00880 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #21  05812 Mode  x- 
  00924 -------------------------------------------- 
- 00968 --------x---x---x---x----x------------------ 
- 01012 --------x---x---x-----------x----x---------- 
- 01056 --------x---x---x----x---------------------- 
- 01100 --------x---x---x------------x-------------- 
+ 00968 --------x---x---x---x---x---x----x---------- 
+ 01012 --------x---x---x----x---------------------- 
+ 01056 --------x---x---x---x----x--x--------------- 
+ 01100 --------x---x---x---x--------x-------------- 
  01144 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01188 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01232 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -204,9 +204,9 @@ Pin #20  05814 Mode  x-
  02112 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #19  05816 Mode  x- 
  02156 -------------------------------------------- 
- 02200 ---------x---------------------------------- 
- 02244 -------------x------------------------------ 
- 02288 -----------------x-------------------------- 
+ 02200 --------x---x----x-------------------------- 
+ 02244 ---------x---------------------------------- 
+ 02288 --------x----x------------------------------ 
  02332 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02376 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  02420 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 

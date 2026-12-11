@@ -3,9 +3,9 @@
                             MC6809_IDE_BUFFER_LOGIC
 *******************************************************************************
 
-CUPL(WM)        5.0a Serial# 60008009
-Device          g22v10  Library DLIB-h-40-1
-Created         Fri Jul 17 20:21:16 2026
+LinCUPL         2.0.0
+Device          g22v10  Library v1.0-40-1
+Created         Fri Dec 11 13:17:52 2026
 Name            MC6809_IDE_BUFFER_LOGIC
 Partno          00
 Revision        00
@@ -32,8 +32,8 @@ LOW_CP_BA =>
     E & !LOW & READ & SELECT & WORD
 
 LOW_OE_BA =>
-    LOW & READ & SELECT & WORD
-  # READ & SELECT & !WORD
+    READ & SELECT & !WORD
+  # LOW & READ & SELECT & WORD
 
 LOW_S_BA =>
     LOW & READ & SELECT & WORD
@@ -43,9 +43,9 @@ OE_AB =>
 
 RD =>
     E & !LOW & READ & SELECT & WORD
+  # E & READ & SELECT & !WORD
   # !LOW & !Q & READ & SELECT & WORD
   # !Q & READ & SELECT & !WORD
-  # E & READ & SELECT & !WORD
 
 READ.d  =>
     R_nW
@@ -101,24 +101,24 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
 
     BYTE                        0        I        1       -       -     
     E                           3        V        -       -       -     
-    HIGH_CP_AB                  22       V        1       10      4     
- !  HIGH_OE_BA                  23       V        1       8       4     
+    HIGH_CP_AB                  22       V        1       10      1     
+ !  HIGH_OE_BA                  23       V        1       8       1     
     LOW                         5        V        -       -       -     
-    LOW_CP_BA                   20       V        1       14      4     
- !  LOW_OE_BA                   18       V        2       16      4     
-    LOW_S_BA                    19       V        1       16      4     
-    OE_AB                       21       V        1       12      4     
+    LOW_CP_BA                   20       V        1       14      1     
+ !  LOW_OE_BA                   18       V        2       16      1     
+    LOW_S_BA                    19       V        1       16      1     
+    OE_AB                       21       V        1       12      1     
     Q                           2        V        -       -       -     
     QCLK                        1        V        -       -       -     
- !  RD                          16       V        4       12      4     
+ !  RD                          16       V        4       12      1     
     READ                        15       V        -       -       -     
-    READ                d       15       X        1       10      4     
+    READ                d       15       X        1       10      1     
     READ                ar      15       X        1       1       1     
     READ                sp      15       X        1       1       1     
     R_nW                        4        V        -       -       -     
     SELECT                      7        V        -       -       -     
     WORD                        6        V        -       -       -     
- !  WR                          17       V        2       14      4     
+ !  WR                          17       V        2       14      1     
     WRITE                       0        I        1       -       -     
     HIGH_CP_AB          oe      22       D        1       1       0     
     HIGH_OE_BA          oe      23       D        1       1       0     
@@ -219,8 +219,8 @@ Pin #19  05816 Mode  --
  02860 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #18  05818 Mode  x- 
  02904 -------------------------------------------- 
- 02948 ----------------x---x---x----------x-------- 
- 02992 ---------------------x--x----------x-------- 
+ 02948 ---------------------x--x----------x-------- 
+ 02992 ----------------x---x---x----------x-------- 
  03036 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03080 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  03124 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -254,9 +254,9 @@ Pin #17  05820 Mode  x-
 Pin #16  05822 Mode  x- 
  04312 -------------------------------------------- 
  04356 --------x--------x--x---x----------x-------- 
- 04400 -----x-----------x--x---x----------x-------- 
- 04444 -----x---------------x--x----------x-------- 
- 04488 --------x------------x--x----------x-------- 
+ 04400 --------x------------x--x----------x-------- 
+ 04444 -----x-----------x--x---x----------x-------- 
+ 04488 -----x---------------x--x----------x-------- 
  04532 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04576 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  04620 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 

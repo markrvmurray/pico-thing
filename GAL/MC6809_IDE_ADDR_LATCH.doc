@@ -3,9 +3,9 @@
                              MC6809_IDE_ADDR_LATCH
 *******************************************************************************
 
-CUPL(WM)        5.0a Serial# 60008009
-Device          g16v8ms  Library DLIB-h-40-11
-Created         Mon Sep 14 20:30:33 2026
+LinCUPL         2.0.0
+Device          g16v8ms  Library v1.0-40-1
+Created         Fri Dec 11 13:17:52 2026
 Name            MC6809_IDE_ADDR_LATCH
 Partno          00
 Revision        00
@@ -27,18 +27,18 @@ DADDR =>
 
 DAa.d  =>
     !Aa & !Ab & !Ac & Ad & CS
-  # !Aa & !Ab & Ac & !Ad & CS
   # !Aa & Ab & !Ad & CS
+  # !Aa & !Ab & Ac & !Ad & CS
 
 DAb.d  =>
-    !Aa & !Ab & Ac & !Ad & CS
+    !Ab & !Ac & Ad & CS
   # Aa & Ab & !Ad & CS
-  # !Ab & !Ac & Ad & CS
+  # !Aa & !Ab & Ac & !Ad & CS
 
 DAc.d  =>
-    !Aa & Ab & Ac & !Ad & CS
-  # !Ab & !Ac & Ad & CS
+    !Ab & !Ac & Ad & CS
   # Aa & Ac & !Ad & CS
+  # !Aa & Ab & Ac & !Ad & CS
 
 DCSa.d  =>
     !Aa & !Ab & !Ac & Ad & CS
@@ -51,8 +51,9 @@ LOW.d  =>
     Aa & !Ab & !Ac & !Ad & CS
 
 SELECT.d  =>
-    !Ad & CS
+    !Ab & Ac & !Ad & CS
   # !Ab & !Ac & CS
+  # Ab & !Ad & CS
 
 WORD.d  =>
     !Ab & !Ac & !Ad & CS
@@ -74,24 +75,24 @@ Pol   Name              Ext     Pin     Type     Used   Pterms  Level
  !  CS                          8        V        -       -       -     
     DADDR                       0        F        -       -       -     
     DAa                         19       V        -       -       -     
-    DAa                 d       19       X        3       8       4     
+    DAa                 d       19       X        3       8       1     
     DAb                         18       V        -       -       -     
-    DAb                 d       18       X        3       8       4     
+    DAb                 d       18       X        3       8       1     
     DAc                         17       V        -       -       -     
-    DAc                 d       17       X        3       8       4     
+    DAc                 d       17       X        3       8       1     
  !  DCSa                        13       V        -       -       -     
- !  DCSa                d       13       X        2       8       4     
+ !  DCSa                d       13       X        2       8       1     
  !  DCSb                        12       V        -       -       -     
- !  DCSb                d       12       X        1       8       4     
+ !  DCSb                d       12       X        1       8       1     
     E                           3        V        -       -       -     
     LOW                         16       V        -       -       -     
-    LOW                 d       16       X        1       8       4     
+    LOW                 d       16       X        1       8       1     
     Q                           2        V        -       -       -     
     Qclk                        1        V        -       -       -     
     SELECT                      14       V        -       -       -     
-    SELECT              d       14       X        2       8       4     
+    SELECT              d       14       X        3       8       1     
     WORD                        15       V        -       -       -     
-    WORD                d       15       X        1       8       4     
+    WORD                d       15       X        1       8       1     
 
 
 LEGEND    D : default variable         F : field      G : group
@@ -108,26 +109,26 @@ Syn   02192 x Ac0   02193 -
 
 Pin #19  02048  Pol -  02120  Ac1 x 
  00000 ---------x---x---x--x----x------ 
- 00032 ---------x---x--x----x---x------ 
- 00064 ---------x--x--------x---x------ 
+ 00032 ---------x--x--------x---x------ 
+ 00064 ---------x---x--x----x---x------ 
  00096 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00128 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00160 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00192 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00224 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #18  02049  Pol -  02121  Ac1 x 
- 00256 ---------x---x--x----x---x------ 
+ 00256 -------------x---x--x----x------ 
  00288 --------x---x--------x---x------ 
- 00320 -------------x---x--x----x------ 
+ 00320 ---------x---x--x----x---x------ 
  00352 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00384 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00416 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00448 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00480 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #17  02050  Pol -  02122  Ac1 x 
- 00512 ---------x--x---x----x---x------ 
- 00544 -------------x---x--x----x------ 
- 00576 --------x-------x----x---x------ 
+ 00512 -------------x---x--x----x------ 
+ 00544 --------x-------x----x---x------ 
+ 00576 ---------x--x---x----x---x------ 
  00608 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00640 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00672 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
@@ -152,9 +153,9 @@ Pin #15  02052  Pol -  02124  Ac1 x
  01216 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01248 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #14  02053  Pol -  02125  Ac1 x 
- 01280 ---------------------x---x------ 
+ 01280 -------------x--x----x---x------ 
  01312 -------------x---x-------x------ 
- 01344 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01344 ------------x--------x---x------ 
  01376 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01408 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  01440 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
