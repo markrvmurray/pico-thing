@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 0.5,
-          "width": 1.0
+          "drill": 1.1,
+          "height": 1.75,
+          "width": 1.75
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -60,9 +60,9 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
+          "min_thickness": 0.5,
           "pad_connection": 0,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
@@ -78,8 +78,12 @@
       ],
       "drc_exclusions": [
         [
-          "text_thickness|113665000|104775000|b6ed8142-02bb-4ae2-8399-e0cfd5901494|00000000-0000-0000-0000-000000000000",
-          "Decorative text. Leave alone!"
+          "text_thickness|102235000|213995000|b6ed8142-02bb-4ae2-8399-e0cfd5901494|00000000-0000-0000-0000-000000000000",
+          "Leave me alone!!"
+        ],
+        [
+          "text_thickness|113347500|94133204|8015f7df-62af-4914-ad9d-90ab16a52be2|00000000-0000-0000-0000-000000000000",
+          "Move on. Nothing to see here."
         ]
       ],
       "meta": {
@@ -691,6 +695,10 @@
       {
         "netclass": "LightPower",
         "pattern": "+Vbus"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+VRaw"
       }
     ]
   },
@@ -888,7 +896,7 @@
         "uuid": "215409df-a257-4cc0-9f14-08549787a6bf"
       }
     ],
-    "used_designators": "#FLG301,#FLG501-504,#FLG601,#PWR103,#PWR107,#PWR117,#PWR121,#PWR308-317,#PWR501-524,#PWR625-626,#PWR637,#PWR640-648,C110,C302,C501-508,C611-614,D501-508,D604-607,FB501-502,HS501,J303-307,J501-502,J608-609,Q501-503,R302,R501-511,R606,R611-613,RV301,TP501-504,TP614-617,U302,U501-502,U603-606,Y301,Y601-602",
+    "used_designators": "#FLG301,#FLG501-506,#FLG601,#PWR103,#PWR107,#PWR117,#PWR121,#PWR308-317,#PWR501-538,#PWR625-626,#PWR637,#PWR640-648,C110,C302,C501-511,C611-614,D501-512,D604-607,FB501-502,HS501,J303-307,J501-502,J608-609,Q501-505,R302,R501-523,R606,R611-613,RV301,TP501-505,TP614-617,U302,U501-505,U603-606,Y301,Y601-602",
     "variants": []
   },
   "sheets": [

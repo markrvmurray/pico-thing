@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pico-Thing")
-		(date "2026-11-20")
+		(date "2026-12-11")
 		(rev "${VERSION}")
 		(company "GTA")
 		(comment 1 "© Mark R V Murray")
@@ -17264,6 +17264,39 @@
 				)
 			)
 		)
+		(property "LCSC" "C231929"
+			(at 233.68 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MSUSB30"
+			(at 233.68 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Hangzhou Ruimeng Tech"
+			(at 233.68 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8bf4f13f-000a-413d-8708-6e029a559aee")
 		)
@@ -17302,34 +17335,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C231929"
-			(at 233.68 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MSUSB30"
-			(at 233.68 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Hangzhou Ruimeng Tech"
-			(at 233.68 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "power:+5V")
 		(at 250.19 81.28 0)
@@ -19644,7 +19650,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
 			(at 138.43 267.97 0)
 			(hide yes)
 			(show_name no)
