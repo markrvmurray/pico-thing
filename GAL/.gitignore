@@ -1,0 +1,6 @@
+# LinCUPL intermediates: see Makefile
+*.abs
+*.sim
+*.lst
+*.so
+*.wo
