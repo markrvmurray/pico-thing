@@ -1,6 +1,6 @@
 Name     MC6809_IDE_ADDR_LATCH;
 PartNo   00;
-Date     17/07/2026;
+Date     14/09/2026;
 Revision 00;
 Designer MRVM;
 Company  GTA;
@@ -45,7 +45,7 @@ TABLE ADDR => DADDR.D {
 	'b'10110 => 'b'10001101;
 	'b'10111 => 'b'10001110;
 	'b'11000 => 'b'10001111;
-	'b'11001 => 'b'10010000;
+	'b'11001 => 'b'10010110; /* Alternate Status */
 /*	'b'11010 => 'b'10010001;
 	'b'11011 => 'b'10010010;
 	'b'11100 => 'b'10010011;

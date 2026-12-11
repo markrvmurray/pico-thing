@@ -5,11 +5,11 @@
 
 CUPL(WM)        5.0a Serial# 60008009
 Device          g16v8ms  Library DLIB-h-40-11
-Created         Fri Jul 17 19:56:03 2026
+Created         Mon Sep 14 20:30:33 2026
 Name            MC6809_IDE_ADDR_LATCH
 Partno          00
 Revision        00
-Date            17/07/2026
+Date            14/09/2026
 Designer        MRVM
 Company         GTA
 Assembly        None
@@ -31,13 +31,13 @@ DAa.d  =>
   # !Aa & Ab & !Ad & CS
 
 DAb.d  =>
-    !Aa & !Ab & !Ac & Ad & CS
-  # !Aa & !Ab & Ac & !Ad & CS
+    !Aa & !Ab & Ac & !Ad & CS
   # Aa & Ab & !Ad & CS
+  # !Ab & !Ac & Ad & CS
 
 DAc.d  =>
-    !Aa & !Ab & !Ac & Ad & CS
-  # !Aa & Ab & Ac & !Ad & CS
+    !Aa & Ab & Ac & !Ad & CS
+  # !Ab & !Ac & Ad & CS
   # Aa & Ac & !Ad & CS
 
 DCSa.d  =>
@@ -116,17 +116,17 @@ Pin #19  02048  Pol -  02120  Ac1 x
  00192 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00224 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #18  02049  Pol -  02121  Ac1 x 
- 00256 ---------x---x---x--x----x------ 
- 00288 ---------x---x--x----x---x------ 
- 00320 --------x---x--------x---x------ 
+ 00256 ---------x---x--x----x---x------ 
+ 00288 --------x---x--------x---x------ 
+ 00320 -------------x---x--x----x------ 
  00352 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00384 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00416 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00448 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00480 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
 Pin #17  02050  Pol -  02122  Ac1 x 
- 00512 ---------x---x---x--x----x------ 
- 00544 ---------x--x---x----x---x------ 
+ 00512 ---------x--x---x----x---x------ 
+ 00544 -------------x---x--x----x------ 
  00576 --------x-------x----x---x------ 
  00608 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
  00640 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
