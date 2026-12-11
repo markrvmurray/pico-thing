@@ -7,7 +7,11 @@
 
 GAL/*.PLD text
 GAL/*.doc text
-GAL/*.jed text
+
+# A JEDEC file's transmission checksum adds up every byte, carriage
+# returns included, so a .jed is kept byte for byte as cupl wrote it
+# (CRLF).  Stored with LF, its checksum no longer matches its trailer.
+GAL/*.jed -text
 
 # CUPL's absolute-format simulation file is binary — never touch it.
 GAL/*.abs binary
