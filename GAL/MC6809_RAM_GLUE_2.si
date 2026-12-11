@@ -1,0 +1,60 @@
+Name     MC6809_RAM_GLUE_2;
+PartNo   00;
+Date     08/08/2026;
+Revision 01;
+Designer MRVM;
+Company  GTA;
+Assembly None;
+Location U208;
+Device   G22V10;
+
+/* RAM chip selects from the DAT's physical block, block $FF faults */
+
+ORDER: Q, E, R_nW, %2, Root, NMIBlock, %2, MMU_dat, MMU_fixed, %2,
+       PADDR, %2, CS_RAM0, CS_RAM1, CS_RAM2, CS_RAM3, %2,
+       Fault, NMI;
+
+BASE: hex;
+
+VECTORS:
+/* PADDR is the physical 8K block number, PA20..PA13 */
+$MSG "Each 512K RAM at its first and last block";
+1 1 1  0 0  1 0  '00'  HLLL  LL   /* read block $00 */
+1 1 1  0 0  1 0  '3F'  HLLL  LL   /* read block $3F */
+1 1 1  0 0  1 0  '40'  LHLL  LL   /* read block $40 */
+1 1 1  0 0  1 0  '7F'  LHLL  LL   /* read block $7F */
+1 1 1  0 0  1 0  '80'  LLHL  LL   /* read block $80 */
+1 1 1  0 0  1 0  'BF'  LLHL  LL   /* read block $BF */
+1 1 1  0 0  1 0  'C0'  LLLH  LL   /* read block $C0 */
+1 1 1  0 0  1 0  'FE'  LLLH  LL   /* read block $FE */
+$MSG "Block $FF faults and selects no RAM";
+1 1 1  0 0  1 0  'FF'  LLLL  HL   /* read block $FF */
+0 1 0  0 0  1 0  'FF'  LLLL  HL   /* write block $FF, late in E */
+$MSG "The fixed window is RAM3, whatever PA13-PA20 hold";
+1 1 1  0 0  0 1  'FF'  LLLH  LL   /* fixed read, PA = $FF */
+1 1 1  0 0  0 1  '00'  LLLH  LL   /* fixed read, PA = $00 */
+1 1 1  0 0  0 1  '7F'  LLLH  LL   /* fixed read, PA = $7F */
+$MSG "Neither DAT nor fixed: I/O space, no RAM";
+1 1 1  0 0  0 0  '00'  LLLL  LL   /* read, PA = $00 */
+1 1 1  0 0  0 0  'FF'  LLLL  LL   /* read, PA = $FF */
+$MSG "A write selects RAM only once Q has fallen";
+0 0 0  0 0  1 0  '00'  HLLL  LL   /* write, Q low, E low */
+1 0 0  0 0  1 0  '00'  LLLL  LL   /* write, Q high, E low */
+1 1 0  0 0  1 0  '00'  LLLL  LL   /* write, Q high, E high */
+0 1 0  0 0  1 0  '00'  HLLL  LL   /* write, Q low, E high */
+0 0 0  0 0  1 0  '80'  LLHL  LL   /* write, Q low, E low */
+1 0 0  0 0  1 0  '80'  LLLL  LL   /* write, Q high, E low */
+1 1 0  0 0  1 0  '80'  LLLL  LL   /* write, Q high, E high */
+0 1 0  0 0  1 0  '80'  LLHL  LL   /* write, Q low, E high */
+0 0 0  0 0  0 1  'FF'  LLLH  LL   /* write, Q low, E low */
+1 0 0  0 0  0 1  'FF'  LLLL  LL   /* write, Q high, E low */
+1 1 0  0 0  0 1  'FF'  LLLL  LL   /* write, Q high, E high */
+0 1 0  0 0  0 1  'FF'  LLLH  LL   /* write, Q low, E high */
+$MSG "Reads select RAM through the whole cycle";
+0 0 1  0 0  1 0  '40'  LHLL  LL   /* read, Q=0 E=0 */
+1 0 1  0 0  1 0  '40'  LHLL  LL   /* read, Q=1 E=0 */
+1 1 1  0 0  1 0  '40'  LHLL  LL   /* read, Q=1 E=1 */
+0 1 1  0 0  1 0  '40'  LHLL  LL   /* read, Q=0 E=1 */
+$MSG "Root and NMIBlock do not reach the outputs yet";
+1 1 1  1 1  1 0  'FF'  LLLL  HL   /* block $FF, both set */
+1 1 1  1 1  1 0  '00'  HLLL  LL   /* block $00, both set */

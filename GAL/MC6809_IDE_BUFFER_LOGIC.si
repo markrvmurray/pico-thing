@@ -1,0 +1,62 @@
+Name     MC6809_IDE_BUFFER_LOGIC;
+PartNo   00;
+Date     17/07/2026;
+Revision 00;
+Designer MRVM;
+Company  GTA;
+Assembly None;
+Location U402;
+Device   G22V10;
+
+/* ATA strobes and the 16-bit data latch over a 6809 bus cycle */
+
+ORDER: QCLK, Q, E, R_nW, %2, LOW, WORD, SELECT, %2,
+       RD, WR, %2, LOW_OE_BA, LOW_S_BA, LOW_CP_BA, %2,
+       HIGH_OE_BA, HIGH_CP_AB, %2, OE_AB;
+
+BASE: hex;
+
+VECTORS:
+/* QCLK and Q are the same pin on the board: QCLK carries the edge,
+   Q its level.  LOW, WORD and SELECT come from U401, which latches
+   on the same edge */
+$MSG "Idle cycle";
+0 0 0 1  000  LL  LLH  LH  L   /* start: last cycle still latched */
+C 1 0 1  000  LL  LLH  LH  L   /* Q rises: latch this cycle */
+0 1 1 1  000  LL  LLH  LH  L   /* E rises */
+0 0 1 1  000  LL  LLH  LH  L   /* Q falls */
+$MSG "Read $FF00: drive word, high byte to the CPU";
+0 0 0 1  000  LL  LLH  LH  L   /* start: last cycle still latched */
+C 1 0 1  011  LL  LLH  HH  L   /* Q rises: latch this cycle */
+0 1 1 1  011  HL  LLL  HH  L   /* E rises */
+0 0 1 1  011  HL  LLL  HH  L   /* Q falls */
+$MSG "Read $FF01: low byte from the latch";
+0 0 0 1  011  HL  LLH  HH  L   /* start: last cycle still latched */
+C 1 0 1  111  LL  HHH  LH  L   /* Q rises: latch this cycle */
+0 1 1 1  111  LL  HHH  LH  L   /* E rises */
+0 0 1 1  111  LL  HHH  LH  L   /* Q falls */
+$MSG "Write $FF00: high byte into the latch";
+0 0 0 0  111  LL  HHH  LH  L   /* start: last cycle still latched */
+C 1 0 0  011  LL  LLH  LL  H   /* Q rises: latch this cycle */
+0 1 1 0  011  LL  LLH  LL  H   /* E rises */
+0 0 1 0  011  LL  LLH  LH  H   /* Q falls */
+$MSG "Write $FF01: low byte, drive word written";
+0 0 0 0  011  LL  LLH  LH  H   /* start: last cycle still latched */
+C 1 0 0  111  LL  LLH  LH  H   /* Q rises: latch this cycle */
+0 1 1 0  111  LH  LLH  LH  H   /* E rises */
+0 0 1 0  111  LH  LLH  LH  H   /* Q falls */
+$MSG "Read a byte register";
+0 0 0 1  111  LL  LLH  LH  H   /* start: last cycle still latched */
+C 1 0 1  001  LL  HLH  LH  L   /* Q rises: latch this cycle */
+0 1 1 1  001  HL  HLH  LH  L   /* E rises */
+0 0 1 1  001  HL  HLH  LH  L   /* Q falls */
+$MSG "Write a byte register";
+0 0 0 0  001  HL  HLH  LH  L   /* start: last cycle still latched */
+C 1 0 0  001  LL  LLH  LH  H   /* Q rises: latch this cycle */
+0 1 1 0  001  LH  LLH  LH  H   /* E rises */
+0 0 1 0  001  LH  LLH  LH  H   /* Q falls */
+$MSG "Idle cycle after a write";
+0 0 0 1  001  LL  LLH  LH  H   /* start: last cycle still latched */
+C 1 0 1  000  LL  LLH  LH  L   /* Q rises: latch this cycle */
+0 1 1 1  000  LL  LLH  LH  L   /* E rises */
+0 0 1 1  000  LL  LLH  LH  L   /* Q falls */

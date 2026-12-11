@@ -1,0 +1,57 @@
+Name     MC6809_RAM_GLUE_1;
+PartNo   00;
+Date     01/08/2026;
+Revision 01;
+Designer MRVM;
+Company  GTA;
+Assembly None;
+Location U209;
+Device   G22V10;
+
+/* Memory map: DAT space, fixed window, DAT RAM, I/O and Pico */
+
+ORDER: E, R_nW, Root, %2, ADDR, %2,
+       CS_PICO, IOS, %1, MMU_fixed, MMU_sel, MMU_dat, %1,
+       MMU_wr, MMU_rd, MMU_cs, %1, WR;
+
+BASE: hex;
+
+VECTORS:
+/* ADDR is A15..A6, so each value is the CPU address shifted
+   right six bits: $E000 is 380 */
+$MSG "Region boundaries, read, not root";
+1 1 0  '000'  LL LHH LLL L   /* $0000  */
+1 1 0  '200'  LL LHH LLL L   /* $8000  */
+1 1 0  '37F'  LL LHH LLL L   /* $DFC0  */
+1 1 0  '380'  LL HLL LLL L   /* $E000  */
+1 1 0  '3F7'  LL HLL LLL L   /* $FDC0  */
+1 1 0  '3F8'  LL LLL LLL L   /* $FE00  */
+1 1 0  '3FB'  LL LLL LLL L   /* $FEC0  */
+1 1 0  '3FC'  LH LLL LLL L   /* $FF00  */
+1 1 0  '3FE'  LH LLL LLL L   /* $FF80  */
+1 1 0  '3FF'  HL LLL LLL L   /* $FFC0  */
+1 1 0  '3FF'  HL LLL LLL L   /* $FFC0  */
+$MSG "The DAT RAM window at $FE00-$FEFF needs Root";
+1 1 1  '3F8'  LL LHL LHH L   /* $FE00 read as root */
+1 0 1  '3F8'  LL LHL HLH H   /* $FE00 write as root, E high */
+0 0 1  '3F8'  LL LHL LLH L   /* $FE00 write as root, E low */
+1 0 0  '3F8'  LL LLL LLL H   /* $FE00 write, not root */
+1 1 1  '3FB'  LL LHL LHH L   /* $FEC0 read as root */
+1 0 1  '3FB'  LL LHL HLH H   /* $FEC0 write as root, E high */
+0 0 1  '3FB'  LL LHL LLH L   /* $FEC0 write as root, E low */
+1 0 0  '3FB'  LL LLL LLL H   /* $FEC0 write, not root */
+$MSG "Root changes nothing outside $FE00-$FEFF";
+1 1 1  '37F'  LL LHH LLL L   /* $DFC0 read as root */
+1 1 1  '380'  LL HLL LLL L   /* $E000 read as root */
+1 1 1  '3F7'  LL HLL LLL L   /* $FDC0 read as root */
+1 1 1  '3FC'  LH LLL LLL L   /* $FF00 read as root */
+1 1 1  '3FF'  HL LLL LLL L   /* $FFC0 read as root */
+$MSG "WR is a write in E high, anywhere";
+1 0 0  '000'  LL LHH LLL H   /* $0000 write, E high */
+0 0 0  '000'  LL LHH LLL L   /* $0000 write, E low */
+1 0 0  '380'  LL HLL LLL H   /* $E000 write, E high */
+0 0 0  '380'  LL HLL LLL L   /* $E000 write, E low */
+1 0 0  '3FC'  LH LLL LLL H   /* $FF00 write, E high */
+0 0 0  '3FC'  LH LLL LLL L   /* $FF00 write, E low */
+1 0 0  '3FF'  HL LLL LLL H   /* $FFC0 write, E high */
+0 0 0  '3FF'  HL LLL LLL L   /* $FFC0 write, E low */
