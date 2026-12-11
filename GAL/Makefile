@@ -2,6 +2,8 @@
 #
 #   make            compile every .PLD to .jed and .doc
 #   make test       run each .si against the compiled design and the .jed
+#                   as it stands: a .jed not rebuilt after a source
+#                   change fails, rather than being rebuilt
 #   make compare    prove each .jed behaves like the one committed at REF
 #   make clean      remove the intermediate files (not .jed or .doc)
 #
@@ -29,14 +31,19 @@ TESTS := $(basename $(wildcard *.si))
 
 all: $(NAMES:=.jed)
 
-%.jed %.doc %.abs: %.PLD
+%.jed %.doc: %.PLD
 	$(CUPL) $(CUPLFLAGS) $< > $*.cupl.log 2>&1 || { cat $*.cupl.log; exit 1; }
+	@rm -f $*.cupl.log
+
+# The simulator's input alone, so testing never rewrites a .jed or .doc
+%.abs: %.PLD
+	$(CUPL) -a $< > $*.cupl.log 2>&1 || { cat $*.cupl.log; exit 1; }
 	@rm -f $*.cupl.log
 
 # csim exits 1 when a vector fails; its listing marks each failing
 # output with ^ and a "user expected" line beneath it.  csim -f takes
 # the signal names from the .PLD beside the .jed.
-test: $(TESTS:=.jed) $(TESTS:=.abs)
+test: $(TESTS:=.abs)
 	@failed=0; \
 	for n in $(TESTS); do \
 	    ok=1; \
