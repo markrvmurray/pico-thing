@@ -81178,7 +81178,6 @@
 			(uuid "a854e9a7-261e-4c9a-b49a-d99f3dfb8fb6")
 		)
 		(fp_text user "${REFERENCE}"
-			(locked yes)
 			(at 1.25 0 90)
 			(layer "F.Fab")
 			(uuid "251cf94c-444f-48aa-815f-ad59a0f87ae5")
