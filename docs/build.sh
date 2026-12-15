@@ -184,10 +184,24 @@ pos_path, bom_path, out_bom, out_cpl = sys.argv[1:5]
 NOT_A_PART = re.compile(r'jumper|testpoint|fiducial|mounting|heatsink', re.I)
 
 # Packages where JLCPCB's pick-and-place convention differs from KiCad's.
-# Not corrected automatically -- a wrong auto-rotation is worse than a
+# Not corrected by package -- a wrong auto-rotation is worse than a
 # prompt to eyeball it, and the right offset depends on the footprint's
 # own pin-1 orientation.  See docs in the jlcpcb notes.
 ROT_SUSPECT = re.compile(r'SOT-23|SOT-223|SOIC|SSOP|MSOP|QFN|DFN|SMA|SMB|SMC', re.I)
+
+# Rotation corrections, in degrees anticlockwise, for parts whose JLCPCB
+# model sits at a different angle from the KiCad footprint.  Keyed by
+# LCSC part, so every copy of the part gets the same correction.  Add a
+# part only once JLCPCB's placement preview has shown the correction it
+# needs; 0 records a part checked and found right.  Applied to
+# top-side parts only.
+JLCPCB_ROTATION = {
+    'C160389': 180,     # JST BM03B-SRSS-TB connector
+    'C24593':  180,     # TPS2051BDBVR, SOT-23-5
+    'C153798': -90,     # 74LVC1G139, VSSOP-8
+    'C231929': -90,     # MSUSB30, MSOP-10
+    'C5187527':  0,     # CH334F, QFN-24: checked, already right
+}
 
 placements = []
 with open(pos_path, newline='') as f:
@@ -291,22 +305,34 @@ with open(out_bom, 'w', newline='') as f:
 # The CPL is written from the same filtered set as the BOM, so the two
 # files always list exactly the same designators -- a mismatch is the
 # most common reason JLCPCB kicks an assembly order back.
-suspect = []
+suspect, corrected, uncorrected = [], [], []
 with open(out_cpl, 'w', newline='') as f:
     w = csv.writer(f)
     w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
     for row in placements:
         if row['Ref'] not in placed:
             continue
+        rot = float(row['Rot'])
+        offset = JLCPCB_ROTATION.get(parts[row['Ref']]['LCSC'].strip())
+        if offset is not None and row['Side'].lower() == 'top':
+            rot += offset
+            corrected.append(row['Ref'])
+        elif offset is not None:
+            uncorrected.append(row['Ref'])
+        elif ROT_SUSPECT.search(row['Package']):
+            suspect.append('%s (%s)' % (row['Ref'], row['Package']))
         w.writerow([row['Ref'],
                     '%.4fmm' % float(row['PosX']),
                     '%.4fmm' % float(row['PosY']),
                     row['Side'].capitalize(),
-                    '%g' % (float(row['Rot']) % 360)])   # -90 -> 270
-        if ROT_SUSPECT.search(row['Package']):
-            suspect.append('%s (%s)' % (row['Ref'], row['Package']))
+                    '%g' % (rot % 360)])   # -90 -> 270
 
 print('    %d unique parts, %d placements' % (len(groups), len(placed)))
+if corrected:
+    print('    rotation set from the JLCPCB table: ' + ', '.join(corrected))
+if uncorrected:
+    print('    warning: bottom-side parts with a top-side rotation correction,'
+          ' left as KiCad has them: ' + ', '.join(uncorrected), file=sys.stderr)
 if suspect:
     print('    check rotation before ordering: ' + ', '.join(suspect))
 
